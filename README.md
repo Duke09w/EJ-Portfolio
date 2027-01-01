@@ -23,6 +23,8 @@ The public résumé is a curated one-page summary. To refresh it after editing t
 
 ## Production
 
+For home hosting, follow the [Ubuntu VM and Cloudflare Tunnel guide](HOSTING.md). It uses Docker Compose and requires no inbound port forwarding. Skip the alternative Caddy setup below.
+
 Set SITE_URL to the deployment origin including https, without a trailing slash, **before the build** for social links and the sitemap. The default is local development. There are no required API secrets.
 
 ```sh

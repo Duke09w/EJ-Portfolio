@@ -1,0 +1,32 @@
+services:
+  portfolio:
+    image: ${PORTFOLIO_IMAGE:-ej-portfolio:local}
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:${PORTFOLIO_PORT:-3000}:3000"
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/',{signal:AbortSignal.timeout(4000)}).then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      start_period: 15s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+  uptime:
+    profiles: [monitoring]
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime-data:/app/data
+    networks: [monitoring]
+volumes:
+  uptime-data:
+networks:
+  monitoring:
