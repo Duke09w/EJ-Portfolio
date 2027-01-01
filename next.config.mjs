@@ -1,5 +1,5 @@
 export default {
-  output: "standalone",
+  output: process.env.VERCEL ? undefined : "standalone",
   poweredByHeader: false,
   devIndicators: false,
   experimental: { cpus: 3 },
