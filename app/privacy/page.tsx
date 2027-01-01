@@ -21,9 +21,9 @@ export default function Privacy() {
       </p>
       <h2>Preferences and interactions</h2>
       <p>
-        The theme switch and compact view store your choices in local storage
-        using <code>ej-theme</code> and <code>pro</code>. Clear site data to
-        remove them. The navigation terminal keeps its history in page memory.
+        Each page load starts in dark mode. Light mode stays in page memory.
+        Compact view uses the <code>pro</code> key in local storage.
+        Clear site data to reset it. The navigation terminal keeps its history in page memory.
         It opens portfolio pages and cannot run shell commands. Simulations use
         example data. Filters and drafting run in your browser. Avoid sharing
         sensitive information or typing secrets.

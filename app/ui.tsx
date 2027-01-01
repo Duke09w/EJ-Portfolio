@@ -46,9 +46,7 @@ function toggle(key: string) {
   if (key === "light") document.body.classList.toggle("dark", !on);
   window.dispatchEvent(new Event("preferences"));
   try {
-    if (key === "light")
-      localStorage.setItem("ej-theme", on ? "light" : "dark");
-    else localStorage.setItem(key, String(on));
+    if (key === "pro") localStorage.setItem(key, String(on));
   } catch {}
 }
 export function Header() {
@@ -62,18 +60,8 @@ export function Header() {
     pro = usePro();
   useEffect(() => {
     try {
-      for (const k of ["light", "pro"])
-        document.body.classList.toggle(
-          k,
-          k === "light"
-            ? localStorage.getItem("ej-theme") === "light"
-            : localStorage.getItem(k) === "true",
-        );
+      document.body.classList.toggle("pro", localStorage.getItem("pro") === "true");
     } catch {}
-    document.body.classList.toggle(
-      "dark",
-      !document.body.classList.contains("light"),
-    );
     window.dispatchEvent(new Event("preferences"));
     function reveal() {
       const item = document.getElementById(location.hash.slice(1));

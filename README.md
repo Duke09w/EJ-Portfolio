@@ -64,7 +64,7 @@ With a production instance running, install Python Playwright and Chromium. Run 
 
 For organizations using a private certificate authority, supply an approved trust bundle to Docker BuildKit with `docker build --secret id=ca_bundle,src=/path/to/approved.pem -t ej-portfolio .`. This extends certificate trust during npm installation only. The bundle is not copied into the image.
 
-The project archive starts with all projects. Use All projects to clear filters. Search and dropdowns query the full catalog. In the terminal, type `archive` to see project ids, then enter an id to open its page. The terminal uses a fixed command list and never executes system commands. Theme and professional view preferences stay in browser storage.
+The project archive starts with all projects. Use All projects to clear filters. Search and dropdowns query the full catalog. In the terminal, type `archive` to see project ids, then enter an id to open its page. The terminal uses a fixed command list and never executes system commands. Professional view stays in browser storage. Each fresh load starts dark.
 
 ### Portfolio updates
 
