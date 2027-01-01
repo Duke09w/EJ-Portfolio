@@ -30,6 +30,7 @@ for u in data['social'].values():
 line(data['profile']['statement'],9)
 title('Education')
 for e in data['education']:line(e['name']+'  |  '+e['degree'],10,True)
+line(data["achievement"],9,True)
 title('Technical skills')
 for i in [0,2,3,4,5]:
     g=data['skills'][i]

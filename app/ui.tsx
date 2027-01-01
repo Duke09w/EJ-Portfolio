@@ -22,7 +22,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import data, { project, path, sections, parts } from "./data";
+import data, { logic, project, path, sections, parts } from "./data";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 const Scene = dynamic(() => import("./scene"), {
@@ -251,7 +251,20 @@ export function Hero() {
     <figure className="heroScene immersive">
       <Scene mode="chip" exploded={explode} />
       <figcaption>
-        <span>EJ–01 / Processor</span>
+        <button popoverTarget="chip-help" aria-label="Explain processor layers">
+          EJ–01 · Layers ?
+        </button>
+        <div id="chip-help" popover="auto">
+          <h3>Inside the model</h3>
+          <p>
+            The top plate protects the assembly and spreads heat. The middle
+            layer represents the silicon die, where logic executes. The
+            substrate routes signals from the die to the board.
+          </p>
+          <button popoverTarget="chip-help" popoverTargetAction="hide">
+            Close
+          </button>
+        </div>
         <button aria-pressed={explode} onClick={() => set(!explode)}>
           <Layers />
           {explode ? "Assemble" : "Separate layers"}
@@ -546,7 +559,35 @@ export function Gallery({ archive = false }: { archive?: boolean }) {
               href={path(p.id)}
               whileHover={pro ? {} : { rotateX: 2, y: -3 }}
             >
-              <Icon />
+              <div
+                className={"cover " + p.category.split(" ")[0].toLowerCase()}
+                aria-hidden="true"
+                style={
+                  [...logic, "phishing", "monitor", "shield", "jh"].includes(
+                    p.id,
+                  )
+                    ? {
+                        backgroundImage:
+                          "url(" +
+                          (p.id === "shield"
+                            ? "/shield-model.png"
+                            : p.id === "jh"
+                              ? "/jh.svg"
+                              : "/lab/" + p.id + ".png") +
+                          ")",
+                      }
+                    : undefined
+                }
+              >
+                {![...logic, "phishing", "monitor", "shield", "jh"].includes(
+                  p.id,
+                ) && (
+                  <>
+                    <Icon />
+                    <code>{p.tech.slice(0, 2).join(" / ")}</code>
+                  </>
+                )}
+              </div>
               <small>
                 {p.category} / {p.status}
               </small>
@@ -619,9 +660,11 @@ export function Security() {
 export function Contact({
   form = false,
   business = false,
+  job = false,
 }: {
   form?: boolean;
   business?: boolean;
+  job?: boolean;
 }) {
   const [notice, set] = useState("");
   return (
@@ -638,6 +681,12 @@ export function Contact({
           : "I welcome conversations about engineering roles, technical collaborations and business projects with JH Tech House."}
       </p>
       <div className="actions">
+        <Link className="btn" href="/contact?topic=job">
+          Job opportunity
+        </Link>
+        <Link className="btn" href="/contact?topic=business">
+          Business inquiry
+        </Link>
         <a className="primary" href={data.social.linkedin}>
           Message on LinkedIn <ArrowUpRight />
         </a>
@@ -676,11 +725,13 @@ export function Contact({
             <textarea
               required
               name="message"
-              key={String(business)}
+              key={business ? "business" : job ? "job" : "general"}
               defaultValue={
                 business
                   ? "Hi Emmanuel, I’d like to discuss a project with JH Tech House. Our team currently… The biggest issue is… A good outcome would be…"
-                  : ""
+                  : job
+                    ? "Hi Emmanuel, I’m reaching out about a role on our team. The position involves… I’d like to discuss…"
+                    : ""
               }
               aria-label="Message"
               maxLength={1500}

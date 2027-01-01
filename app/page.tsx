@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { Focus } from "./focus";
+import { notes } from "./notes";
 import { Services } from "./services";
 import Link from "next/link";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
@@ -73,8 +76,11 @@ export default function Page() {
         </a>
       </div>
       <section id="projects">
-        <small>01 / Engineering portfolio</small>
         <h2>Selected projects</h2>
+        <div className="lens">
+          <b>Explore a career focus</b>
+          <Focus />
+        </div>
         <Showcase />
         <details className="immersive">
           <summary className="roadmap">Prospective projects</summary>
@@ -88,7 +94,6 @@ export default function Page() {
         </details>
       </section>
       <section id="education">
-        <small>02 / Academic background</small>
         <h2>Education</h2>
         <div className="pair">
           {education.map((e) => (
@@ -96,6 +101,16 @@ export default function Page() {
               <h3>{e.name}</h3>
               <b>{e.degree}</b>
               <p>{e.summary}</p>
+              {e.name === "Florida Atlantic University" && (
+                <>
+                  <p>
+                    <strong>{data.achievement}</strong>
+                  </p>
+                  <a className="line" href={path("csirt")}>
+                    Explore my incident response exercise ↗
+                  </a>
+                </>
+              )}
               {e.links.map((id) => (
                 <a className="line" key={id} href={path(id)}>
                   {project(id).title} ↗
@@ -106,13 +121,20 @@ export default function Page() {
         </div>
       </section>
       <section id="about">
-        <small>03 / About me</small>
         <div className="pair">
           <div>
+            <Image
+              className="portrait"
+              src="/emmanuel-jean.jpg"
+              width={152}
+              height={152}
+              alt="Emmanuel Jean"
+            />
             <h2>How I work</h2>
             <p>{profile.bio}</p>
             <p>{profile.story}</p>
             <p>{profile.approach}</p>
+            <p>{profile.goal}</p>
             <a className="line" href="#entrepreneurship">
               Meet JH Tech House ↓
             </a>
@@ -122,12 +144,28 @@ export default function Page() {
         </div>
       </section>
       <section id="skills">
-        <small>04 / Skills in action</small>
         <h2>Technical skills</h2>
+        <div className="tiers">
+          {[
+            [
+              "Core strengths",
+              "Embedded development, Python automation and workforce operations",
+            ],
+            [
+              "Applied in projects",
+              "VHDL, C++, network analysis, Linux and Docker",
+            ],
+            ["Developing", "Edge computing and local AI for connected devices"],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <small>{k}</small>
+              <p>{v}</p>
+            </div>
+          ))}
+        </div>
         <Skills />
       </section>
       <section id="experience">
-        <small>05 / Professional background</small>
         <h2>Experience</h2>
         <p className="career">
           I work at the intersection of engineering and operations. Managing
@@ -157,7 +195,6 @@ export default function Page() {
         </div>
       </section>
       <section id="defense" className="immersive">
-        <small>06 / Interactive demonstrations</small>
         <h2>Engineering lab</h2>
         <div className="actions">
           <Link className="primary" href="/lab">
@@ -170,10 +207,29 @@ export default function Page() {
         <h3>Security operations</h3>
         <Security />
       </section>
+      <section id="journal" className="immersive">
+        <h2>Engineering journal</h2>
+        {notes.map((n) => (
+          <Link key={n.id} className="entry" href={"/journal#" + n.id}>
+            <small>{n.tag}</small>
+            <b>{n.title} ↗</b>
+          </Link>
+        ))}
+        <Link href="/journal" className="btn">
+          Read the journal
+        </Link>
+      </section>
       <section id="entrepreneurship">
         <article className="venture">
-          <small>07 / Co-founder · Pre-launch</small>
-          <h2>{venture.name}</h2>
+          <small>Co-founder · Pre-launch</small>
+          <h2 className="jhbrand">
+            <Image src="/jh.svg" width={56} height={56} alt="" />
+            {venture.name}
+          </h2>
+          <p>
+            Our goal is to give small teams practical tools they can understand,
+            maintain and adapt as their business grows.
+          </p>
           <p>{venture.focus}</p>
           <Link href={path("jh")}>My role and our approach ↗</Link>
           <Services />

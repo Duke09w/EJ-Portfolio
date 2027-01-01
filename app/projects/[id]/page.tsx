@@ -1,3 +1,6 @@
+import { notes } from "../../notes";
+import { briefs } from "../../briefs";
+import { Routing, Handoff, Scheduling } from "../../workbench";
 import { Services } from "../../services";
 import { Diagram } from "../../showcase";
 import Link from "next/link";
@@ -69,10 +72,34 @@ export default async function Detail({ params }: Route) {
         </small>
         <p>{p.application}</p>
       </article>
+      {briefs[id] && (
+        <>
+          <h3>Design objective</h3>
+          <p>{briefs[id][0]}</p>
+        </>
+      )}
       <Diagram id={id} />
       <h3>My contribution</h3>
       <p>{p.contribution}</p>
+      {briefs[id] && (
+        <>
+          <h3>Implementation</h3>
+          <p>{briefs[id][1]}</p>
+        </>
+      )}
+      {id === "shield" && (
+        <details className="labrow">
+          <summary>Prototype components</summary>
+          <p>Controller and host · ESP32 and Raspberry Pi 5</p>
+          <p>Inputs · Camera, PIR motion sensor and keypad</p>
+          <p>Outputs · OLED display, servo, buzzer and LEDs</p>
+          <p>Interfaces · Wi-Fi, HTTP, MJPEG, GPIO and I²C</p>
+        </details>
+      )}
       {id === "shield" && <Shield />}
+      {id === "home-lab" && <Routing />}
+      {id === "os" && <Scheduling />}
+      {id === "recruitment" && <Handoff />}
       {logic.includes(id) && <Lab id={id} />}
       {id === "monitor" && <Heat />}
       {p.category === "Security" && <Security />}
@@ -86,6 +113,19 @@ export default async function Detail({ params }: Route) {
           <p>{p.result}</p>
         </article>
       </div>
+      {briefs[id] && (
+        <>
+          <h3>Testing & verification</h3>
+          <p>{briefs[id][2]}</p>
+        </>
+      )}
+      {notes
+        .filter((n) => n.id === id)
+        .map((n) => (
+          <Link key={id} className="line" href={"/journal#" + id}>
+            Journal · {n.title} ↗
+          </Link>
+        ))}
       <article className="example">
         <h3>Worked example</h3>
         <p>{p.example}</p>

@@ -2,16 +2,16 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  background: #080b12;
+  background: #090d14;
 }
 body {
-  --bg: #080b12;
-  --surface: #111827;
-  --text: #f8fafc;
-  --sub: #abbad0;
-  --cyan: #35eaff;
+  --bg: #090d14;
+  --surface: #131c2b;
+  --text: #f1f5f9;
+  --sub: #b9c8de;
+  --cyan: #22d3ee;
   --border: #263247;
-  --glass: #080b12ea;
+  --glass: #090d14ea;
   color-scheme: dark;
   color: var(--text);
   background: var(--bg);
@@ -531,7 +531,7 @@ footer {
   height: 14vw;
   box-shadow:
     0 6px 0 #08142c,
-    0 8px 0 #35eaff;
+    0 8px 0 #22d3ee;
 }
 .pro .immersive,
 .pro .progress {
@@ -1318,4 +1318,207 @@ dialog input {
   .brief .actions > * {
     white-space: normal;
   }
+}
+nav {
+  font-size: 15px;
+  gap: clamp(12px, 1.2vw, 22px);
+}
+.hero h1 {
+  font-size: clamp(54px, 6.7vw, 94px);
+}
+.roles {
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.26;
+  max-width: 25ch;
+  letter-spacing: -0.035em;
+}
+.intro p {
+  max-width: 490px;
+}
+.lens {
+  margin-bottom: 34px;
+}
+.focuslinks,
+.entry,
+.jhbrand,
+.gantt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.focuslinks {
+  margin: 16px 0 26px;
+  gap: 9px;
+}
+.focuslinks a {
+  border-radius: 24px;
+  padding: 10px 15px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.focuslinks a:is(:hover, [aria-current]) {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-block: 32px;
+}
+.tiers > div {
+  padding-top: 15px;
+  border-top: 2px solid var(--border);
+}
+.entry {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+}
+.entry small {
+  min-width: 210px;
+}
+.entry b {
+  font: 550 clamp(18px, 2vw, 26px)/1.35 "Space Grotesk Variable";
+}
+#journal .btn {
+  margin-top: 24px;
+}
+.journal {
+  max-width: 840px;
+}
+.journal h2 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+.journal p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+.jhbrand img {
+  width: 1em;
+  height: 1em;
+}
+#chip-help {
+  margin: auto;
+  padding: 24px;
+  width: min(90vw, 450px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  font:
+    16px/1.55 "Inter Variable",
+    sans-serif;
+}
+#chip-help::backdrop {
+  background: #030815a8;
+}
+.gantt {
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+.gantt span {
+  min-width: 24px;
+  background: #16446c;
+  color: white;
+  text-align: center;
+  padding-block: 14px;
+  border-radius: 6px;
+}
+.gantt span:nth-child(2) {
+  background: #524493;
+}
+.gantt span:last-child {
+  background: #046358;
+}
+.route {
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-family: monospace;
+}
+.cover {
+  width: 100%;
+  height: 145px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #80ebfc;
+  background:
+    radial-gradient(ellipse at 35% 90%, #184475, transparent 80%),
+    repeating-linear-gradient(120deg, #14253b 0 1px, transparent 1px 14px),
+    #0c1525;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cover code {
+  max-width: 60%;
+  overflow-wrap: anywhere;
+  color: inherit;
+  letter-spacing: 0.5px;
+}
+.cover svg {
+  width: 38px;
+  height: 38px;
+}
+.cover.security,
+.cover.automation {
+  color: #dccaff;
+  background-color: #24183e;
+}
+.cover[style] {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #0f192b;
+}
+.cover.leadership[style] {
+  background-size: 86px;
+}
+.rows .cover,
+.pro .cover {
+  display: none;
+}
+@media (max-width: 860px) {
+  .tiers {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 13.2vw, 78px);
+  }
+  .jhbrand {
+    font-size: clamp(24px, 7vw, 42px);
+  }
+  .focuslinks a {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .entry {
+    gap: 4px;
+  }
+  .heroScene figcaption {
+    gap: 4px;
+  }
+  .heroScene figcaption button {
+    font-size: 11px;
+    padding: 8px;
+  }
+}
+@media print {
+  .cv .focuslinks {
+    display: none;
+  }
+}
+#about .portrait {
+  display: block;
+  border-radius: 24px;
+  margin-bottom: 1.5rem;
+  object-fit: cover;
+  object-position: center 25%;
 }

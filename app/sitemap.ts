@@ -3,6 +3,7 @@ export default function sitemap() {
   return [
     "/",
     "/projects",
+    "/journal",
     "/resume",
     "/lab",
     "/contact",

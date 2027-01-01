@@ -1,14 +1,16 @@
 {
+  "achievement": "CodePath Intermediate Cybersecurity | Certificate of Achievement with Honors",
   "profile": {
     "name": "Emmanuel Jean",
-    "headline": "Embedded systems, automation & operations",
-    "statement": "I’m a co-founder of JH Tech House and a site administrator and hiring manager at FleetLogix. I build connected devices and software that help teams track events and cut down on repetitive work.",
+    "headline": "Embedded systems & software automation",
+    "statement": "I build connected devices and automate repetitive work. As co-founder of JH Tech House and a hiring manager at FleetLogix, I bring the people who use a system into the design process.",
     "bio": "I’m Emmanuel Jean, a South Florida professional working across computer engineering, cybersecurity and workforce operations. At FleetLogix, I coordinate hiring, onboarding and reporting for a workforce of more than 100 people.",
     "languages": ["English", "French", "Haitian Creole"],
     "region": "South Florida, USA",
     "portrait": null,
     "story": "My interview scheduling prototype grew out of a task I knew firsthand. Every time an interview moved, the same details needed attention in more than one place. I used Python and Playwright to explore which steps software could handle while keeping the hiring decision with a person.",
-    "approach": "My earlier work in fraud analysis taught me to check what the evidence actually proves. On SHIELD, that meant asking a practical question. If the controller receives an unlock command, how do we know the lock moved? That distinction guides how I test hardware and design the information people see on a dashboard."
+    "approach": "My earlier work in fraud analysis taught me to check what the evidence actually proves. On SHIELD, that meant asking a practical question. If the controller receives an unlock command, how do we know the lock moved? That distinction guides how I test hardware and design the information people see on a dashboard.",
+    "goal": "I’m interested in engineering roles where I can connect hardware, software and security, from validating a sensor reading to building the tools people use to act on it."
   },
   "projects": [
     {
@@ -750,7 +752,7 @@
       "id": "fleet",
       "organization": "FleetLogix",
       "role": "Site Administrator & Hiring Manager",
-      "description": "I coordinate hiring, onboarding, compliance and workforce reporting for more than 100 employees. I also support our transition between recruiting platforms.",
+      "description": "I coordinate recruiting, onboarding, compliance and workforce reporting for more than 100 employees. I support a recruiting platform migration, help staff follow consistent documentation procedures and translate scheduling problems into automation prototypes.",
       "start": "2023-10",
       "end": null,
       "link": "recruitment"
@@ -760,7 +762,7 @@
     {
       "name": "Florida Atlantic University",
       "degree": "Computer Engineering · Minor in Cybersecurity",
-      "summary": "In digital systems and software design labs, I test how hardware and code work together in connected devices.",
+      "summary": "My work spans embedded systems, digital design, computer architecture and cybersecurity. Data structures, systems programming and operating systems inform how I design and test software.",
       "links": ["comparator", "swiftride"]
     },
     {
@@ -839,6 +841,11 @@
     ]
   ],
   "ideas": [
+    [
+      "Applicant tracking system",
+      "Build a hiring workspace with candidate stages, interview scheduling, role-based permissions and an audit trail. Start with synthetic records and test handoffs before using real data.",
+      ""
+    ],
     [
       "Physical heat monitor",
       "Connect a sensor to a microcontroller and compare a short temperature spike with sustained heat.",

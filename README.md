@@ -65,3 +65,9 @@ With a production instance running, install Python Playwright and Chromium. Run 
 For organizations using a private certificate authority, supply an approved trust bundle to Docker BuildKit with `docker build --secret id=ca_bundle,src=/path/to/approved.pem -t ej-portfolio .`. This extends certificate trust during npm installation only. The bundle is not copied into the image.
 
 The projects archive starts in Featured mode. Use All projects to clear filters. Search and dropdowns query the full catalog. In the terminal, type `archive` to see project ids, then enter an id to open its page. The terminal uses a fixed command list and never executes system commands. Theme and professional view preferences stay in browser storage.
+
+### Portfolio updates
+
+Visit `/resume` for role-specific views, `/journal` for engineering notes and `/lab` for the interactive models. The About section includes a portrait when `public/emmanuel-jean.jpg` is present at build time.
+
+After a production build, run `node scripts/links.mjs` to check internal targets. With the server running, use `python scripts/check-views.py` and `python scripts/check.py` for browser checks. Set `TEST_URL` to override the default local address.

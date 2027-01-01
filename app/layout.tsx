@@ -31,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer className="wrap flex justify-between">
           <span>© {data.profile.name}</span>
           <Link href="/projects">Projects</Link>
+          <Link href="/journal">Journal</Link>
           <Link href="/resume">Résumé</Link>
           <a href={data.social.linkedin}>LinkedIn</a>
           <a href={data.social.github}>GitHub</a>

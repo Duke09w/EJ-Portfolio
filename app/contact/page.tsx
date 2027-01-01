@@ -5,11 +5,16 @@ export default async function Page({
 }: {
   searchParams: Promise<{ topic?: string }>;
 }) {
-  const business = (await searchParams).topic === "business";
+  const { topic } = await searchParams;
   return (
     <main className="wrap" id="main">
       <section id="contact">
-        <Contact form business={business} />
+        <Contact
+          key={topic}
+          form
+          business={topic === "business"}
+          job={topic === "job"}
+        />
       </section>
     </main>
   );
