@@ -7,6 +7,7 @@ import "./style.css";
 import data, { site } from "./data";
 import { Header } from "./ui";
 export const metadata: Metadata = {
+  icons: { icon: "/ej-mark.svg" },
   metadataBase: new URL(site),
   title: {
     default: "Emmanuel Jean | Computer Engineering & Cybersecurity",

@@ -18,16 +18,16 @@ writeFileSync(
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emmanuel Jean | Engineering portfolio</title>
 <style>
-body{background:linear-gradient(135deg,#e7fbf6,#f2f7ff 45%,#fafaff) fixed;color:#152743;font:17px/1.6 system-ui;margin:auto;width:min(92%,1050px);padding:3vh 0 10vh}
+body{background:#101114;color:#ede9e1;font:17px/1.6 system-ui;margin:auto;width:min(92%,1050px);padding:3vh 0 10vh}
 nav,div{display:flex;gap:1em;flex-wrap:wrap}nav{align-items:center}nav strong{margin-right:auto}
-a,small{color:#00675e;font-weight:650}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.06em;margin:6vh 0 0;line-height:1.1}
-h2{margin:2em 0 .6em}h3{line-height:1.3;margin:.5em 0}p{max-width:74ch;color:#425774}
-article,details{background:#ffffffeb;border:1px solid #d5e5ef;border-radius:18px;padding:1.2em;box-shadow:0 8px 24px #194c7710;flex:1 1 350px}
-details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#075ac0}
+a,small{color:#f59e65;font-weight:650}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.06em;margin:6vh 0 0;line-height:1.1}
+h2{margin:2em 0 .6em}h3{line-height:1.3;margin:.5em 0}p{max-width:74ch;color:#bdbbc1}
+article,details{background:#1c1e23;border:1px solid #393a40;border-radius:18px;padding:1.2em;box-shadow:0 8px 24px #194c7710;flex:1 1 350px}
+details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#a9a4e8}
 </style>
 <nav id="top"><strong>EJ / Portfolio</strong><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="${d.social.github}">GitHub</a><a href="${d.social.linkedin}">LinkedIn</a></nav>
-<h1>${escape(d.profile.name)}</h1><h3>${escape(d.profile.headline)}</h3><p>${escape(d.profile.statement)}</p><p>${escape(d.profile.story)}</p><p>${escape(d.profile.approach)}</p>
-<h2>Education</h2><div>${cards(
+<h1>${escape(d.profile.name)}</h1><h3>${escape(d.profile.headline)}</h3><p>${escape(d.profile.statement)}</p>
+<h2>Education</h2><p>${escape(d.achievement)}</p><div>${cards(
     d.education,
     (x) => x.name,
     (x) => x.degree,
@@ -48,7 +48,7 @@ ${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(
     (x) => x.description,
   )}</div>
 <h3>Additional experience</h3><p>${escape(d.experienceSummary)}</p>
-<h2>JH Tech House · Pre-launch</h2><p>${escape(d.venture.focus)}</p><div>${cards(d.venture.services,x=>x.title,()=>"Planned services",x=>x.body)}</div><p><a href="${d.social.linkedin}">Discuss a project on LinkedIn ↗</a></p><h2>Prospective projects</h2><div>${cards(
+<h2>Research & development</h2><div>${cards(
     d.ideas,
     (x) => x[0],
     () => "Concept",

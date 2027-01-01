@@ -42,8 +42,8 @@ with sync_playwright() as p:
    t.reload();t.wait_for_selector("body.light")
    t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body:not(.light)")
    t.set_viewport_size({'width':390,'height':844})
-   t.click('.menu');t.click('nav a[href="/#education"]')
-   t.wait_for_url('**/#education')
+   t.click('.menu');t.click('nav a[href="/#capabilities"]')
+   t.wait_for_url('**/#capabilities')
    for item in data['projects']:
     go('/projects/'+item['id'])
     assert t.inner_text('h1')==item['title']
@@ -58,8 +58,10 @@ with sync_playwright() as p:
    t.locator("output").filter(has_text="A > B").wait_for()
    go('/contact');t.fill('textarea','Test draft');t.click('form button');t.wait_for_selector('form p:not(:empty)')
   else:
+   t.get_by_text("Assemble",exact=True).click()
    t.get_by_text('Separate layers').click()
    t.get_by_text('Assemble',exact=True).wait_for()
+   t.click("#skills summary")
    t.locator('#skills').scroll_into_view_if_needed()
    t.wait_for_selector('#skills canvas')
    t.fill('[aria-label="Search skills"]','GPIO')

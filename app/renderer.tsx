@@ -10,9 +10,10 @@ export type Props = {
   selected?: number;
   choose?: (n: number) => void;
   exploded?: boolean;
+  paused?: boolean;
 };
-const cyan = "#35eaff",
-  base = "#142745";
+const copper = "#f59e65",
+  base = "#26262c";
 const arr = (n: number) => Array.from({ length: n }, (_, i) => i);
 function Box({
   at,
@@ -38,129 +39,124 @@ function Box({
     </mesh>
   );
 }
-function Label() {
-  const [map] = useState(() => {
-    const c = document.createElement("canvas");
-    c.width = c.height = 512;
-    const g = c.getContext("2d")!;
-    g.fillStyle = "#132440";
-    g.fillRect(0, 0, 512, 512);
-    g.strokeStyle = "#429dbb";
-    g.lineWidth = 4;
-    g.strokeRect(14, 14, 484, 484);
-    g.fillStyle = "#dfffff";
-    g.textAlign = "center";
-    g.font = "bold 214px sans-serif";
-    g.fillText("EJ", 256, 307);
-    g.font = "26px monospace";
-    g.fillText("C O R E   /   0 1", 256, 382);
-    g.fillStyle = "#5cecff";
-    g.fillRect(40, 40, 22, 22);
-    const t = new T.CanvasTexture(c);
-    t.colorSpace = T.SRGBColorSpace;
-    return t;
-  });
-  useEffect(() => () => map.dispose(), [map]);
-  return (
-    <mesh position={[0, 0.151, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[1.98, 1.98]} />
-      <meshBasicMaterial map={map} />
-    </mesh>
-  );
-}
-function Chip({ exploded }: Props) {
-  const group = useRef<T.Group>(null!),
-    top = useRef<T.Group>(null!),
-    mid = useRef<T.Group>(null!);
-  const invalidate = useThree((s) => s.invalidate);
-  useFrame(({ pointer, clock, camera }) => {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = clock.elapsedTime;
-    if (!still) {
-      camera.position.z = 8.6 + 0.85 * Math.exp(-t * 2);
-      camera.position.x = 0.12 * pointer.x;
-      camera.lookAt(0, 0, 0);
+function Board({ n, options }: { n: number; options: Props }) {
+  const active = options.selected === n,
+    group = useRef<T.Group>(null!);
+  const y = (n - 2) * (options.exploded ? 0.91 : 0.34);
+  useFrame(({ invalidate }, dt) => {
+    const pos = group.current.position;
+    if (
+      options.paused ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      pos.y = y;
+    else if (Math.abs(pos.y - y) > 0.001) {
+      pos.y = T.MathUtils.damp(pos.y, y, 11, Math.min(dt, 0.05));
+      invalidate();
     }
-    group.current.rotation.y = still
-      ? -0.55
-      : -0.55 + pointer.x * 0.19 + Math.sin(t * 0.32) * 0.08;
-    group.current.rotation.x = still ? 0.74 : 0.74 - pointer.y * 0.13;
-    const y = exploded ? 1.56 : 0.69;
-    top.current.position.y = still
-      ? y
-      : T.MathUtils.lerp(
-          top.current.position.y,
-          y + Math.sin(t * 1.4) * 0.05,
-          0.12,
-        );
-    mid.current.position.y = still
-      ? y * 0.46
-      : T.MathUtils.lerp(mid.current.position.y, y * 0.46, 0.12);
-    if (!still) invalidate();
   });
+  const metal = active ? "#F59E65" : "#777880";
   return (
-    <group ref={group} position={[0, exploded ? -0.65 : -0.35, 0]}>
-      <Box at={[0, -0.15, 0]} size={[4, 0.22, 4]} />
-      <Box at={[0, -0.1, 0]} size={[4.02, 0.03, 4.02]} glow color="#177dff" />
-      <Box at={[0, 0, 0]} size={[3.98, 0.09, 3.98]} color="#11213c" />
-      {arr(4).map((k) => (
-        <group key={k} rotation={[0, (k * Math.PI) / 2, 0]}>
-          {arr(13).map((j) => {
-            const x = (j - 6) * 0.215;
-            return (
-              <group key={j}>
-                <Line
-                  points={[
-                    [x, 0.05, 1],
-                    [x, 0.05, 1.44],
-                    [x * 1.23, 0.05, 1.72],
-                    [x * 1.23, 0.05, 1.95],
-                  ]}
-                  color={j % 3 ? "#337ec1" : cyan}
-                  lineWidth={1.3}
-                />
-                <Box
-                  at={[x * 1.23, 0.06, 1.94]}
-                  size={[0.055, 0.025, 0.06]}
-                  color={j % 3 ? "#7ba6d7" : cyan}
-                  glow={j % 3 === 0}
-                />
-                <Box
-                  at={[x, 0.15, 1.31]}
-                  size={[0.095, 0.2, 0.24]}
-                  color="#9ab6d3"
-                />
-              </group>
-            );
-          })}
+    <group
+      ref={group}
+      onClick={(e) => {
+        e.stopPropagation();
+        options.choose?.(n);
+      }}
+    >
+      <Box
+        at={[0, 0, 0]}
+        size={[3.76, 0.095, 2.5]}
+        color={active ? "#7f472d" : "#24252b"}
+      />
+      <Box at={[0, -0.04, 0]} size={[3.78, 0.025, 2.52]} color={metal} />
+      {arr(4).map((i) => (
+        <group
+          key={i}
+          position={[(i % 2 ? 1 : -1) * 1.68, 0, (i < 2 ? 1 : -1) * 1.05]}
+        >
+          <mesh>
+            <cylinderGeometry args={[0.095, 0.095, 0.22, 12]} />
+            <meshStandardMaterial color={metal} metalness={0.65} />
+          </mesh>
+          <mesh position={[0, 0.112, 0]}>
+            <cylinderGeometry args={[0.05, 0.05, 0.01, 6]} />
+            <meshStandardMaterial color="#141417" />
+          </mesh>
+        </group>
+      ))}
+      {arr(12).map((i) => (
+        <group key={i}>
           <Box
-            at={[1.68, 0.15, 1.68]}
-            size={[0.35, 0.18, 0.34]}
-            color="#354867"
+            at={[-1.38 + i * 0.245, 0.06, 1.08]}
+            size={[0.115, 0.028, 0.19]}
+            color="#cf8554"
           />
           <Box
-            at={[1.68, 0.25, 1.68]}
-            size={[0.2, 0.02, 0.2]}
-            color={cyan}
-            glow
+            at={[-1.38 + i * 0.245, 0.055, 0.71]}
+            size={[0.019, 0.011, 0.67]}
+            color={metal}
+          />
+          <Box
+            at={[-1.27 + i * 0.23, 0.11, -0.84]}
+            size={[0.14, 0.12, 0.24]}
+            color={i === n ? "#a9a4e8" : "#63626a"}
           />
         </group>
       ))}
-      <group ref={mid}>
-        <Box at={[0, 0, 0]} size={[2.67, 0.2, 2.67]} color="#35507b" />
-        <Box at={[0, 0.1, 0]} size={[2.68, 0.045, 2.68]} glow color={cyan} />
-        <Box at={[0, 0.17, 0]} size={[2.45, 0.12, 2.45]} />
-      </group>
-      <group ref={top}>
-        <Box at={[0, 0, 0]} size={[2.16, 0.29, 2.16]} color="#8298ba" />
+      {arr((n % 3) + 1).map((i) => (
         <Box
-          at={[0, -0.13, 0]}
-          size={[2.18, 0.04, 2.18]}
-          color="#247aff"
-          glow
+          key={i}
+          at={[(i - (n % 3) / 2) * 0.82, 0.14, 0]}
+          size={[0.73, 0.18, 0.94]}
+          color="#101114"
         />
-        <Label />
-      </group>
+      ))}
+      {arr(2).map((i) => (
+        <Box
+          key={i}
+          at={[(i ? 1 : -1) * 1.65, 0.16, 0]}
+          size={[0.53, 0.21, 0.75]}
+          color="#a6a09b"
+        />
+      ))}
+      {active && (
+        <Line
+          points={[
+            [-1.91, 0.055, -1.28],
+            [1.91, 0.055, -1.28],
+            [1.91, 0.055, 1.28],
+            [-1.91, 0.055, 1.28],
+            [-1.91, 0.055, -1.28],
+          ]}
+          color={copper}
+          lineWidth={2}
+        />
+      )}
+    </group>
+  );
+}
+function Chip(props: Props) {
+  return (
+    <group rotation={[0.38, -0.59, 0]}>
+      {arr(5).map((i) => (
+        <Board key={i} n={i} options={props} />
+      ))}
+      {[-1, 1].map((i) => (
+        <Line
+          key={i}
+          points={[
+            [i * 1.68, -(props.exploded ? 1.82 : 0.68), 1.05],
+            [i * 1.68, 0, 1.05],
+            [i * 1.68, props.exploded ? 1.82 : 0.68, 1.05],
+          ]}
+          color={i === 1 ? copper : "#a9a4e8"}
+          dashed
+          dashSize={0.09}
+          gapSize={0.05}
+          lineWidth={2}
+        />
+      ))}
     </group>
   );
 }
@@ -170,9 +166,9 @@ function Sign({ text, active = false }: { text: string; active?: boolean }) {
     c.width = 512;
     c.height = 100;
     const g = c.getContext("2d")!;
-    g.fillStyle = "#101e33";
+    g.fillStyle = "#1c1e23";
     g.fillRect(0, 0, 512, 100);
-    g.strokeStyle = cyan;
+    g.strokeStyle = copper;
     g.lineWidth = 5;
     g.strokeRect(0, 0, 512, 100);
     g.fillStyle = "white";
@@ -189,7 +185,7 @@ function Sign({ text, active = false }: { text: string; active?: boolean }) {
       <spriteMaterial
         depthTest={false}
         map={texture}
-        color={active ? cyan : "white"}
+        color={active ? copper : "white"}
       />
     </sprite>
   );
@@ -263,7 +259,7 @@ function Module({ n }: { n: number }) {
             <ringGeometry
               args={[0.1 + j * 0.2, 0.17 + j * 0.2, 25, 1, 0, Math.PI / 2]}
             />
-            <meshBasicMaterial color={cyan} />
+            <meshBasicMaterial color={copper} />
           </mesh>
         ))}
       </>
@@ -276,7 +272,7 @@ function Module({ n }: { n: number }) {
           key={j}
           at={[-0.15 + j * 0.03, 0.26, -0.21 + j * 0.13]}
           size={[0.49 + j * 0.06, 0.02, 0.04]}
-          color={j ? cyan : "#2590ef"}
+          color={j ? copper : "#2590ef"}
           glow
         />
       ))}
@@ -301,7 +297,7 @@ function Equipment({ selected, choose, exploded }: Props) {
                 [x, -0.2, 0],
                 [0, -0.2, 0],
               ]}
-              color={on ? cyan : "#4482ac"}
+              color={on ? copper : "#4482ac"}
               lineWidth={2}
             />
             <group
@@ -326,7 +322,7 @@ function Equipment({ selected, choose, exploded }: Props) {
                       (Math.floor(j / 3) - 1.5) * 0.21,
                     ]}
                     size={[0.18, 0.1, 0.14]}
-                    color={cyan}
+                    color={copper}
                   />
                 ))
               ) : i === 3 ? (
@@ -361,12 +357,12 @@ function Network({ selected, choose }: Props) {
           <group key={i}>
             <Line
               points={[[0, 0, 0], pos]}
-              color={selected === i ? cyan : "#5478ab"}
+              color={selected === i ? copper : "#5478ab"}
             />
             <mesh position={pos} onClick={() => choose?.(i)}>
               <icosahedronGeometry args={[0.23, 1]} />
               <meshStandardMaterial
-                color={selected === i ? cyan : "#367aff"}
+                color={selected === i ? copper : "#367aff"}
                 wireframe={false}
               />
             </mesh>
@@ -378,7 +374,7 @@ function Network({ selected, choose }: Props) {
       })}
       <mesh>
         <icosahedronGeometry args={[0.68, 1]} />
-        <meshBasicMaterial wireframe color={cyan} />
+        <meshBasicMaterial wireframe color={copper} />
       </mesh>
     </>
   );
@@ -417,9 +413,9 @@ export default function Renderer({
       <Fit mode={mode} />
       <ambientLight intensity={1.6} />
       <directionalLight position={[-3, 6, 5]} intensity={3} />
-      <pointLight position={[2, 3, 2]} intensity={24} color="#44abff" />
+      <pointLight position={[2, 3, 2]} intensity={24} color="#ffae73" />
       {chip && (
-        <directionalLight position={[4, 2, -3]} intensity={2} color="#9a88ff" />
+        <directionalLight position={[4, 2, -3]} intensity={2} color="#a9a4e8" />
       )}
       {chip ? (
         <Chip {...props} />
@@ -428,14 +424,14 @@ export default function Renderer({
       ) : (
         <Equipment {...props} />
       )}
-      {!chip && (
+      {
         <OrbitControls
           enablePan={false}
-          enableZoom={mode === "shield"}
+          enableZoom={mode !== "network"}
           minDistance={4}
           maxDistance={36}
         />
-      )}
+      }
     </Canvas>
   );
 }

@@ -2,9 +2,9 @@
   "achievement": "CodePath Intermediate Cybersecurity | Certificate of Achievement with Honors",
   "profile": {
     "name": "Emmanuel Jean",
-    "headline": "Embedded systems & software automation",
-    "statement": "I build connected devices and automate repetitive work. As co-founder of JH Tech House and a hiring manager at FleetLogix, I bring the people who use a system into the design process.",
-    "bio": "I’m Emmanuel Jean, a South Florida professional working across computer engineering, cybersecurity and workforce operations. At FleetLogix, I coordinate hiring, onboarding and reporting for a workforce of more than 100 people.",
+    "headline": "Computer engineering, software & cybersecurity",
+    "statement": "I connect embedded devices to applications, test infrastructure and build tools for operational workflows.",
+    "bio": "I work across embedded systems, software and cybersecurity. My projects trace how sensor readings, network events and workflow records become decisions that people can verify.",
     "languages": ["English", "French", "Haitian Creole"],
     "region": "South Florida, USA",
     "portrait": null,
@@ -64,7 +64,9 @@
       "featured": true,
       "contribution": "I brought temperature, ambient light and ultrasonic distance readings into one ESP32 monitoring loop.",
       "example": "A temperature spike and a sustained rise can reach the same peak. In the simulator, compare how long each stays above the threshold. A duration rule can filter brief spikes at the cost of a slower warning.",
-      "application": "A facilities team could use this approach to distinguish a brief temperature spike near a doorway from sustained heat in a storage area. The next step is to compare sensor readings with a reference thermometer before setting an alert threshold."
+      "application": "A facilities team could use this approach to distinguish a brief temperature spike near a doorway from sustained heat in a storage area. The next step is to compare sensor readings with a reference thermometer before setting an alert threshold.",
+      "challenge": "A single noisy reading can trigger an unnecessary warning. The browser model isolates duration from temperature.",
+      "next": "Compare the readings with a calibrated reference and test how the alert recovers after a sensor disconnect."
     },
     {
       "id": "swiftride",
@@ -106,7 +108,8 @@
       "challenge": "Scheduling crosses browser and spreadsheet boundaries. A live rollout would need exception handling and a human review step.",
       "contribution": "I used Python and Playwright to map scheduling information from Google Sheets into Paycor form steps.",
       "example": "Suppose an interview time changes after a row has been read. A production version should recheck the source before submission and flag a mismatch for a recruiter. This would prevent a stale calendar entry from becoming a confirmed appointment.",
-      "application": "When an interview moves, a recruiter may have to update the same information in multiple places. I chose the transfer between a spreadsheet and a scheduling form as a starting point because someone can check the proposed entry before it affects an applicant."
+      "application": "When an interview moves, a recruiter may have to update the same information in multiple places. I chose the transfer between a spreadsheet and a scheduling form as a starting point because someone can check the proposed entry before it affects an applicant.",
+      "next": "Test the review step against synthetic schedule changes before considering a supervised pilot."
     },
     {
       "id": "comparator",
@@ -120,7 +123,9 @@
       "featured": true,
       "contribution": "I expressed the same comparison four ways in VHDL so I could compare each implementation against one truth table.",
       "example": "With A = 10 and B = 01 in binary, only the greater-than output should be high. Reversing the operands should swap the active output. Four possible values on each side give 16 pairs per implementation.",
-      "application": "A controller comparing a sensor value with a threshold needs a precise answer at the boundary. The equality output lets a designer decide whether a reading exactly at the limit should trigger an action."
+      "application": "A controller comparing a sensor value with a threshold needs a precise answer at the boundary. The equality output lets a designer decide whether a reading exactly at the limit should trigger an action.",
+      "challenge": "Different VHDL structures should produce the same one-hot output. The browser model cannot establish timing on the board.",
+      "next": "Run a common testbench against all four designs and compare synthesis reports."
     },
     {
       "id": "alu",
@@ -231,7 +236,9 @@
       "featured": true,
       "contribution": "I configured VMware networking, deployed a Next.js container with Docker Compose and limited SSH access to the private VMware subnet.",
       "example": "A local HTTP response confirms that the application is running. It does not establish public reachability. Checking the tunnel connection separately helped me distinguish application health from network access.",
-      "application": "A portfolio should remain available when its owner turns off a personal computer. Moving the public site to Vercel let me shut down the local container and keep the Ubuntu environment for private testing."
+      "application": "A portfolio should remain available when its owner turns off a personal computer. Moving the public site to Vercel let me shut down the local container and keep the Ubuntu environment for private testing.",
+      "challenge": "A healthy container alone does not establish which network interfaces expose the application.",
+      "next": "Repeat the deployment from a clean VM and verify the service bindings after a reboot."
     },
     {
       "id": "phishing",
@@ -247,10 +254,12 @@
       "summary": "I investigated suspicious email activity in captured traffic.",
       "architecture": "Filtering for SMTP narrowed the capture to message exchanges. I compared sender information with the message contents.",
       "result": "I documented the evidence for suspected phishing, separating observable facts from conclusions.",
-      "featured": false,
+      "featured": true,
       "contribution": "I used Wireshark to isolate SMTP exchanges and compare the sender information with what the message asked the recipient to do.",
       "example": "A display name can imply an internal sender while the message references an unfamiliar destination. A useful report records those observations separately from the judgment that the message looks suspicious.",
-      "application": "A support team needs enough evidence to decide whether to warn other recipients. Capturing the sender details, message request and observed destination gives another analyst a starting point for review."
+      "application": "A support team needs enough evidence to decide whether to warn other recipients. Capturing the sender details, message request and observed destination gives another analyst a starting point for review.",
+      "challenge": "A destination in a capture can support an investigation without proving intent or compromise.",
+      "next": "Compare the same indicators against a clean traffic baseline and document false positives."
     },
     {
       "id": "audit",
@@ -743,7 +752,7 @@
       "id": "jh",
       "organization": "JH Tech House",
       "role": "Co-founder",
-      "description": "I shape our technical services with my co-founder, plan the website and work through deployment and maintenance requirements. My focus is turning business problems into prototypes that a team can evaluate.",
+      "description": "JH Tech House is in pre-launch planning. I work with my co-founder on technical requirements, website prototypes and deployment options.",
       "start": "2026-12",
       "end": null,
       "link": "jh"

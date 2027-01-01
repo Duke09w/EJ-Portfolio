@@ -4,15 +4,16 @@ export type Portfolio = typeof data;
 export type Project = Portfolio["projects"][number];
 export const project = (id: string) => data.projects.find((p) => p.id === id)!;
 export const path = (id: string) => "/projects/" + id;
-const deployment = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const deployment =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export const site =
   process.env.SITE_URL?.replace(/\/+$/, "") ||
   (deployment ? `https://${deployment}` : "http://localhost:3000");
 export const sections = [
+  "Overview",
+  "Capabilities",
   "Projects",
-  "Education",
-  "About",
-  "Skills",
+  "Engineering Lab",
   "Experience",
   "Contact",
 ];

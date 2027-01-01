@@ -1,4 +1,9 @@
 export const briefs: Record<string, string[]> = {
+  phishing: [
+    "Determine whether a suspicious email warrants escalation.",
+    "Correlate message clues with observed network destinations and record the evidence behind each conclusion.",
+    "Compare the timeline with a known benign session. The lab models triage and does not establish whether a real device was compromised.",
+  ],
   shield: [
     "Connect a motion event to a camera view and an alert while keeping device access separate from viewer access.",
     "A PIR sensor feeds the ESP32. The Pi receives telemetry over Wi-Fi and serves the camera feed and event history to the web and Windows clients.",

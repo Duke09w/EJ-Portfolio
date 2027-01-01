@@ -2,16 +2,17 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  background: #090d14;
+  background: #101114;
 }
 body {
-  --bg: #090d14;
-  --surface: #131c2b;
-  --text: #f1f5f9;
-  --sub: #b9c8de;
-  --cyan: #22d3ee;
-  --border: #263247;
-  --glass: #090d14ea;
+  --violet: #a9a4e8;
+  --bg: #101114;
+  --surface: #1c1e23;
+  --text: #ede9e1;
+  --sub: #bdbbc1;
+  --accent: #f59e65;
+  --border: #393a40;
+
   color-scheme: dark;
   color: var(--text);
   background: var(--bg);
@@ -21,13 +22,14 @@ body {
   min-height: 100vh;
 }
 .light {
-  --bg: #f5fbff;
-  --text: #101b31;
+  --violet: #58509a;
+  --bg: #f6f3ed;
+  --text: #19191b;
   --surface: white;
-  --sub: #415674;
-  --border: #c8dfe4;
-  --cyan: #006966;
-  --glass: #f5fbffed;
+  --sub: #504e54;
+  --border: #d6d1ca;
+  --accent: #933f11;
+
   color-scheme: light;
 }
 .wrap {
@@ -38,8 +40,8 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--glass);
-  backdrop-filter: blur(16px);
+  background: var(--bg);
+
   border-bottom: 1px solid var(--border);
 }
 .bar,
@@ -59,7 +61,7 @@ figcaption {
 }
 .progress {
   height: 2px;
-  background: var(--cyan);
+  background: var(--accent);
   position: absolute;
   width: 100%;
   transform: scaleX(0);
@@ -87,7 +89,7 @@ small,
 .logo span,
 h1 span,
 output {
-  color: var(--cyan);
+  color: var(--accent);
 }
 .logo {
   font: bold 26px "Space Grotesk Variable";
@@ -121,11 +123,11 @@ button:hover,
 .btn:hover,
 button[aria-pressed="true"],
 .card:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--cyan) 11%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
 }
 .controls {
   gap: 5px;
@@ -157,13 +159,13 @@ svg {
   padding: 13px 19px;
 }
 .primary {
-  background: #2563eb;
+  background: #f59e65;
   color: white;
-  border-color: #407bfa;
-  box-shadow: 0 5px 26px #2563eb29;
+  border-color: #f59e65;
+  box-shadow: 0 5px 26px #f59e6529;
 }
 .primary:hover {
-  background: #194ec3;
+  background: #ffb782;
   color: white;
 }
 .actions {
@@ -194,7 +196,7 @@ section {
   z-index: -2;
   background: radial-gradient(
     ellipse 47% 74% at 76% 45%,
-    #1857ba34,
+    #c8793934,
     transparent
   );
 }
@@ -211,8 +213,8 @@ section {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(#5388cb25 1px, transparent 1px),
-    linear-gradient(90deg, #5388cb25 1px, transparent 1px);
+    linear-gradient(#f59e6525 1px, transparent 1px),
+    linear-gradient(90deg, #f59e6525 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse, black 25%, transparent 75%);
 }
@@ -253,10 +255,10 @@ small {
 i {
   display: inline-block;
   border-radius: 50%;
-  background: var(--cyan);
+  background: var(--accent);
   width: 7px;
   height: 7px;
-  box-shadow: 0 0 12px #22d3ee;
+  box-shadow: 0 0 12px #f59e65;
   margin-right: 6px;
 }
 h1,
@@ -278,7 +280,7 @@ em {
   font-style: normal;
 }
 h1 span {
-  color: #417fff;
+  color: #f59e65;
 }
 .roles {
   display: block;
@@ -315,7 +317,7 @@ article,
 .card,
 dialog,
 details {
-  background: linear-gradient(125deg, #3062ae0d, transparent), var(--surface);
+  background: linear-gradient(125deg, #e3bda60d, transparent), var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: clamp(20px, 2.2vw, 32px);
@@ -338,13 +340,13 @@ article small {
   height: 68px;
   color: white;
   font-size: 25px;
-  background: linear-gradient(135deg, #2563eb, #114059);
+  background: linear-gradient(135deg, #f59e65, #114059);
   border-radius: 50%;
 }
 .world {
   position: relative;
   min-height: 440px;
-  background: radial-gradient(ellipse, #1242a337, transparent);
+  background: radial-gradient(ellipse, #b6794f37, transparent);
   isolation: isolate;
 }
 .world .scene {
@@ -353,16 +355,16 @@ article small {
   margin: auto;
 }
 .tag {
-  background: #101e33;
-  color: #dbf6ff;
-  border: 1px solid #385675;
+  background: #1c1e23;
+  color: #ede9e1;
+  border: 1px solid #585859;
   padding: 5px 8px;
   border-radius: 7px;
   white-space: nowrap;
   min-height: auto;
 }
 button.tag[aria-pressed="true"] {
-  background: #123052;
+  background: #39312e;
 }
 .search {
   flex-wrap: wrap;
@@ -394,7 +396,7 @@ textarea {
 .card > svg {
   width: 32px;
   height: 32px;
-  color: var(--cyan);
+  color: var(--accent);
   margin-bottom: 24px;
 }
 .card h3 svg {
@@ -430,14 +432,14 @@ summary strong {
 }
 summary:after {
   content: "+";
-  color: var(--cyan);
+  color: var(--accent);
   font-size: 24px;
 }
 details[open] summary:after {
   content: "−";
 }
 .venture {
-  background: linear-gradient(110deg, var(--surface) 50%, #2563eb47);
+  background: linear-gradient(110deg, var(--surface) 50%, #f59e6547);
   padding: 6%;
 }
 .detail {
@@ -461,7 +463,7 @@ details[open] summary:after {
 input[type="range"] {
   display: block;
   width: 100%;
-  accent-color: #367bf5;
+  accent-color: #f59e65;
 }
 .output {
   display: flex;
@@ -476,7 +478,7 @@ code {
 }
 .path button:not(:last-child):after {
   content: "→";
-  color: var(--cyan);
+  color: var(--accent);
 }
 dialog {
   margin: auto;
@@ -512,7 +514,7 @@ footer {
   top: 0;
 }
 :focus-visible {
-  outline: 3px solid var(--cyan);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 .fallback {
@@ -531,7 +533,7 @@ footer {
   height: 14vw;
   box-shadow:
     0 6px 0 #08142c,
-    0 8px 0 #22d3ee;
+    0 8px 0 #f59e65;
 }
 .pro .immersive,
 .pro .progress {
@@ -712,7 +714,7 @@ footer {
 }
 .telemetry b {
   display: block;
-  color: var(--cyan);
+  color: var(--accent);
 }
 @media (max-width: 600px) {
   .world {
@@ -736,9 +738,9 @@ footer {
   color: var(--sub);
 }
 .bits .lit {
-  background: #51e3ff;
-  color: #061129;
-  box-shadow: 0 0 14px #22d3ee40;
+  background: #f59e65;
+  color: #101114;
+  box-shadow: 0 0 14px #f59e6540;
 }
 .pillars .actions {
   display: grid;
@@ -753,7 +755,7 @@ footer {
 }
 .pillars button span {
   font-family: monospace;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .pillars button[aria-pressed="true"] {
   box-shadow: 0 4px 0 var(--border);
@@ -791,16 +793,16 @@ body:not(.light) .moon {
   display: none;
 }
 :root:has(body.light) {
-  background: #f5fbff;
+  background: #f6f3ed;
 }
 .light h1 span {
-  color: #255cca;
+  color: #913c17;
 }
 
 .detail .example {
-  border-inline-start: 4px solid var(--cyan);
+  border-inline-start: 4px solid var(--accent);
   margin-block: 1.5rem;
-  background: color-mix(in srgb, var(--cyan) 6%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
 }
 
 /* Shared editorial layout */
@@ -817,10 +819,10 @@ nav a[aria-current]::after {
   left: 0;
   width: 100%;
   height: 2px;
-  background: var(--cyan);
+  background: var(--accent);
 }
 :focus-visible {
-  outline: 3px solid var(--cyan);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 h1,
@@ -853,7 +855,7 @@ p {
   content: "";
   position: absolute;
   inset: 11% 9%;
-  border: 1px solid color-mix(in srgb, var(--cyan) 17%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent);
   border-radius: 50%;
   transform: rotate(-21deg) scaleY(0.62);
   pointer-events: none;
@@ -887,7 +889,7 @@ footer {
 .metrics b {
   font: 600 32px/1 "Space Grotesk Variable";
   letter-spacing: -0.04em;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .showcase {
   display: grid;
@@ -918,7 +920,7 @@ footer {
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  color: var(--cyan);
+  color: var(--accent);
   font-size: 15px;
 }
 .featurebody p {
@@ -931,7 +933,7 @@ footer {
 }
 .tech span,
 .light .tag {
-  background: color-mix(in srgb, var(--cyan) 6%, var(--surface));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
   color: var(--text);
   border: 1px solid var(--border);
   font-size: 12px;
@@ -939,11 +941,11 @@ footer {
   border-radius: 6px;
 }
 .light button.tag[aria-pressed="true"] {
-  background: #005e62;
+  background: #82380d;
   color: white;
 }
 .feature:hover {
-  border-color: var(--cyan);
+  border-color: var(--accent);
 }
 .f0,
 .showcase > .primary {
@@ -969,7 +971,7 @@ footer {
 }
 .hardware {
   position: relative;
-  background: #0e192c;
+  background: #17181a;
   overflow: hidden;
 }
 .hardware img {
@@ -986,7 +988,7 @@ footer {
   bottom: 12px;
   width: 100%;
   text-align: center;
-  color: #a1d9ec;
+  color: #ede9e1;
   font-size: 10px;
 }
 .schematic {
@@ -994,10 +996,10 @@ footer {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 38px 4%;
   background:
-    radial-gradient(ellipse at center, #1561a733, transparent),
-    radial-gradient(#80baff2a 1px, transparent 1px) 0 0/16px 16px,
-    #0c1525;
-  color: #e4edff;
+    radial-gradient(ellipse at center, #c2714333, transparent),
+    radial-gradient(#c6ada02a 1px, transparent 1px) 0 0/16px 16px,
+    #151619;
+  color: #ede9e1;
   font: 12px/1.5 "JetBrains Mono Variable";
   text-align: center;
 }
@@ -1006,14 +1008,14 @@ footer {
 }
 .schematic svg:not(.connector) {
   display: block;
-  color: #54e7fb;
-  background: #132944;
+  color: #f59e65;
+  background: #312622;
   width: 58px;
   height: 58px;
-  border: 1px solid #315b83;
+  border: 1px solid #815233;
   box-shadow:
-    0 4px #071122,
-    0 5px #315b83;
+    0 4px #101114,
+    0 5px #815233;
   border-radius: 14px;
   padding: 14px;
   margin: 0 auto 14px;
@@ -1022,7 +1024,7 @@ footer {
   position: absolute;
   top: 20px;
   left: -9px;
-  color: #8db4e2;
+  color: #bbb8c0;
 }
 .f2 .schematic svg:not(.connector),
 .f3 .schematic svg:not(.connector) {
@@ -1038,7 +1040,7 @@ footer {
 #education article {
   background: transparent;
   border: 0;
-  border-top: 2px solid var(--cyan);
+  border-top: 2px solid var(--accent);
   border-radius: 0;
   padding-inline: 0;
 }
@@ -1059,7 +1061,7 @@ footer {
   letter-spacing: 0.5px;
 }
 #experience details[open] summary strong {
-  color: var(--cyan);
+  color: var(--accent);
 }
 #experience details p {
   margin-block: 10px;
@@ -1067,10 +1069,10 @@ footer {
 #defense progress {
   width: 100%;
   height: 6px;
-  accent-color: var(--cyan);
+  accent-color: var(--accent);
 }
 #contact {
-  background: radial-gradient(ellipse at right, #1972c522, transparent 68%);
+  background: radial-gradient(ellipse at right, #97604022, transparent 68%);
 }
 #contact h1 {
   font-size: clamp(42px, 7vw, 88px);
@@ -1170,7 +1172,7 @@ dialog input {
     color: black !important;
     --sub: #333;
     --text: #111;
-    --cyan: #125568;
+    --accent: #125568;
   }
   .cv {
     padding: 0;
@@ -1200,7 +1202,7 @@ dialog input {
 }
 .disciplines [aria-pressed="true"],
 .categories [aria-pressed="true"] {
-  background: var(--cyan);
+  background: var(--accent);
   color: var(--bg);
 }
 #skills article h3 {
@@ -1230,7 +1232,7 @@ dialog input {
   border-radius: 50%;
   width: 10px;
   height: 10px;
-  background: var(--cyan);
+  background: var(--accent);
 }
 @media (max-width: 860px) {
   .skill-layout .world {
@@ -1267,7 +1269,7 @@ dialog input {
 }
 .venture > a,
 .service-grid a {
-  color: var(--cyan);
+  color: var(--accent);
 }
 .service-grid {
   display: grid;
@@ -1286,7 +1288,7 @@ dialog input {
   align-items: start;
 }
 .service-grid svg {
-  color: var(--cyan);
+  color: var(--accent);
   width: 26px;
   height: 26px;
 }
@@ -1359,8 +1361,8 @@ nav {
   background: var(--surface);
 }
 .focuslinks a:is(:hover, [aria-current]) {
-  color: var(--cyan);
-  border-color: var(--cyan);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .tiers {
   display: grid;
@@ -1420,7 +1422,7 @@ nav {
 }
 .gantt span {
   min-width: 24px;
-  background: #16446c;
+  background: #733e20;
   color: white;
   text-align: center;
   padding-block: 14px;
@@ -1430,7 +1432,7 @@ nav {
   background: #524493;
 }
 .gantt span:last-child {
-  background: #046358;
+  background: #504439;
 }
 .route {
   padding: 16px;
@@ -1446,11 +1448,11 @@ nav {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  color: #80ebfc;
+  color: #f59e65;
   background:
-    radial-gradient(ellipse at 35% 90%, #184475, transparent 80%),
-    repeating-linear-gradient(120deg, #14253b 0 1px, transparent 1px 14px),
-    #0c1525;
+    radial-gradient(ellipse at 35% 90%, #623921, transparent 80%),
+    repeating-linear-gradient(120deg, #342d29 0 1px, transparent 1px 14px),
+    #151619;
   background-size: cover;
   background-position: center;
   border: 1px solid var(--border);
@@ -1475,7 +1477,7 @@ nav {
 .cover[style] {
   background-size: contain;
   background-repeat: no-repeat;
-  background-color: #0f192b;
+  background-color: #161619;
 }
 .cover.leadership[style] {
   background-size: 86px;
@@ -1522,4 +1524,317 @@ nav {
   margin-bottom: 1.5rem;
   object-fit: cover;
   object-position: center 62%;
+}
+/* Connected systems */
+.hero:before {
+  display: none;
+}
+header {
+  background: var(--bg);
+}
+.bar {
+  height: 68px;
+}
+.hero,
+.pro .hero {
+  grid-template-columns: 47% 50%;
+  gap: 3%;
+  padding-block: 38px;
+}
+.hero h1 {
+  font:
+    600 clamp(40px, 4.45vw, 68px)/1.04 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.062em;
+  margin: 20px 0 28px;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+.intro p {
+  font-size: 16px;
+  margin: 10px 0;
+  max-width: 49ch;
+}
+.hero .roles {
+  font-size: 22px;
+}
+.primary,
+.light .primary {
+  color: #101114;
+  background: #f59e65;
+  border-color: #f59e65;
+  box-shadow: none;
+}
+.primary:hover,
+.light .primary:hover {
+  background: #ffc499;
+  color: #101114;
+}
+article,
+.feature,
+button,
+.btn,
+.primary,
+details,
+.card {
+  border-radius: 8px;
+}
+.assembly {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.viewport {
+  position: relative;
+  height: clamp(290px, 25vw, 384px);
+  background:
+    radial-gradient(ellipse at 50% 70%, #65381f55, transparent 70%),
+    radial-gradient(#ffffff19 0.8px, transparent 1px) 0 0/19px 19px,
+    #151518;
+}
+.tools {
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  gap: 5px;
+  margin: 0;
+}
+.tools button,
+.layerbar button {
+  font:
+    500 12px "JetBrains Mono Variable",
+    monospace;
+  padding: 7px 9px;
+  min-height: 34px;
+}
+.tools button {
+  background: #191a1e;
+  color: #ede9e1;
+  border-color: #515152;
+}
+.layerbar {
+  display: flex;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--border);
+}
+.layerbar button {
+  border: 0;
+  border-radius: 0;
+  flex: auto;
+  min-height: 43px;
+}
+.layerbar button[aria-pressed="true"],
+.tools button[aria-pressed="true"] {
+  background: #f59e65;
+  color: #101114;
+}
+.readout {
+  padding: 14px 18px;
+  min-height: 108px;
+  font-size: 14px;
+}
+.readout p {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+.readout a,
+.matrix small {
+  color: var(--violet);
+}
+.fallback.blueprint {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  transform: none;
+}
+.blueprint button {
+  position: absolute;
+  width: 56%;
+  height: 15%;
+  left: 22%;
+  background: #26262b;
+  color: #ede9e1;
+  border: 1px solid #797680;
+  transform: skew(-26deg);
+  box-shadow: 0 5px #0b0b0b;
+  transition: top 0.3s;
+  padding: 0;
+}
+.blueprint button[aria-pressed="true"] {
+  background: #f59e65;
+  color: #101114;
+}
+section {
+  padding-block: 52px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 5%;
+  align-items: start;
+}
+.matrix details,
+#skills,
+#about details {
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  margin: 0;
+  border-radius: 0;
+  padding: 18px 0;
+}
+.matrix summary,
+#skills summary {
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+.matrix details:target summary,
+.matrix summary:hover {
+  color: var(--accent);
+}
+.matrix small {
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+.matrix a:last-child {
+  display: block;
+  font: 13px monospace;
+  margin-top: 12px;
+}
+#main.wrap > section#contact:has(aside) {
+  display: grid;
+  grid-template-columns: 1fr 168px;
+  gap: 36px;
+  align-items: center;
+}
+#contact aside small {
+  display: block;
+  margin-top: 10px;
+}
+#contact aside .actions {
+  margin: 6px 0;
+}
+.hardware img {
+  filter: grayscale(0.95) sepia(0.35);
+  transform: scale(1.22);
+}
+.f5 {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.feature .schematic svg:not(.connector) {
+  transition: transform 0.22s;
+}
+.feature:hover .schematic svg:not(.connector) {
+  transform: translateY(-4px);
+}
+.labrow > summary small {
+  display: block;
+  color: var(--violet);
+  margin-bottom: 5px;
+}
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .hero,
+  .pro .hero,
+  .matrix,
+  .f5,
+  #main.wrap > section#contact:has(aside) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .assembly {
+    margin-top: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(31px, 8.7vw, 61px);
+  }
+  .hero {
+    padding-block: 24px;
+  }
+  .intro .actions {
+    margin: 15px 0;
+  }
+  .layerbar button {
+    font-size: 11px;
+  }
+  .hero .intro p {
+    font-size: 15px;
+  }
+  .tools button {
+    font-size: 11px;
+  }
+  .blueprint button {
+    width: 68%;
+    left: 16%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint button,
+  .feature .schematic svg {
+    transition: none !important;
+  }
+}
+.matrix summary,
+#skills summary,
+#about summary,
+.labrow summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.labrow summary small {
+  grid-column: 1;
+}
+.labrow summary:after {
+  grid-row: 1/3;
+  grid-column: 2;
+}
+.labrow summary {
+  grid-template-rows: auto auto;
+  gap: 0 12px;
+}
+.assembly.paused .blueprint button {
+  transition: none;
+}
+.hero .intro .line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 4px 0;
+}
+.assembly .viewport:after {
+  content: "Drag to rotate · Scroll to zoom";
+  position: absolute;
+  right: 12px;
+  bottom: 7px;
+  font:
+    11px "JetBrains Mono Variable",
+    monospace;
+  color: #d5d2ce;
+  pointer-events: none;
+}
+.assembly .viewport:has(.blueprint):after {
+  content: "Select a layer";
+}
+@media (max-width: 520px) {
+  .layerbar button {
+    min-width: 30%;
+  }
+  .layerbar {
+    row-gap: 2px;
+  }
 }

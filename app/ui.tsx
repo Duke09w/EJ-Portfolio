@@ -2,6 +2,8 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState, useRef, useSyncExternalStore } from "react";
+import { layers } from "./disciplines";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
   Cpu,
@@ -61,6 +63,12 @@ export function Header() {
         document.body.classList.toggle(k, localStorage.getItem(k) === "true");
     } catch {}
     window.dispatchEvent(new Event("preferences"));
+    function reveal() {
+      const item = document.getElementById(location.hash.slice(1));
+      if (item instanceof HTMLDetailsElement) item.open = true;
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
     const els = Array.from(document.querySelectorAll("main>section[id]"));
     function scroll() {
       select(
@@ -93,6 +101,7 @@ export function Header() {
     return () => {
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("keydown", shortcut);
+      window.removeEventListener("hashchange", reveal);
       ctx.revert();
     };
   }, []);
@@ -100,7 +109,7 @@ export function Header() {
     <header>
       <div className="wrap bar">
         <Link href="/#home" className="logo" aria-label="Emmanuel Jean home">
-          <Cpu /> EJ<span>.</span>
+          <Image src="/ej-mark.svg" width={38} height={38} alt="EJ" />
         </Link>
         <nav
           className={open ? "show" : ""}
@@ -112,18 +121,22 @@ export function Header() {
             <a
               key={n}
               onClick={() => set(false)}
-              aria-current={active === n.toLowerCase() ? "location" : undefined}
-              href={"/#" + n.toLowerCase()}
+              aria-current={
+                active === (n === "Overview" ? "home" : n.toLowerCase())
+                  ? "location"
+                  : undefined
+              }
+              href={
+                n === "Engineering Lab"
+                  ? "/lab"
+                  : n === "Overview"
+                    ? "/#home"
+                    : "/#" + n.toLowerCase()
+              }
             >
               {n}
             </a>
           ))}
-          <Link href="/lab" onClick={() => set(false)}>
-            Lab
-          </Link>
-          <Link href="/resume" onClick={() => set(false)}>
-            Résumé
-          </Link>
         </nav>
         <div className="controls">
           <button
@@ -142,12 +155,12 @@ export function Header() {
           </button>
           <button
             className="mode"
-            title="Toggle compact professional view"
+            title="Toggle compact view"
             aria-pressed={pro}
             onClick={() => toggle("pro")}
           >
             <BriefcaseBusiness />
-            {pro ? "Immersive" : "Professional"}
+            {pro ? "Full" : "Compact"}
             <span> view</span>
           </button>
           <button
@@ -194,7 +207,13 @@ export function Header() {
               print(data.projects.map((p) => p.id).join(" · "));
             else if (p || sections.some((x) => x.toLowerCase() === cmd)) {
               dialog.current?.close();
-              router.push(p ? path(p.id) : "/#" + cmd);
+              router.push(
+                p
+                  ? path(p.id)
+                  : cmd === "engineering lab"
+                    ? "/lab"
+                    : "/#" + (cmd === "overview" ? "home" : cmd),
+              );
             } else print("Unknown command. Try help.");
           }}
         >
@@ -239,37 +258,58 @@ export function Header() {
   );
 }
 export function Hero() {
-  const [explode, set] = useState(false),
-    pro = usePro();
-  return pro ? (
-    <article>
-      <small>Professional summary</small>
-      <p>{data.profile.bio}</p>
-      <Link href="/resume">Print or share my qualifications ↗</Link>
-    </article>
-  ) : (
-    <figure className="heroScene immersive">
-      <Scene mode="chip" exploded={explode} />
-      <figcaption>
-        <button popoverTarget="chip-help" aria-label="Explain processor layers">
-          EJ–01 · Layers ?
-        </button>
-        <div id="chip-help" popover="auto">
-          <h3>Inside the model</h3>
-          <p>
-            The top plate protects the assembly and spreads heat. The middle
-            layer represents the silicon die, where logic executes. The
-            substrate routes signals from the die to the board.
-          </p>
-          <button popoverTarget="chip-help" popoverTargetAction="hide">
-            Close
-          </button>
-        </div>
-        <button aria-pressed={explode} onClick={() => set(!explode)}>
-          <Layers />
+  const [explode, set] = useState(true),
+    [index, choose] = useState(0),
+    [paused, pause] = useState(false),
+    [key, reset] = useState(0);
+  const [name, detail, id] = layers[index];
+  return (
+    <figure className={paused ? "assembly paused" : "assembly"}>
+      <div className="viewport">
+        <Scene
+          key={key}
+          mode="chip"
+          exploded={explode}
+          selected={index}
+          choose={choose}
+          paused={paused}
+        />
+      </div>
+      <div className="actions tools">
+        <button onClick={() => set(!explode)} aria-pressed={explode}>
           {explode ? "Assemble" : "Separate layers"}
         </button>
-      </figcaption>
+        <button onClick={() => pause(!paused)} aria-pressed={paused}>
+          {paused ? "Resume" : "Pause"}
+        </button>
+        <button
+          onClick={() => {
+            choose(0);
+            set(true);
+            pause(false);
+            reset(key + 1);
+          }}
+        >
+          Reset
+        </button>
+      </div>
+      <div className="layerbar">
+        {layers.map(([label], i) => (
+          <button
+            key={label}
+            aria-pressed={i === index}
+            onClick={() => choose(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="readout" aria-live="polite">
+        <p>{detail}</p>
+        <a href={path(id)}>
+          {name} / {project(id).title} ↗
+        </a>
+      </div>
     </figure>
   );
 }
@@ -671,21 +711,21 @@ export function Contact({
     <>
       <small>Contact / {data.profile.region}</small>
       {form ? (
-        <h1>{business ? "Talk to JH Tech House" : "Let’s connect."}</h1>
+        <h1>{business ? "Technical collaboration" : "Let’s connect."}</h1>
       ) : (
         <h2>Let’s connect.</h2>
       )}
       <p>
         {business
           ? "Describe your project in general terms. Please leave out passwords, employee records and client data."
-          : "I welcome conversations about engineering roles, technical collaborations and business projects with JH Tech House."}
+          : "I welcome conversations about engineering roles, technical collaborations and project feedback."}
       </p>
       <div className="actions">
         <Link className="btn" href="/contact?topic=job">
           Job opportunity
         </Link>
-        <Link className="btn" href="/contact?topic=business">
-          Business inquiry
+        <Link className="btn" href="/contact?topic=collaboration">
+          Collaborate
         </Link>
         <a className="primary" href={data.social.linkedin}>
           Message on LinkedIn <ArrowUpRight />
@@ -728,7 +768,7 @@ export function Contact({
               key={business ? "business" : job ? "job" : "general"}
               defaultValue={
                 business
-                  ? "Hi Emmanuel, I’d like to discuss a project with JH Tech House. Our team currently… The biggest issue is… A good outcome would be…"
+                  ? "Hi Emmanuel, I’d like to collaborate on… The engineering problem is…"
                   : job
                     ? "Hi Emmanuel, I’m reaching out about a role on our team. The position involves… I’d like to discuss…"
                     : ""

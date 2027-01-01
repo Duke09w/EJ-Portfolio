@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import data, { path, project } from "./data";
+import { path, project } from "./data";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -21,6 +21,11 @@ import {
 } from "lucide-react";
 
 const diagrams = {
+  phishing: [
+    [Monitor, "Traffic"],
+    [Database, "Evidence"],
+    [CheckCircle2, "Triage"],
+  ],
   shield: [
     [Radio, "ESP32"],
     [Camera, "Pi 5 + camera"],
@@ -86,7 +91,7 @@ export function Showcase() {
             )}
             <div className="featurebody">
               <small>
-                0{i + 1} / {p.category}
+                {p.category} · {p.status}
               </small>
               <h3>{p.title}</h3>
               <p>{p.contribution}</p>
@@ -113,7 +118,7 @@ export function Showcase() {
         );
       })}
       <Link className="primary" href="/projects">
-        Browse all {data.projects.length} projects <ArrowUpRight />
+        Browse project archive <ArrowUpRight />
       </Link>
     </div>
   );

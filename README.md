@@ -57,17 +57,27 @@ With a production instance running, install Python Playwright and Chromium. Run 
 
 ## Remaining approvals and assets
 
-- Portrait, project photos, recordings and individual repository URLs have not been supplied. EJ initials mark the portrait slot.
+- The supplied portrait is optional under About. Use verified photos or labeled models for project evidence.
 - Keep education dates and class standing private. Verify credentials before listing them. No private phone number or personal email is published.
 - Confirm detailed SHIELD ownership and physical lock feedback, offline voice startup and final model integration. Confirm the multiplier testbench outcome and any measured automation savings.
-- Choose a production domain before deployment. Contact delivery needs a separate approved destination.
+- Contact drafts stay in the browser. The visitor sends the message on LinkedIn.
 
 For organizations using a private certificate authority, supply an approved trust bundle to Docker BuildKit with `docker build --secret id=ca_bundle,src=/path/to/approved.pem -t ej-portfolio .`. This extends certificate trust during npm installation only. The bundle is not copied into the image.
 
-The projects archive starts in Featured mode. Use All projects to clear filters. Search and dropdowns query the full catalog. In the terminal, type `archive` to see project ids, then enter an id to open its page. The terminal uses a fixed command list and never executes system commands. Theme and professional view preferences stay in browser storage.
+The project archive starts with all projects. Use All projects to clear filters. Search and dropdowns query the full catalog. In the terminal, type `archive` to see project ids, then enter an id to open its page. The terminal uses a fixed command list and never executes system commands. Theme and professional view preferences stay in browser storage.
 
 ### Portfolio updates
 
 Visit `/resume` for role-specific views, `/journal` for engineering notes and `/lab` for the interactive models. The About section includes a portrait when `public/emmanuel-jean-portrait.jpg` is present at build time.
 
 After a production build, run `node scripts/links.mjs` to check internal targets. With the server running, use `python scripts/check-views.py` and `python scripts/check.py` for browser checks. Set `TEST_URL` to override the default local address.
+
+### Engineering showcase
+
+The six primary destinations keep capabilities, projects and experiments close to the introduction. Qualifications, role views and the optional portrait follow the project evidence. JH Tech House appears as pre-launch experience. The portfolio has no service catalog or commercial intake form.
+
+- Edit the eight disciplines and five conceptual system layers in `app/disciplines.ts`. Their project IDs link to the existing catalog. The diagram explains relationships across projects and does not represent a single deployed system.
+- Graphite, copper and violet theme tokens live in `app/style.css`. The compact view retains the same navigation. Mobile and WebGL fallback paths use a selectable HTML stack. Desktop loads Three.js on demand and respects reduced motion.
+- The lab uses synthetic inputs. Reset remounts only the selected experiment. Keep objectives separate from verified results when editing `app/briefs.ts`.
+- The downloadable QR files encode https://ej-portfolio-kappa.vercel.app/ with high error correction. Regenerate and scan both if the public domain changes. The center mark uses the same paths as `public/ej-mark.svg`.
+- Run `node scripts/offline.mjs` after catalog changes. The offline edition is text-based and omits the interactive renderer.

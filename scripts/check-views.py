@@ -16,9 +16,12 @@ with sync_playwright() as p:
             assert page.evaluate("document.body.scrollWidth") <= width, (route, width)
     visit("/")
     page.wait_for_selector(".fallback")
-    page.get_by_label("Explain processor layers").click()
-    assert page.locator("#chip-help").is_visible()
-    page.keyboard.press("Escape")
+    page.locator(".layerbar button").nth(2).click()
+    assert "/projects/phishing" in page.locator(".readout a").get_attribute("href")
+    page.locator(".tools").get_by_text("Reset").click()
+    assert "/projects/shield" in page.locator(".readout a").get_attribute("href")
+    assert page.locator(".matrix details").count()==8
+    assert page.request.get(url+"/Emmanuel-Jean.pdf").body().startswith(b"%PDF")
     links = page.locator(".focuslinks a").evaluate_all("els=>els.map(a=>a.getAttribute('href'))")
     assert len(links)==5
     for link in links:
@@ -26,6 +29,11 @@ with sync_playwright() as p:
         assert page.locator(".focuslinks [aria-current]").count()==1
         assert page.locator(".cv .line").count()>=3
     visit("/lab")
+    page.click("#cpu summary")
+    for _ in range(3): page.click("#cpu button:first-of-type:text(\"Next instruction stage\")")
+    assert "A = 7" in page.inner_text("#cpu output")
+    page.locator("#cpu").get_by_text("Reset simulation").click()
+    assert "A = 4" in page.inner_text("#cpu output")
     for group in ["os","home-lab","recruitment"]:
         page.locator("#"+group+" summary").click()
     page.get_by_text("Shortest first",exact=True).click()
@@ -37,7 +45,7 @@ with sync_playwright() as p:
     assert "Hold" in page.inner_text("#recruitment output")
     visit("/journal")
     assert page.locator(".journal section").count()==4
-    for topic,word in [("job","role"),("business","JH Tech House")]:
+    for topic,word in [("job","role"),("collaboration","collaborate")]:
         visit("/contact?topic="+topic)
         assert word in page.locator("textarea").input_value()
     assert not errors,errors

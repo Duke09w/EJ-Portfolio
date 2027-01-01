@@ -1,7 +1,6 @@
 import { notes } from "../../notes";
 import { briefs } from "../../briefs";
 import { Routing, Handoff, Scheduling } from "../../workbench";
-import { Services } from "../../services";
 import { Diagram } from "../../showcase";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,11 +64,7 @@ export default async function Detail({ params }: Route) {
         ))}
       </div>
       <article className="impact">
-        <small>
-          {id === "jh"
-            ? "A possible first engagement"
-            : "Practical application"}
-        </small>
+        <small>Practical application </small>
         <p>{p.application}</p>
       </article>
       {briefs[id] && (
@@ -141,18 +136,6 @@ export default async function Detail({ params }: Route) {
           <h3>Next steps</h3>
           <p>{p.next}</p>
         </>
-      )}
-      {id === "jh" && (
-        <article className="venture">
-          <h2>What we’re building</h2>
-          <p>{data.venture.focus}</p>
-          <Services />
-        </article>
-      )}
-      {data.venture.services.some((s) => s.project === id) && (
-        <Link className="line" href="/projects/jh">
-          Have a similar challenge? Explore JH Tech House ↗
-        </Link>
       )}
       {id === "home-lab" && (
         <a href={data.social.github + "/EJ-Portfolio/blob/main/compose.yaml"}>

@@ -12,7 +12,7 @@ export default async function Page({
         <Contact
           key={topic}
           form
-          business={topic === "business"}
+          business={topic === "collaboration" || topic === "business"}
           job={topic === "job"}
         />
       </section>

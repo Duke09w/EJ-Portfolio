@@ -8,16 +8,26 @@ import {
   lazy,
   Suspense,
 } from "react";
+import { layers } from "./disciplines";
 import data, { parts } from "./data";
 import type { Props } from "./renderer";
 const Renderer = lazy(() => import("./renderer"));
-function Fallback({ mode, choose, exploded }: Props) {
+function Fallback({ mode, choose, exploded, selected }: Props) {
   return mode === "chip" ? (
-    <div
-      className={exploded ? "fallback raised" : "fallback"}
-      aria-label="EJ processor illustration"
-    >
-      <b>EJ</b>
+    <div className="fallback blueprint">
+      {layers.map(([label], i) => (
+        <button
+          key={label}
+          aria-pressed={selected === i}
+          style={{
+            top: (exploded ? 73 - i * 13 : 61 - i * 6) + "%",
+            zIndex: i,
+          }}
+          onClick={() => choose?.(i)}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   ) : (
     <div className="actions">
@@ -46,6 +56,8 @@ export default function Scene(props: Props) {
   const [visible, set] = useState(false);
   const [webgl] = useState(() => {
     try {
+      if (props.mode === "chip" && matchMedia("(max-width: 700px)").matches)
+        return false;
       const gl = document.createElement("canvas").getContext("webgl2");
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
       return !!gl;

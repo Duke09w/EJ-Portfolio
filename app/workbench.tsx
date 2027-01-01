@@ -130,3 +130,50 @@ export function Print() {
     </button>
   );
 }
+
+export function Experiment({ children }: { children: React.ReactNode }) {
+  const [run, restart] = useState(0);
+  return (
+    <>
+      <div key={run}>{children}</div>
+      <button onClick={() => restart(run + 1)}>Reset simulation</button>
+    </>
+  );
+}
+export function Instruction() {
+  const [step, set] = useState(0),
+    [operand, change] = useState(3);
+  return (
+    <article>
+      <label>
+        Operand · {operand}
+        <input
+          type="range"
+          min="0"
+          max="9"
+          value={operand}
+          onChange={(e) => {
+            change(+e.target.value);
+            set(0);
+          }}
+        />
+      </label>
+      <output aria-live="polite">
+        {
+          [
+            "Ready",
+            "Fetch · Read instruction at address 0",
+            "Decode · Add the operand to register A",
+            "Execute · Send the sum to the register",
+          ][step]
+        }
+        <br />
+        ADD A, {operand} · A = {step === 3 ? 4 + operand : 4} · PC ={" "}
+        {step ? 1 : 0}
+      </output>
+      <button disabled={step === 3} onClick={() => set(step + 1)}>
+        Next instruction stage
+      </button>
+    </article>
+  );
+}
