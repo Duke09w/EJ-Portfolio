@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emmanuel Jean — Computer Engineering Portfolio</title>
+<meta name="description" content="Meet Emmanuel Jean, Florida Atlantic University computer engineering student and JH Tech House co-founder. Explore his web projects and hardware concepts.">
+<style>
+*{box-sizing:border-box}html{background:#fffdf8;color:#253f40;font:17px Arial,sans-serif;--blue:#137064}
+body{margin:auto;width:min(88%,1180px)}header,nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:28px}
+header{height:90px;border-bottom:1px solid #cdd0d7}a{color:inherit;text-decoration:none;font-weight:600;font-size:15px}a:hover{color:var(--blue);text-decoration:underline}
+.logo{font:bold 32px Arial;letter-spacing:-3px}.logo span,h1 span,small,footer a{color:var(--blue)}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:6vw 0}
+small,figcaption{font: bold 12px monospace;letter-spacing:1.4px;text-transform:uppercase}
+h1,h2,h3{margin:0;letter-spacing:-.06em;line-height:1}
+h1{font-size:clamp(60px,8.7vw,118px);margin:22px 0;line-height:.91}
+p{line-height:1.6;color:#46615e;max-width:490px}
+.links{justify-content:start;margin-top:30px}.button{background:var(--blue);color:white;padding:16px 21px;border-radius:7px}.button:hover{background:#0d5149;color:white}
+figure{margin:0;background:radial-gradient(#c9dfd7 1px,transparent 1px) center/16px 16px;position:relative}
+svg{width:100%;display:block}figcaption{text-align:center;color:#46615e;font-size:10px}
+section,footer{border-top:1px solid #bfc4ce;padding:54px 0}h2{font-size:clamp(36px,5vw,62px);margin:14px 0 34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}article{padding:34px;background:white;border:1px solid #dfe1e8;border-radius:14px}h3{font-size:30px;margin:24px 0 12px;letter-spacing:-.04em}article p{margin-bottom:0}
+#ideas article{background:#fff1df;border:0}footer{flex-wrap:wrap}
+@media(max-width:760px){header{height:72px}nav,.links{gap:16px}a{font-size:14px}.hero,.grid{grid-template-columns:1fr}.hero{padding:54px 0 32px}figure{width:min(100%,390px);margin:25px auto 0}article{padding:24px}h1{font-size:16vw}small{font-size:11px}}
+
+html{background:radial-gradient(ellipse 58% 700px at 82% 8%,#dcf7ec,transparent),#fffdf8}
+.feature{display:grid;grid-template-columns:2fr 3fr;gap:24px;background:linear-gradient(120deg,#e2f8ef,#f6fcf8)}
+.feature p:first-child{margin-top:0}
+article{border-color:#183c3614;box-shadow:0 8px 0 #305b5008,0 20px 40px #305b5009}
+#ideas article:last-child{background:#f0ebfc}
+.cap{filter:drop-shadow(0 13px 9px #174d4933)}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.board{animation:settle .75s both}
+.cap{animation:settle 1s .18s both}
+@keyframes settle{from{opacity:0;transform:translateY(-84px)}65%{opacity:1;transform:translateY(4px)}to{transform:translateY(0)}}
+article,.button{transition:transform .35s}
+article:hover,.button:hover{transform:translateY(-5px)}
+}
+@media(max-width:760px){.feature{grid-template-columns:1fr;gap:6px}}
+
+body{font-family:"Trebuchet MS",Verdana,sans-serif}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em}
+h1{font-size:clamp(56px,8.25vw,112px)}
+h3{font-size:34px}
+.logo{font-weight:bold}
+.project{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;margin:26px 0}
+.project img{display:block;width:100%;border-radius:10px}
+.project p{margin:14px 0}
+.project strong{font-size:14px;color:var(--blue)}
+.bio{align-items:start;gap:6%}
+.bio p{margin-top:0}
+.bio aside{padding:24px;background:#e6f5ed;border-radius:12px}
+.bio aside p:last-child{margin:0}
+#connect{background:#e5f5ee;padding:5%;border:0;border-radius:16px}
+#connect a{display:inline-block;margin:12px 0}
+@media(max-width:760px){
+.project,.bio{grid-template-columns:1fr;gap:24px}
+h1{font-size:16vw}.project img{max-height:380px;object-fit:contain;background:#0c182e}
+}
+</style>
+<header><a class="logo" href="#" aria-label="Back to top">EJ<span>.</span></a><nav><a href="#work">Projects</a><a href="#ideas">Ideas</a><a href="#about">About</a></nav></header>
+<main>
+<div class="hero"><div><small>Co-founder at JH Tech House</small>
+<h1>Emmanuel<br>Jean<span>.</span></h1>
+<p>I’m a computer engineering student at Florida Atlantic University and co-founder of JH Tech House. I’m interested in how people interact with technology, from a website’s first screen to the controls on a connected device.</p>
+<div class="links"><a class="button" href="#work">View projects</a><a href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">LinkedIn</a></div></div>
+<figure>
+<svg viewBox="0 0 500 440" aria-hidden="true">
+<defs>
+<linearGradient id="face" x2="1" y2="1"><stop stop-color="#a7f1d8"/><stop offset="1" stop-color="#319f94"/></linearGradient>
+<g id="pins" fill="#ffe4b0" stroke="#a4774d" stroke-width="1.4">
+<path d="M22 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M27 268v45l-30 25v40"/>
+<path d="M44 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M49 268v40l-24 25v40"/>
+<path d="M66 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M71 268v35l-18 25v40"/>
+<path d="M88 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M93 268v30l-12 25v40"/>
+<path d="M110 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M115 268v25l-6 25v40"/>
+<path d="M132 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M137 268v20l0 25v40"/>
+<path d="M154 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M159 268v25l6 25v40"/>
+<path d="M176 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M181 268v30l12 25v40"/>
+<path d="M198 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M203 268v35l18 25v40"/>
+<path d="M220 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M225 268v40l24 25v40"/>
+</g>
+<g id="base"><rect width="242" height="242" rx="18"/></g>
+</defs>
+<g transform="matrix(.86 .5 -.86 .5 250 126)" fill="#d6e9e1"><use href="#base"/></g>
+<g class="board"><g transform="matrix(.86 .5 -.86 .5 250 105)" fill="#649991"><use href="#base"/></g>
+<g transform="matrix(.86 .5 -.86 .5 250 91)">
+<use href="#pins"/><use href="#pins" transform="rotate(90 121 121)"/><use href="#pins" transform="rotate(180 121 121)"/><use href="#pins" transform="rotate(270 121 121)"/>
+<use href="#base" fill="#a5d0c7"/><use href="#base" fill="#e4f7ef" transform="translate(-7 -7)"/>
+<rect x="6" y="6" width="216" height="216" rx="12" fill="none" stroke="#8db8af"/>
+</g>
+</g><g class="cap"><g transform="matrix(.86 .5 -.86 .5 250 47)">
+<rect x="19" y="19" width="204" height="204" rx="16" fill="#28867c"/>
+<rect x="9" y="9" width="204" height="204" rx="16" fill="url(#face)" stroke="#eafffa" stroke-width="3"/>
+<rect x="20" y="20" width="182" height="182" rx="10" fill="none" stroke="#eafffa"/>
+<circle cx="34" cy="34" r="5" fill="white"/>
+<text x="110" y="147" text-anchor="middle" fill="#164c48" font-family="Arial" font-size="106" font-weight="bold" letter-spacing="-8">EJ</text>
+</g></g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; EJ processor concept</figcaption></figure></div>
+<section id="work">
+<small>01 / Selected work</small><h2>Projects</h2>
+<p>At JH Tech House, my co-founder and I are building a place where someone can bring us a technical problem, see examples of our approach and start a conversation. Here’s a closer look at our site and two tools inside it.</p>
+<article class="project">
+<img src="studio.jpg" alt="JH Tech House homepage with a hardware illustration and project inquiry link" width="1100" height="760" style="height:auto">
+<div><small>01 · Co-founder</small><h3>JH Tech House</h3>
+<p>Someone with a workshop full of equipment and someone running a small business might both need help with technology. They probably won’t describe their problems in the same terms.</p>
+<p>Our six-page site gives each visitor a way in. They can browse services, compare pricing and describe their goals in a project brief before a consultation.</p>
+<strong>HTML · CSS · JavaScript</strong></div></article>
+<article class="project">
+<img src="viewer.jpg" loading="lazy" alt="JH Tech House 3D laptop model showing the keyboard and lower housing">
+<div><small>02 · JH Tech House</small><h3>3D hardware viewer</h3>
+<p>A closed laptop hides most of what makes it work. In our viewer, visitors can turn the model, separate its layers and see how the keyboard, screen and housing fit together.</p>
+<p>The viewer supports dragging and keyboard controls. A local bundle lets the models run even when someone opens the site offline.</p>
+<strong>Three.js · WebGL · Node.js</strong></div></article>
+<article class="project">
+<img src="wheel.jpg" loading="lazy" alt="Interactive service selector on the JH Tech House services page">
+<div><small>03 · JH Tech House</small><h3>Service explorer</h3>
+<p>Our studio covers nine areas, from embedded hardware to software development. The service wheel lets visitors explore one area at a time and jump to its description.</p>
+<p>Each icon corresponds to a service on the page and an option in the contact form. That way, visitors can use the same terms when they’re ready to explain what they need.</p>
+<strong>JavaScript · SVG · CSS</strong></div></article>
+</section>
+<section id="ideas"><small>02 / Concept stage</small><h2>Prospective projects</h2><p>Two small experiments I’d like to try from our JH Tech House idea list.</p>
+<div class="grid"><article><small>Hardware idea</small><h3>Workshop heat alert</h3><p>Pair a temperature sensor with a warning light. I’d start by testing how long the room needs to stay warm before the light turns on, so a brief spike won’t trigger it.</p></article>
+<article><small>Software idea</small><h3>Club handover checklist</h3><p>Build a simple checklist for student clubs changing officers. For each shared account, the team could track who takes over, whether recovery details are current and when old access was removed.</p></article></div></section>
+<section id="about"><small>03 / About me</small><h2>From classmates to co-founders</h2>
+<div class="grid bio"><div>
+<p>I’m Emmanuel Jean, a computer engineering student at Florida Atlantic University. I met Tawhidul Hakim through a class project. Working through the assignment together gave us a chance to see how each of us approaches a problem. When the deadline passed, we wanted to keep building together.</p>
+<p>That’s how JH Tech House began. As co-founders, we’re figuring out what people need from an engineering studio, from the first conversation about a problem to the moment someone takes over a working system.</p>
+<p>What draws me to computer engineering is the connection between a physical device and the person using it. A sensor can give you a precise reading, but deciding when to alert someone and what they should see on screen is just as interesting to me.</p>
+</div><aside><small>Education</small><h3>Florida Atlantic University</h3><p>Computer engineering student</p>
+<small>Current role</small><h3>JH Tech House</h3><p>Co-founder</p>
+<small>Areas of interest</small><p>Embedded systems, connected devices, web interfaces and 3D visualization.</p></aside></div></section>
+<section id="connect"><small>04 / Contact</small><h2>Let’s talk engineering.</h2>
+<p>Working on a device, a website or a project at FAU? Send me a note on LinkedIn. I’d love to hear what you’re building and which part you’re trying to figure out.</p>
+<a class="button" href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">Message me on LinkedIn</a></section>
+</main><footer><strong>Emmanuel Jean</strong><a href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">Connect on LinkedIn</a><a href="#">Back to top ↑</a></footer></html>
