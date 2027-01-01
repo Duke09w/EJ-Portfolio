@@ -12,12 +12,17 @@ import { layers } from "./disciplines";
 import data, { parts } from "./data";
 import type { Props } from "./renderer";
 const Renderer = lazy(() => import("./renderer"));
-function Fallback({ mode, choose, exploded, selected }: Props) {
+function Fallback({ toggleLayers, mode, choose, exploded, selected }: Props) {
   if (mode === "ej")
     return (
-      <div className={"fallback die" + (exploded ? " separated" : "")}>
+      <button
+        onClick={toggleLayers}
+        aria-label="Toggle EJ processor layers"
+        aria-pressed={exploded}
+        className={"fallback die" + (exploded ? " separated" : "")}
+      >
         <b>EJ</b>
-      </div>
+      </button>
     );
   return mode === "chip" ? (
     <div className="fallback blueprint">

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="light">
         <a className="skip" href="#main">
           Skip to content
         </a>

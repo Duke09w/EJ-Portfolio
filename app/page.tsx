@@ -4,7 +4,7 @@ import { Focus } from "./focus";
 import { disciplines } from "./disciplines";
 import { ArrowUpRight, Download } from "lucide-react";
 import data, { path, project } from "./data";
-import { Hero, Skills, Contact } from "./ui";
+import { Hero, Skills, Contact, Pillars } from "./ui";
 import { Showcase } from "./showcase";
 const { profile, education, experience, assets } = data;
 function month(value: string) {
@@ -51,16 +51,9 @@ export default function Page() {
           <strong className="roles">
             Hardware. Software. Connected Systems.
           </strong>
-          <p>
-            I’m a co-founder of JH Tech House and a site administrator and
-            hiring manager at FleetLogix. My work in hiring led me to build a
-            Python prototype for scheduling interviews.
-          </p>
-          <p>
-            Computer engineering, software development and cybersecurity. I
-            connect devices to applications, test infrastructure and automate
-            operational workflows.
-          </p>
+          {profile.intro.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
           <div className="actions">
             <a className="primary" href="#projects">
               Explore projects <ArrowUpRight />
@@ -75,6 +68,7 @@ export default function Page() {
         </div>
         <Hero />
       </section>
+      <Pillars />
       <section className="personal">
         <small>EJ / Engineering portfolio</small>
         <h2>How I approach a problem</h2>
@@ -93,7 +87,30 @@ export default function Page() {
         </div>
       </section>
       <section id="capabilities">
-        <h2>Technical capabilities</h2>
+        <div id="skills">
+          <h2>Skills in action</h2>
+          <div className="practice">
+            {data.practice.map(([title, tools, example, id]) => (
+              <article key={title}>
+                <div>
+                  <h3>{title}</h3>
+                  <strong>{tools}</strong>
+                </div>
+                <div>
+                  <p>{example}</p>
+                  <a href={path(id)}>{project(id).title} ↗</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p>
+            My programming background also includes C++, C#, data structures and
+            Git.
+          </p>
+          <h3>Interactive skills map</h3>
+          <Skills />
+        </div>
+        <h3>Technical capabilities</h3>
         <div className="matrix">
           {disciplines.map(([slug, label, what, tools, ...ids]) => (
             <details key={slug} id={slug}>
@@ -110,10 +127,6 @@ export default function Page() {
             </details>
           ))}
         </div>
-        <details id="skills">
-          <summary>Explore the skills map and search tools</summary>
-          <Skills />
-        </details>
       </section>
       <section id="projects">
         <h2>Selected projects</h2>

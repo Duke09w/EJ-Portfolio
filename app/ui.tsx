@@ -65,7 +65,7 @@ export function Header() {
         document.body.classList.toggle(
           k,
           k === "light"
-            ? localStorage.getItem("ej-theme") === "light"
+            ? localStorage.getItem("ej-theme") !== "dark"
             : localStorage.getItem(k) === "true",
         );
     } catch {}
@@ -280,6 +280,7 @@ export function Hero() {
           exploded={explode}
           selected={index}
           choose={choose}
+          toggleLayers={() => set((v) => !v)}
           paused={paused}
         />
       </div>
@@ -358,7 +359,9 @@ export function Pillars() {
           </button>
         ))}
       </div>
-      <p aria-live="polite">{data.pillars[i][1]}</p>
+      <p key={i} aria-live="polite">
+        {data.pillars[i][1]}
+      </p>
       <a href={path(data.pillars[i][2])}>Related work ↗</a>
     </article>
   );
@@ -401,7 +404,7 @@ export function Skills() {
         <article key={g.name}>
           <h3>{g.name}</h3>
           <p>{g.application}</p>
-          <b>{g.items.slice(0, 8).join(" · ")}</b>
+          <b>{g.items.join(" · ")}</b>
         </article>
       ))}
     </div>
@@ -413,7 +416,10 @@ export function Skills() {
           <button
             key={g.name}
             aria-pressed={n === i && !q}
-            onClick={() => choose(n)}
+            onClick={() => {
+              choose(n);
+              view(false);
+            }}
           >
             {g.name}
           </button>
@@ -442,27 +448,31 @@ export function Skills() {
         <article>
           <small>{q ? "Search results" : group.name}</small>
           <div className="actions">
-            {groups.flatMap((g, n) =>
-              g.items
-                .filter((t) =>
-                  q
-                    ? t.toLowerCase().includes(q.toLowerCase())
-                    : list || pro || n === i,
-                )
-                .map((t) => (
-                  <button
-                    aria-pressed={t === selected}
-                    key={n + t}
-                    onClick={() => {
-                      set(n);
-                      pick(t);
-                      search("");
-                    }}
-                  >
-                    {t}
-                  </button>
-                )),
-            )}
+            {groups.map((g, n) => {
+              const items = g.items.filter((t) =>
+                q ? t.toLowerCase().includes(q.toLowerCase()) : list || n === i,
+              );
+              if (!items.length) return null;
+              return (
+                <div className="skill-group" key={g.name}>
+                  {(q || list) && <h4>{g.name}</h4>}
+                  {items.map((t) => (
+                    <button
+                      key={t}
+                      aria-pressed={i === n && t === selected}
+                      onClick={() => {
+                        set(n);
+                        pick(t);
+                        search("");
+                        view(false);
+                      }}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              );
+            })}
           </div>
           {q &&
             !groups.some((g) =>

@@ -37,10 +37,10 @@ with sync_playwright() as p:
    t.click('.mode');t.click('[aria-label="Open terminal"]')
    t.fill('[name=cmd]','help');t.keyboard.press('Enter');assert 'github' in t.inner_text('dialog pre')
    t.keyboard.press('Escape')
-   assert t.evaluate("getComputedStyle(document.body).colorScheme")=="dark"
-   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector('body.light')
-   t.reload();t.wait_for_selector("body.light")
-   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body:not(.light)")
+   assert t.evaluate("getComputedStyle(document.body).colorScheme")=="light"
+   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector('body:not(.light)')
+   t.reload();t.wait_for_selector("body:not(.light)")
+   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body.light")
    t.set_viewport_size({'width':390,'height':844})
    t.click('.menu');t.click('nav a[href="/#capabilities"]')
    t.wait_for_url('**/#capabilities')
@@ -58,14 +58,13 @@ with sync_playwright() as p:
    t.locator("output").filter(has_text="A > B").wait_for()
    go('/contact');t.fill('textarea','Test draft');t.click('form button');t.wait_for_selector('form p:not(:empty)')
   else:
-   t.get_by_text('Separate layers').click()
+   t.locator(".assembly canvas").click()
    t.get_by_text('Assemble',exact=True).wait_for()
-   t.click("#skills summary")
-   t.locator('#skills').scroll_into_view_if_needed()
+   t.locator('#skills .world').scroll_into_view_if_needed()
    t.wait_for_selector('#skills canvas')
    t.fill('[aria-label="Search skills"]','GPIO')
-   t.locator('#skills article button').first.click()
-   assert 'SHIELD' in t.inner_text('#skills article')
+   t.locator('#skills .skill-group button').first.click()
+   assert 'SHIELD' in t.inner_text('#skills .skill-layout article')
   go('/projects/shield')
   if gpu:
    t.wait_for_selector('canvas')

@@ -2020,3 +2020,108 @@ body:not(.light) #contact {
     font-size: 12px;
   }
 }
+.pillars {
+  margin-top: 32px;
+}
+.pillars .actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+.practice {
+  margin-block: 22px;
+}
+.practice article {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 5%;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  padding: 24px 0;
+}
+#skills .practice h3 {
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 22px;
+}
+.practice strong {
+  font-size: 14px;
+  color: var(--accent);
+}
+.practice p {
+  margin: 0 0 8px;
+}
+.skill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.skill-group h4 {
+  width: 100%;
+  font-weight: 700;
+  margin-top: 12px;
+}
+.skill-group button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#skills > .pair {
+  margin-bottom: 30px;
+}
+.assembly .viewport:has(.die):after {
+  content: "Tap EJ to separate or assemble";
+}
+.assembly:has(.models button:first-child[aria-pressed="true"])
+  .viewport:has(canvas):after {
+  content: "Click to separate or assemble · Drag to rotate";
+}
+.assembly .viewport:after {
+  font-size: 10px;
+}
+.assembly .viewport canvas {
+  cursor: grab;
+}
+.assembly .viewport canvas:active {
+  cursor: grabbing;
+}
+@media (max-width: 700px) {
+  .practice article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .assembly .viewport:after {
+    max-width: 100%;
+    right: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pillars p,
+  .practice article:hover h3 {
+    animation: enter 0.28s ease-out;
+  }
+  .pillars button,
+  .skill-group button,
+  .feature,
+  .practice article {
+    transition:
+      transform 0.22s ease,
+      background 0.22s ease;
+  }
+  :is(.pillars button, .skill-group button, .feature):hover {
+    transform: translateY(-4px);
+  }
+  .practice article:hover {
+    background: color-mix(in srgb, var(--accent) 4%, transparent);
+  }
+  .assembly:not(.paused) .die {
+    animation: float-chip 4s ease-in-out infinite;
+  }
+  @keyframes float-chip {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+}

@@ -18,15 +18,15 @@ writeFileSync(
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emmanuel Jean | Engineering portfolio</title>
 <style>
-body{background:#0c0c0c;color:#f5f1e8;font:17px/1.6 system-ui;margin:auto;width:min(92%,1050px);padding:3vh 0 10vh}
+body{background:#eff8ff;color:#102d4b;font:17px/1.6 system-ui;margin:auto;width:min(92%,1050px);padding:3vh 0 10vh}
 nav,div{display:flex;gap:1em;flex-wrap:wrap}nav{align-items:center}nav strong{margin-right:auto}
-a,small{color:#d4af67;font-weight:650}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.06em;margin:6vh 0 0;line-height:1.1}
-h2{margin:2em 0 .6em}h3{line-height:1.3;margin:.5em 0}p{max-width:74ch;color:#c8c1b5}
-article,details{background:#1c1c1e;border:1px solid #393633;border-radius:18px;padding:1.2em;box-shadow:0 8px 24px #194c7710;flex:1 1 350px}
-details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#d4af67}
+a,small{color:#085daa;font-weight:650}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.06em;margin:6vh 0 0;line-height:1.1}
+h2{margin:2em 0 .6em}h3{line-height:1.3;margin:.5em 0}p{max-width:74ch;color:#395672}
+article,details{background:#ffffff;border:1px solid #393633;border-radius:18px;padding:1.2em;box-shadow:0 8px 24px #194c7710;flex:1 1 350px}
+details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#085daa}
 </style>
 <nav id="top"><strong>EJ / Portfolio</strong><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="${d.social.github}">GitHub</a><a href="${d.social.linkedin}">LinkedIn</a></nav>
-<img alt="Emmanuel Jean" style="margin-top:2em;border-radius:50%;object-fit:cover;object-position:center 62%" width="136" height="136" src="data:image/jpeg;base64,${readFileSync("public/emmanuel-jean-portrait.jpg").toString("base64")}"><h1>${escape(d.profile.name)}</h1><h3>${escape(d.profile.headline)}</h3><p>${escape(d.profile.statement)}</p>
+<img alt="Emmanuel Jean" style="margin-top:2em;border-radius:50%;object-fit:cover;object-position:center 62%" width="136" height="136" src="data:image/jpeg;base64,${readFileSync("public/emmanuel-jean-portrait.jpg").toString("base64")}"><h1>${escape(d.profile.name)}</h1><h3>${escape(d.profile.headline)}</h3>${d.profile.intro.map(t=>"<p>"+escape(t)+"</p>").join("")}
 <p>${escape(d.profile.story)}</p><p>${escape(d.profile.approach)}</p><h2>Education</h2><p>${escape(d.achievement)}</p><div>${cards(
     d.education,
     (x) => x.name,

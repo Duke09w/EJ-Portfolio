@@ -17,6 +17,15 @@ with sync_playwright() as p:
     visit("/")
     page.wait_for_selector(".fallback")
     assert page.locator(".identity img").is_visible()
+    assert "FleetLogix" not in page.inner_text(".intro")
+    assert page.locator(".practice article").count()==10
+    page.locator(".die").click()
+    assert page.locator(".die.separated").count()==1
+    page.locator(".pillars button").last.click()
+    assert page.locator(".pillars a").get_attribute("href")=="/projects/pawn"
+    page.locator("#skills").get_by_text("List view",exact=True).click()
+    assert page.locator(".skill-group h4").count()==9
+    page.locator("#skills").get_by_text("3D view",exact=True).click()
     page.get_by_text("System architecture",exact=True).click()
     page.locator(".layerbar button").nth(2).click()
     assert "/projects/phishing" in page.locator(".readout a").get_attribute("href")

@@ -1,6 +1,72 @@
 {
   "achievement": "CodePath Intermediate Cybersecurity | Certificate of Achievement with Honors",
+  "practice": [
+    [
+      "Embedded systems",
+      "ESP32 · Raspberry Pi 5 · GPIO · I²C",
+      "I connected a keypad, motion sensor and servo lock to a controller. Testing each connection helped me trace a door event from the physical hardware to the dashboard.",
+      "shield"
+    ],
+    [
+      "Digital logic",
+      "VHDL · Vivado · Nexys A7",
+      "I simulated circuits before testing them on an FPGA. A two-bit comparator illustrates how hardware decides whether two values match or one exceeds a limit.",
+      "comparator"
+    ],
+    [
+      "Design & fabrication",
+      "Calculus · CAD · 3D printing",
+      "I modeled a chess pawn’s curves and calculated its volume. Checking the printed dimensions against the model is also how a team can catch fit problems in a custom part.",
+      "pawn"
+    ],
+    [
+      "Software development",
+      "Python · Object-oriented design · UML",
+      "SwiftRide separates the rules for different ride tiers. That lets a developer change how one fare is calculated while keeping the same driver assignment process.",
+      "swiftride"
+    ],
+    [
+      "Workflow automation",
+      "Python · Playwright · Spreadsheets",
+      "Scheduling interviews involves moving information between a spreadsheet and a browser. I prototyped a way to handle repeated steps while leaving hiring decisions to people.",
+      "recruitment"
+    ],
+    [
+      "Web interfaces",
+      "HTML · CSS · JavaScript",
+      "A visitor looking for a specific service needs a clear path to it. I organized a barbershop site around its services and added filters here so recruiters can find relevant projects quickly.",
+      "barber"
+    ],
+    [
+      "Security analysis",
+      "Wireshark · SMTP · Fraud investigation",
+      "I examined captured email traffic for signs of phishing. In fraud investigations, I documented suspicious activity so the next reviewer could follow the evidence.",
+      "phishing"
+    ],
+    [
+      "Networks & IT support",
+      "Linux · VMware · Active Directory · Microsoft 365",
+      "I practiced managing permissions in an Ubuntu virtual machine. During my IT internship, I configured accounts and helped users get access to the resources they needed.",
+      "home-lab"
+    ],
+    [
+      "Team leadership",
+      "Design reviews · Delegation · Testing",
+      "I delegated technical tasks and coordinated modeling, printing and testing for the chess pawn project. Design reviews gave the team a chance to check measurements before committing to a print.",
+      "pawn"
+    ],
+    [
+      "Operations & communication",
+      "Reporting · Onboarding · Multilingual communication",
+      "I coordinate onboarding and prepare workforce reports for a team of over 100. I’m fluent in English, French and Haitian Creole, which helps me explain technical steps to people in their preferred language.",
+      "compliance"
+    ]
+  ],
   "profile": {
+    "intro": [
+      "I work across computer engineering, software development and cybersecurity. I’m especially interested in what happens between a physical device and the person using it, from the first signal a sensor picks up to the information someone sees on a screen.",
+      "My background in operations and fraud analysis shapes how I build. I start by listening to the people who know the process, then I prototype, test assumptions and trace problems back to their source. I enjoy making systems easier to understand, safer to use and simpler to maintain."
+    ],
     "name": "Emmanuel Jean",
     "headline": "Computer engineering, software & cybersecurity",
     "statement": "I connect embedded devices to applications, test infrastructure and build tools for operational workflows.",

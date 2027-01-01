@@ -11,6 +11,7 @@ export type Props = {
   choose?: (n: number) => void;
   exploded?: boolean;
   paused?: boolean;
+  toggleLayers?: () => void;
 };
 const gold = "#d4af67",
   base = "#1c1c1e";
@@ -69,11 +70,29 @@ function Label() {
     </mesh>
   );
 }
-function Processor({ exploded, paused }: Props) {
+function Processor({ exploded, paused, toggleLayers }: Props) {
   const group = useRef<T.Group>(null!),
     top = useRef<T.Group>(null!),
     mid = useRef<T.Group>(null!);
-  useFrame(({ invalidate }, dt) => {
+  useFrame(({ invalidate, pointer, clock }, dt) => {
+    if (!paused && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = clock.elapsedTime;
+      group.current.rotation.y = T.MathUtils.damp(
+        group.current.rotation.y,
+        -0.55 + pointer.x * 0.19 + Math.sin(t * 0.46) * 0.09,
+        6,
+        dt,
+      );
+      group.current.rotation.x = T.MathUtils.damp(
+        group.current.rotation.x,
+        0.78 - pointer.y * 0.12,
+        6,
+        dt,
+      );
+      group.current.position.y =
+        (exploded ? -0.65 : -0.35) + Math.sin(t * 1.3) * 0.065;
+      invalidate();
+    }
     const y = exploded ? 1.56 : 0.69;
     const f =
       paused || matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -86,6 +105,10 @@ function Processor({ exploded, paused }: Props) {
   return (
     <group
       ref={group}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (event.delta < 5) toggleLayers?.();
+      }}
       rotation={[0.78, -0.55, 0]}
       position={[0, exploded ? -0.65 : -0.35, 0]}
     >
