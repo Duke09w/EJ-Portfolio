@@ -35,8 +35,10 @@ with sync_playwright() as p:
    t.click('.mode');t.click('[aria-label="Open terminal"]')
    t.fill('[name=cmd]','help');t.keyboard.press('Enter');assert 'github' in t.inner_text('dialog pre')
    t.keyboard.press('Escape')
-   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector('body:not(.light)')
-   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body.light")
+   assert t.evaluate("getComputedStyle(document.body).colorScheme")=="dark"
+   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector('body.light')
+   t.reload();t.wait_for_selector("body.light")
+   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body:not(.light)")
    t.set_viewport_size({'width':390,'height':844})
    t.click('.menu');t.click('nav a[href="/#education"]')
    t.wait_for_url('**/#education')

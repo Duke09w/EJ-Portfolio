@@ -54,7 +54,7 @@ export function Header() {
   useEffect(() => {
     try {
       for (const k of ["light", "pro"])
-        document.body.classList.toggle(k, (localStorage.getItem(k) ?? String(k === "light")) === "true");
+        document.body.classList.toggle(k, localStorage.getItem(k) === "true");
     } catch {}
     window.dispatchEvent(new Event("preferences"));
     const els = Array.from(document.querySelectorAll("main>section[id]"));

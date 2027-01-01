@@ -2,7 +2,7 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  background: #f5fbff;
+  background: #080b12;
 }
 body {
   --bg: #080b12;
@@ -790,8 +790,8 @@ footer {
 body:not(.light) .moon {
   display: none;
 }
-:root:has(body:not(.light)) {
-  background: #080b12;
+:root:has(body.light) {
+  background: #f5fbff;
 }
 .light h1 span {
   color: #255cca;
