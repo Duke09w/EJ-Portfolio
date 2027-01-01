@@ -32,15 +32,30 @@ export default function Page() {
       />
       <section id="home" className="hero">
         <div className="intro">
-          <small>EJ / Engineering portfolio</small>
-          <h1>
-            Hardware.
-            <br />
-            Software.
-            <br />
-            <em>Connected Systems.</em>
-          </h1>
-          <strong className="roles">Emmanuel Jean</strong>
+          <div className="identity">
+            <Image
+              className="portrait"
+              src="/emmanuel-jean-portrait.jpg"
+              width={152}
+              height={152}
+              preload
+              alt="Emmanuel Jean"
+            />
+            <div>
+              <small>Hi, I’m</small>
+              <h1>
+                Emmanuel <em>Jean</em>
+              </h1>
+            </div>
+          </div>
+          <strong className="roles">
+            Hardware. Software. Connected Systems.
+          </strong>
+          <p>
+            I’m a co-founder of JH Tech House and a site administrator and
+            hiring manager at FleetLogix. My work in hiring led me to build a
+            Python prototype for scheduling interviews.
+          </p>
           <p>
             Computer engineering, software development and cybersecurity. I
             connect devices to applications, test infrastructure and automate
@@ -59,6 +74,23 @@ export default function Page() {
           </a>
         </div>
         <Hero />
+      </section>
+      <section className="personal">
+        <small>EJ / Engineering portfolio</small>
+        <h2>How I approach a problem</h2>
+        <div className="pair">
+          <div>
+            <h3>From hiring to automation</h3>
+            <p>{profile.story}</p>
+            <a href={path("recruitment")}>Explore my workflow prototype ↗</a>
+          </div>
+          <div>
+            <h3>From fraud analysis to hardware testing</h3>
+            <p>{profile.approach}</p>
+            <p>{project("shield").contribution}</p>
+            <a href={path("shield")}>See my work on SHIELD ↗</a>
+          </div>
+        </div>
       </section>
       <section id="capabilities">
         <h2>Technical capabilities</h2>
@@ -155,17 +187,9 @@ export default function Page() {
         </div>
       </section>
       <section id="about">
-        <details>
-          <summary>About Emmanuel Jean</summary>
-          <Image
-            className="portrait"
-            src="/emmanuel-jean-portrait.jpg"
-            width={152}
-            height={152}
-            alt="Emmanuel Jean"
-          />
-          <p>{profile.bio}</p>
-        </details>
+        <h2>About Emmanuel Jean</h2>
+        <p>{profile.bio}</p>
+        <p>{profile.goal}</p>{" "}
         <div className="actions">
           <a href="/journal">Engineering journal ↗</a>
           <a href="/lab">Engineering lab ↗</a>

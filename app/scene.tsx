@@ -13,6 +13,12 @@ import data, { parts } from "./data";
 import type { Props } from "./renderer";
 const Renderer = lazy(() => import("./renderer"));
 function Fallback({ mode, choose, exploded, selected }: Props) {
+  if (mode === "ej")
+    return (
+      <div className={"fallback die" + (exploded ? " separated" : "")}>
+        <b>EJ</b>
+      </div>
+    );
   return mode === "chip" ? (
     <div className="fallback blueprint">
       {layers.map(([label], i) => (

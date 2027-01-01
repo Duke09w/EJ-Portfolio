@@ -45,7 +45,9 @@ function toggle(key: string) {
   const on = document.body.classList.toggle(key);
   window.dispatchEvent(new Event("preferences"));
   try {
-    localStorage.setItem(key, String(on));
+    if (key === "light")
+      localStorage.setItem("ej-theme", on ? "light" : "dark");
+    else localStorage.setItem(key, String(on));
   } catch {}
 }
 export function Header() {
@@ -60,7 +62,12 @@ export function Header() {
   useEffect(() => {
     try {
       for (const k of ["light", "pro"])
-        document.body.classList.toggle(k, localStorage.getItem(k) === "true");
+        document.body.classList.toggle(
+          k,
+          k === "light"
+            ? localStorage.getItem("ej-theme") === "light"
+            : localStorage.getItem(k) === "true",
+        );
     } catch {}
     window.dispatchEvent(new Event("preferences"));
     function reveal() {
@@ -258,7 +265,8 @@ export function Header() {
   );
 }
 export function Hero() {
-  const [explode, set] = useState(true),
+  const [system, show] = useState(false),
+    [explode, set] = useState(false),
     [index, choose] = useState(0),
     [paused, pause] = useState(false),
     [key, reset] = useState(0);
@@ -268,7 +276,7 @@ export function Hero() {
       <div className="viewport">
         <Scene
           key={key}
-          mode="chip"
+          mode={system ? "chip" : "ej"}
           exploded={explode}
           selected={index}
           choose={choose}
@@ -285,7 +293,7 @@ export function Hero() {
         <button
           onClick={() => {
             choose(0);
-            set(true);
+            set(system);
             pause(false);
             reset(key + 1);
           }}
@@ -293,23 +301,47 @@ export function Hero() {
           Reset
         </button>
       </div>
-      <div className="layerbar">
-        {layers.map(([label], i) => (
-          <button
-            key={label}
-            aria-pressed={i === index}
-            onClick={() => choose(i)}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="models">
+        <button
+          aria-pressed={!system}
+          onClick={() => {
+            show(false);
+            set(false);
+          }}
+        >
+          EJ processor
+        </button>
+        <button
+          aria-pressed={system}
+          onClick={() => {
+            show(true);
+            set(true);
+          }}
+        >
+          System architecture
+        </button>
       </div>
-      <div className="readout" aria-live="polite">
-        <p>{detail}</p>
-        <a href={path(id)}>
-          {name} / {project(id).title} ↗
-        </a>
-      </div>
+      {system && (
+        <>
+          <div className="layerbar">
+            {layers.map(([label], i) => (
+              <button
+                key={label}
+                aria-pressed={i === index}
+                onClick={() => choose(i)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="readout" aria-live="polite">
+            <p>{detail}</p>
+            <a href={path(id)}>
+              {name} / {project(id).title} ↗
+            </a>
+          </div>
+        </>
+      )}{" "}
     </figure>
   );
 }

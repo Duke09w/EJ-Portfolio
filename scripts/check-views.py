@@ -16,6 +16,8 @@ with sync_playwright() as p:
             assert page.evaluate("document.body.scrollWidth") <= width, (route, width)
     visit("/")
     page.wait_for_selector(".fallback")
+    assert page.locator(".identity img").is_visible()
+    page.get_by_text("System architecture",exact=True).click()
     page.locator(".layerbar button").nth(2).click()
     assert "/projects/phishing" in page.locator(".readout a").get_attribute("href")
     page.locator(".tools").get_by_text("Reset").click()

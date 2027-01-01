@@ -58,7 +58,6 @@ with sync_playwright() as p:
    t.locator("output").filter(has_text="A > B").wait_for()
    go('/contact');t.fill('textarea','Test draft');t.click('form button');t.wait_for_selector('form p:not(:empty)')
   else:
-   t.get_by_text("Assemble",exact=True).click()
    t.get_by_text('Separate layers').click()
    t.get_by_text('Assemble',exact=True).wait_for()
    t.click("#skills summary")

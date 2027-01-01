@@ -2,16 +2,16 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  background: #101114;
+  background: #091c32;
 }
 body {
-  --violet: #a9a4e8;
-  --bg: #101114;
-  --surface: #1c1e23;
-  --text: #ede9e1;
-  --sub: #bdbbc1;
-  --accent: #f59e65;
-  --border: #393a40;
+  --violet: #99ceff;
+  --bg: #091c32;
+  --surface: #122c47;
+  --text: #f4faff;
+  --sub: #c0d4e8;
+  --accent: #89d2ff;
+  --border: #305274;
 
   color-scheme: dark;
   color: var(--text);
@@ -22,13 +22,13 @@ body {
   min-height: 100vh;
 }
 .light {
-  --violet: #58509a;
-  --bg: #f6f3ed;
-  --text: #19191b;
+  --violet: #235d9b;
+  --bg: #eff8ff;
+  --text: #102d4b;
   --surface: white;
-  --sub: #504e54;
-  --border: #d6d1ca;
-  --accent: #933f11;
+  --sub: #395672;
+  --border: #c2daee;
+  --accent: #085daa;
 
   color-scheme: light;
 }
@@ -92,7 +92,7 @@ output {
   color: var(--accent);
 }
 .logo {
-  font: bold 26px "Space Grotesk Variable";
+  font: bold 26px "Manrope Variable";
   gap: 0;
   letter-spacing: -1px;
 }
@@ -159,13 +159,13 @@ svg {
   padding: 13px 19px;
 }
 .primary {
-  background: #f59e65;
+  background: #89d2ff;
   color: white;
-  border-color: #f59e65;
-  box-shadow: 0 5px 26px #f59e6529;
+  border-color: #89d2ff;
+  box-shadow: 0 5px 26px #89d2ff29;
 }
 .primary:hover {
-  background: #ffb782;
+  background: #8ccaff;
   color: white;
 }
 .actions {
@@ -213,8 +213,8 @@ section {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(#f59e6525 1px, transparent 1px),
-    linear-gradient(90deg, #f59e6525 1px, transparent 1px);
+    linear-gradient(#89d2ff25 1px, transparent 1px),
+    linear-gradient(90deg, #89d2ff25 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse, black 25%, transparent 75%);
 }
@@ -258,14 +258,14 @@ i {
   background: var(--accent);
   width: 7px;
   height: 7px;
-  box-shadow: 0 0 12px #f59e65;
+  box-shadow: 0 0 12px #89d2ff;
   margin-right: 6px;
 }
 h1,
 h2,
 h3,
 summary strong {
-  font-family: "Space Grotesk Variable", sans-serif;
+  font-family: "Manrope Variable", sans-serif;
   line-height: 1.04;
   letter-spacing: -0.052em;
   font-weight: 600;
@@ -280,7 +280,7 @@ em {
   font-style: normal;
 }
 h1 span {
-  color: #f59e65;
+  color: #89d2ff;
 }
 .roles {
   display: block;
@@ -340,7 +340,7 @@ article small {
   height: 68px;
   color: white;
   font-size: 25px;
-  background: linear-gradient(135deg, #f59e65, #114059);
+  background: linear-gradient(135deg, #89d2ff, #114059);
   border-radius: 50%;
 }
 .world {
@@ -355,8 +355,8 @@ article small {
   margin: auto;
 }
 .tag {
-  background: #1c1e23;
-  color: #ede9e1;
+  background: #122c47;
+  color: #f4faff;
   border: 1px solid #585859;
   padding: 5px 8px;
   border-radius: 7px;
@@ -439,7 +439,7 @@ details[open] summary:after {
   content: "−";
 }
 .venture {
-  background: linear-gradient(110deg, var(--surface) 50%, #f59e6547);
+  background: linear-gradient(110deg, var(--surface) 50%, #89d2ff47);
   padding: 6%;
 }
 .detail {
@@ -463,7 +463,7 @@ details[open] summary:after {
 input[type="range"] {
   display: block;
   width: 100%;
-  accent-color: #f59e65;
+  accent-color: #89d2ff;
 }
 .output {
   display: flex;
@@ -528,12 +528,12 @@ footer {
 }
 .fallback b {
   border-radius: 10px;
-  font: bold 4vw "Space Grotesk Variable";
+  font: bold 4vw "Manrope Variable";
   width: 14vw;
   height: 14vw;
   box-shadow:
     0 6px 0 #08142c,
-    0 8px 0 #f59e65;
+    0 8px 0 #89d2ff;
 }
 .pro .immersive,
 .pro .progress {
@@ -738,9 +738,9 @@ footer {
   color: var(--sub);
 }
 .bits .lit {
-  background: #f59e65;
-  color: #101114;
-  box-shadow: 0 0 14px #f59e6540;
+  background: #89d2ff;
+  color: #091c32;
+  box-shadow: 0 0 14px #89d2ff40;
 }
 .pillars .actions {
   display: grid;
@@ -793,7 +793,7 @@ body:not(.light) .moon {
   display: none;
 }
 :root:has(body.light) {
-  background: #f6f3ed;
+  background: #eff8ff;
 }
 .light h1 span {
   color: #913c17;
@@ -887,7 +887,7 @@ footer {
 }
 .stats b,
 .metrics b {
-  font: 600 32px/1 "Space Grotesk Variable";
+  font: 600 32px/1 "Manrope Variable";
   letter-spacing: -0.04em;
   color: var(--accent);
 }
@@ -988,7 +988,7 @@ footer {
   bottom: 12px;
   width: 100%;
   text-align: center;
-  color: #ede9e1;
+  color: #f4faff;
   font-size: 10px;
 }
 .schematic {
@@ -996,10 +996,10 @@ footer {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 38px 4%;
   background:
-    radial-gradient(ellipse at center, #c2714333, transparent),
-    radial-gradient(#c6ada02a 1px, transparent 1px) 0 0/16px 16px,
+    radial-gradient(ellipse at center, #51abff33, transparent),
+    radial-gradient(#bbdcff2a 1px, transparent 1px) 0 0/16px 16px,
     #151619;
-  color: #ede9e1;
+  color: #f4faff;
   font: 12px/1.5 "JetBrains Mono Variable";
   text-align: center;
 }
@@ -1008,14 +1008,14 @@ footer {
 }
 .schematic svg:not(.connector) {
   display: block;
-  color: #f59e65;
-  background: #312622;
+  color: #89d2ff;
+  background: #183553;
   width: 58px;
   height: 58px;
-  border: 1px solid #815233;
+  border: 1px solid #4775a0;
   box-shadow:
-    0 4px #101114,
-    0 5px #815233;
+    0 4px #091c32,
+    0 5px #4775a0;
   border-radius: 14px;
   padding: 14px;
   margin: 0 auto 14px;
@@ -1072,7 +1072,7 @@ footer {
   accent-color: var(--accent);
 }
 #contact {
-  background: radial-gradient(ellipse at right, #97604022, transparent 68%);
+  background: radial-gradient(ellipse at right, #73b8ff22, transparent 68%);
 }
 #contact h1 {
   font-size: clamp(42px, 7vw, 88px);
@@ -1382,7 +1382,7 @@ nav {
   min-width: 210px;
 }
 .entry b {
-  font: 550 clamp(18px, 2vw, 26px)/1.35 "Space Grotesk Variable";
+  font: 550 clamp(18px, 2vw, 26px)/1.35 "Manrope Variable";
 }
 #journal .btn {
   margin-top: 24px;
@@ -1422,7 +1422,7 @@ nav {
 }
 .gantt span {
   min-width: 24px;
-  background: #733e20;
+  background: #205584;
   color: white;
   text-align: center;
   padding-block: 14px;
@@ -1432,7 +1432,7 @@ nav {
   background: #524493;
 }
 .gantt span:last-child {
-  background: #504439;
+  background: #27516d;
 }
 .route {
   padding: 16px;
@@ -1448,10 +1448,10 @@ nav {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  color: #f59e65;
+  color: #89d2ff;
   background:
-    radial-gradient(ellipse at 35% 90%, #623921, transparent 80%),
-    repeating-linear-gradient(120deg, #342d29 0 1px, transparent 1px 14px),
+    radial-gradient(ellipse at 35% 90%, #1f4b79, transparent 80%),
+    repeating-linear-gradient(120deg, #2d4d6a 0 1px, transparent 1px 14px),
     #151619;
   background-size: cover;
   background-position: center;
@@ -1543,7 +1543,7 @@ header {
 }
 .hero h1 {
   font:
-    600 clamp(40px, 4.45vw, 68px)/1.04 "Space Grotesk Variable",
+    600 clamp(40px, 4.45vw, 68px)/1.04 "Manrope Variable",
     sans-serif;
   letter-spacing: -0.062em;
   margin: 20px 0 28px;
@@ -1562,15 +1562,15 @@ header {
 }
 .primary,
 .light .primary {
-  color: #101114;
-  background: #f59e65;
-  border-color: #f59e65;
+  color: #091c32;
+  background: #89d2ff;
+  border-color: #89d2ff;
   box-shadow: none;
 }
 .primary:hover,
 .light .primary:hover {
-  background: #ffc499;
-  color: #101114;
+  background: #b2e5ff;
+  color: #091c32;
 }
 article,
 .feature,
@@ -1614,7 +1614,7 @@ details,
 }
 .tools button {
   background: #191a1e;
-  color: #ede9e1;
+  color: #f4faff;
   border-color: #515152;
 }
 .layerbar {
@@ -1630,8 +1630,8 @@ details,
 }
 .layerbar button[aria-pressed="true"],
 .tools button[aria-pressed="true"] {
-  background: #f59e65;
-  color: #101114;
+  background: #89d2ff;
+  color: #091c32;
 }
 .readout {
   padding: 14px 18px;
@@ -1661,7 +1661,7 @@ details,
   height: 15%;
   left: 22%;
   background: #26262b;
-  color: #ede9e1;
+  color: #f4faff;
   border: 1px solid #797680;
   transform: skew(-26deg);
   box-shadow: 0 5px #0b0b0b;
@@ -1669,8 +1669,8 @@ details,
   padding: 0;
 }
 .blueprint button[aria-pressed="true"] {
-  background: #f59e65;
-  color: #101114;
+  background: #89d2ff;
+  color: #091c32;
 }
 section {
   padding-block: 52px;
@@ -1836,5 +1836,187 @@ section {
   }
   .layerbar {
     row-gap: 2px;
+  }
+}
+/* Personal portfolio */
+:root {
+  background: #0c0c0c;
+}
+body {
+  --background: #0c0c0c;
+  --surface: #1c1c1e;
+  --text: #f5f1e8;
+  --accent: #d4af67;
+  --secondary: #91897a;
+  --bg: var(--background);
+  --sub: color-mix(in srgb, var(--text) 43%, var(--secondary));
+  --violet: var(--accent);
+  --border: #383631;
+  --action: var(--accent);
+  --ink: var(--background);
+}
+body.light {
+  --background: #eff8ff;
+  --surface: #fff;
+  --text: #102d4b;
+  --accent: #085daa;
+  --secondary: #395672;
+  --sub: var(--secondary);
+  --border: #c2daee;
+  --action: #89d2ff;
+  --ink: #102d4b;
+}
+header {
+  background: var(--bg);
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  margin-bottom: 26px;
+}
+.identity img {
+  width: clamp(115px, 12vw, 174px);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center 61%;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  outline: 1px solid var(--accent);
+}
+.identity h1 {
+  font-size: clamp(45px, 4.85vw, 76px);
+  font-weight: 750;
+  margin: 5px 0 0;
+  letter-spacing: -0.065em;
+}
+.identity em {
+  display: block;
+}
+.hero .roles {
+  display: block;
+  max-width: none;
+  letter-spacing: -0.035em;
+  font-size: clamp(18px, 1.65vw, 24px);
+}
+.hero .intro p {
+  max-width: 58ch;
+  line-height: 1.6;
+}
+.personal h2 {
+  margin: 12px 0 32px;
+}
+#about p {
+  max-width: 78ch;
+}
+.primary,
+.light .primary,
+.tools button[aria-pressed="true"],
+.layerbar button[aria-pressed="true"],
+.blueprint button[aria-pressed="true"],
+.models button[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--ink);
+}
+.primary:hover,
+.light .primary:hover {
+  background: color-mix(in srgb, var(--action) 78%, white);
+  color: var(--ink);
+}
+.assembly {
+  background: transparent;
+  border: 0;
+}
+.assembly .viewport {
+  height: clamp(310px, 32vw, 475px);
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 70%
+  );
+}
+.assembly .viewport:after {
+  color: var(--sub);
+  bottom: 0;
+}
+.tools button,
+.models button,
+.blueprint button {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+.models,
+.assembly .tools {
+  position: static;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.models button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.fallback.die {
+  display: grid;
+  place-items: center;
+  position: relative;
+  transform: rotateX(51deg) rotateZ(32deg);
+  width: 56%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 6px double #d4af67;
+  background: repeating-linear-gradient(90deg, #202020 0 6%, #91897a 6% 7%);
+  box-shadow:
+    6px 10px #222,
+    8px 15px #91897a;
+}
+.die b {
+  width: 65%;
+  height: 65%;
+  font:
+    bold 56px Manrope,
+    sans-serif;
+  border: 6px double #d4af67;
+  border-radius: 8%;
+  background: #1c1c1e;
+  color: #f5f1e8;
+  transition: transform 0.35s;
+}
+.die.separated b {
+  transform: translate(-18%, -26%);
+  box-shadow:
+    10px 16px #91897a,
+    20px 32px #0c0c0c;
+}
+.viewport:has(.die):after {
+  content: "EJ / Core 01";
+}
+body:not(.light) :is(.schematic, .hardware, .world, .cover) {
+  filter: grayscale(1) sepia(0.55);
+}
+body:not(.light) #contact {
+  background: none;
+}
+@media (max-width: 900px) {
+  .identity h1 {
+    font-size: clamp(31px, 9vw, 61px);
+  }
+  .identity img {
+    width: clamp(90px, 27vw, 140px);
+  }
+  .assembly .viewport {
+    height: clamp(260px, 85vw, 375px);
+  }
+  .hero .roles {
+    font-size: 18px;
+  }
+  .models button {
+    padding: 7px;
+    font-size: 12px;
   }
 }

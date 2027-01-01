@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import data, { site } from "./data";
