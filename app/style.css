@@ -2,7 +2,7 @@
 :root {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  background: #080b12;
+  background: #f5fbff;
 }
 body {
   --bg: #080b12;
@@ -21,13 +21,13 @@ body {
   min-height: 100vh;
 }
 .light {
-  --bg: #f6f9ff;
+  --bg: #f5fbff;
   --text: #101b31;
   --surface: white;
   --sub: #415674;
-  --border: #c5d4eb;
-  --cyan: #046d87;
-  --glass: #f6f9ffed;
+  --border: #c8dfe4;
+  --cyan: #006966;
+  --glass: #f5fbffed;
   color-scheme: light;
 }
 .wrap {
@@ -784,4 +784,15 @@ footer {
       transform: translateX(4px);
     }
   }
+}
+
+.light .sun,
+body:not(.light) .moon {
+  display: none;
+}
+:root:has(body:not(.light)) {
+  background: #080b12;
+}
+.light h1 span {
+  color: #255cca;
 }

@@ -6,6 +6,7 @@ import {
   Cpu,
   Terminal,
   Sun,
+  Moon,
   Menu,
   BriefcaseBusiness,
   ArrowUpRight,
@@ -53,7 +54,7 @@ export function Header() {
   useEffect(() => {
     try {
       for (const k of ["light", "pro"])
-        document.body.classList.toggle(k, localStorage.getItem(k) === "true");
+        document.body.classList.toggle(k, (localStorage.getItem(k) ?? String(k === "light")) === "true");
     } catch {}
     window.dispatchEvent(new Event("preferences"));
     const els = Array.from(document.querySelectorAll("main>section[id]"));
@@ -107,10 +108,10 @@ export function Header() {
         </nav>
         <div className="controls">
           <button
-            aria-label="Toggle light theme"
+            aria-label="Toggle color theme"
             onClick={() => toggle("light")}
           >
-            <Sun />
+            <Sun className="sun" /><Moon className="moon" />
           </button>
           <button
             aria-label="Open terminal"

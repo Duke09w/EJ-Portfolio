@@ -2,6 +2,10 @@
 
 Next.js App Router, React, TypeScript and Tailwind. Project pages are generated at build time. The homepage and project text render on the server. React Three Fiber loads the interactive scenes in the browser. Professional view uses the same records and skips the scenes.
 
+## Windows shortcut
+
+Install [Node.js 24 LTS](https://nodejs.org/), extract the repository ZIP and double-click **Open Portfolio.cmd**. The first launch downloads dependencies. Keep the window open while you browse. Press Ctrl+C to stop. For a desktop shortcut, right-click the launcher and choose Show more options → Send to → Desktop (create shortcut).
+
 ## Run locally
 
 Use Node 24 and npm with the committed lockfile.
