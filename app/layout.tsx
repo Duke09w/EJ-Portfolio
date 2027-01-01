@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import data, { site } from "./data";
 import { Header } from "./ui";
+import { Analytics } from "@vercel/analytics/next";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {
@@ -31,6 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span>© {data.profile.name}</span>
           <a href="#main">Back to top ↑</a>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
