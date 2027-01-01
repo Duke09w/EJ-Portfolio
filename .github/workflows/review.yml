@@ -1,0 +1,27 @@
+name: Read-only security checks
+on:
+  pull_request:
+  push:
+  schedule:
+    - cron: '17 9 * * 2'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Secret scan
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git --redact --log-opts="--all" /repo
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=moderate
+      - run: npm run build
+      - run: npm run lint && npm run typecheck
+      - run: node scripts/content-check.mjs

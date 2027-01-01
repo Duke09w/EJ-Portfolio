@@ -35,12 +35,12 @@ with sync_playwright() as p:
    go("/");t.wait_for_selector(".fallback")
    t.click('.mode');t.wait_for_selector('.pro')
    t.click('.mode');t.click('[aria-label="Open terminal"]')
-   t.fill('[name=cmd]','help');t.keyboard.press('Enter');assert 'github' in t.inner_text('dialog pre')
+   t.fill('#cmd','help');t.keyboard.press('Enter');assert 'github' in t.inner_text('dialog pre')
    t.keyboard.press('Escape')
-   assert t.evaluate("getComputedStyle(document.body).colorScheme")=="light"
-   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector('body:not(.light)')
-   t.reload();t.wait_for_selector("body:not(.light)")
-   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body.light")
+   assert t.evaluate("getComputedStyle(document.body).colorScheme")=="dark"
+   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector('body.light')
+   t.reload();t.wait_for_selector("body.light")
+   t.click('[aria-label="Toggle color theme"]');t.wait_for_selector("body:not(.light)")
    t.set_viewport_size({'width':390,'height':844})
    t.click('.menu');t.click('nav a[href="/#capabilities"]')
    t.wait_for_url('**/#capabilities')

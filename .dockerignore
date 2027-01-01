@@ -4,5 +4,6 @@ node_modules
 .env*
 *.tsbuildinfo
 *.jpg
+!public/emmanuel-jean-portrait.jpg
 index.html
 legacy/

@@ -77,7 +77,7 @@ After a production build, run `node scripts/links.mjs` to check internal targets
 The six primary destinations keep capabilities, projects and experiments close to the introduction. Qualifications, role views and the optional portrait follow the project evidence. JH Tech House appears as pre-launch experience. The portfolio has no service catalog or commercial intake form.
 
 - Edit the eight disciplines and five conceptual system layers in `app/disciplines.ts`. Their project IDs link to the existing catalog. The diagram explains relationships across projects and does not represent a single deployed system.
-- The default light blue theme and optional black, ivory and gold palette live in `app/style.css`. The compact view retains the same navigation. Mobile and WebGL fallback paths use a selectable HTML stack. Desktop loads Three.js on demand and respects reduced motion.
+- The default dark theme and optional light palette with cyan and violet accents live in `app/style.css`. The compact view retains the same navigation. Mobile and WebGL fallback paths use a selectable HTML stack. Desktop loads Three.js on demand and respects reduced motion.
 - The lab uses synthetic inputs. Reset remounts only the selected experiment. Keep objectives separate from verified results when editing `app/briefs.ts`.
 - The downloadable QR files encode https://ej-portfolio-kappa.vercel.app/ with high error correction. Regenerate and scan both if the public domain changes. The center mark uses the same paths as `public/ej-mark.svg`.
 - Run `node scripts/offline.mjs` after catalog changes. The offline edition is text-based and omits the interactive renderer.

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
@@ -20,10 +21,15 @@ export const metadata: Metadata = {
     images: [data.assets.preview],
   },
 };
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await connection();
   return (
     <html lang="en">
-      <body className="light">
+      <body className="dark">
         <a className="skip" href="#main">
           Skip to content
         </a>
@@ -33,6 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span>© {data.profile.name}</span>
           <Link href="/projects">Projects</Link>
           <Link href="/journal">Journal</Link>
+          <Link href="/privacy">Privacy & Legal</Link>
           <Link href="/resume">Résumé</Link>
           <a href={data.social.linkedin}>LinkedIn</a>
           <a href={data.social.github}>GitHub</a>

@@ -36,7 +36,7 @@ export const tracks = [
     id: "operations",
     name: "Automation & operations",
     summary:
-      "I coordinate workforce processes for more than 100 employees. That work shapes which steps I automate and where I keep a human review.",
+      "I coordinate workforce processes. That work shapes which steps I automate and where I keep a human review.",
     projects: ["recruitment", "compliance", "swiftride", "jh"],
     skills: [7, 8, 0],
   },

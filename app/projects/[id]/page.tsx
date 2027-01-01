@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { notes } from "../../notes";
 import { briefs } from "../../briefs";
 import { Routing, Handoff, Scheduling } from "../../workbench";
@@ -38,6 +39,7 @@ export default async function Detail({ params }: Route) {
   return (
     <main className="wrap detail" id="main">
       <script
+        nonce={(await headers()).get("x-nonce") ?? undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -51,7 +53,7 @@ export default async function Detail({ params }: Route) {
       />
       <Link href="/projects">← Projects</Link>
       <small>
-        {p.category} / {p.status}
+        {p.context} · {p.category} / {p.status}
       </small>
       <h1>{p.title}</h1>
       {p.period && <b>{p.period}</b>}

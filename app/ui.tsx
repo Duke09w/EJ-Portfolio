@@ -43,6 +43,7 @@ const usePro = () =>
   );
 function toggle(key: string) {
   const on = document.body.classList.toggle(key);
+  if (key === "light") document.body.classList.toggle("dark", !on);
   window.dispatchEvent(new Event("preferences"));
   try {
     if (key === "light")
@@ -65,10 +66,14 @@ export function Header() {
         document.body.classList.toggle(
           k,
           k === "light"
-            ? localStorage.getItem("ej-theme") !== "dark"
+            ? localStorage.getItem("ej-theme") === "light"
             : localStorage.getItem(k) === "true",
         );
     } catch {}
+    document.body.classList.toggle(
+      "dark",
+      !document.body.classList.contains("light"),
+    );
     window.dispatchEvent(new Event("preferences"));
     function reveal() {
       const item = document.getElementById(location.hash.slice(1));
@@ -146,6 +151,9 @@ export function Header() {
           ))}
         </nav>
         <div className="controls">
+          <a className="hire" href="/contact?topic=job">
+            Hire me ↗
+          </a>
           <button
             aria-label="Toggle color theme"
             onClick={() => toggle("light")}
@@ -162,6 +170,7 @@ export function Header() {
           </button>
           <button
             className="mode"
+            aria-label={pro ? "Full view" : "Compact view"}
             title="Toggle compact view"
             aria-pressed={pro}
             onClick={() => toggle("pro")}
@@ -190,13 +199,12 @@ export function Header() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const el = e.currentTarget.elements.namedItem(
-              "cmd",
-            ) as HTMLInputElement;
+            const el = e.currentTarget.querySelector("input")!;
             const cmd = el.value.trim().toLowerCase();
             el.value = "";
             const p = project(cmd);
             if (cmd) {
+              if (previous.current.length >= 30) previous.current.shift();
               previous.current.push(cmd);
               cursor.current = previous.current.length;
             }
@@ -225,7 +233,7 @@ export function Header() {
           }}
         >
           <input
-            name="cmd"
+            id="cmd"
             list="commands"
             autoComplete="off"
             onKeyDown={(e) => {
@@ -770,7 +778,7 @@ export function Contact({
           Collaborate
         </Link>
         <a className="primary" href={data.social.linkedin}>
-          Message on LinkedIn <ArrowUpRight />
+          Open LinkedIn profile <ArrowUpRight />
         </a>
         <a href={data.social.github}>GitHub ↗</a>
         <a href={data.assets.resume} download>
@@ -786,15 +794,14 @@ export function Contact({
         <article>
           <h3>Draft a LinkedIn message</h3>
           <p>
-            Copy your draft and paste it into LinkedIn. Nothing is sent or
-            stored here.
+            Copy your draft, open my LinkedIn profile and select Message. Keep
+            confidential details out of your draft. This site does not submit
+            it.
           </p>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              const field = e.currentTarget.elements.namedItem(
-                "message",
-              ) as HTMLTextAreaElement;
+              const field = e.currentTarget.querySelector("textarea")!;
               try {
                 await navigator.clipboard.writeText(field.value);
                 set("Copied. Open LinkedIn to send.");
@@ -806,7 +813,7 @@ export function Contact({
           >
             <textarea
               required
-              name="message"
+              autoComplete="off"
               key={business ? "business" : job ? "job" : "general"}
               defaultValue={
                 business
@@ -819,7 +826,15 @@ export function Contact({
               maxLength={1500}
               placeholder="Hi Emmanuel, I’d like to discuss…"
             />
-            <button>Copy message</button>
+            <button>Copy message</button>{" "}
+            <a
+              className="btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={data.social.linkedin}
+            >
+              Continue to LinkedIn ↗
+            </a>
             <p role="status">{notice}</p>
           </form>
         </article>

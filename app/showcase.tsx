@@ -34,7 +34,7 @@ const diagrams = {
   recruitment: [
     [Database, "Sheets"],
     [Workflow, "Python"],
-    [MousePointerClick, "Paycor"],
+    [MousePointerClick, "ATS"],
   ],
   comparator: [
     [Binary, "A · B"],
@@ -91,7 +91,7 @@ export function Showcase() {
             )}
             <div className="featurebody">
               <small>
-                {p.category} · {p.status}
+                {p.context} · {p.status}
               </small>
               <h3>{p.title}</h3>
               <p>{p.contribution}</p>

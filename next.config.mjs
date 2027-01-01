@@ -9,11 +9,14 @@ export default {
       {
         source: "/:path*",
         headers: Object.entries({
-          "Content-Security-Policy":
-            "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+          "Strict-Transport-Security": "max-age=31536000",
+          "X-Frame-Options": "DENY",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "same-origin",
           "X-Content-Type-Options": "nosniff",
-          "Referrer-Policy": "strict-origin-when-cross-origin",
-          "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+          "Referrer-Policy": "no-referrer",
+          "Permissions-Policy":
+            "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
         }).map(([key, value]) => ({ key, value })),
       },
     ];

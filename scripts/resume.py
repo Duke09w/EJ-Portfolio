@@ -37,7 +37,7 @@ for i in [0,2,3,4,5]:
     line(g['name']+'  /  '+', '.join(g['items'][:6]),9)
 title('Selected projects')
 for p in data['projects'][:4]:
-    line(p['title']+'  |  '+p['status'],10,True)
+    line(p['title']+'  |  '+p['context'],10,True)
     line(p['summary'],9)
     y-=3
 title('Experience')

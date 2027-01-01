@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import Image from "next/image";
 import { Focus } from "./focus";
 
@@ -14,10 +15,11 @@ function month(value: string) {
     timeZone: "UTC",
   });
 }
-export default function Page() {
+export default async function Page() {
   return (
     <main className="wrap" id="main">
       <script
+        nonce={(await headers()).get("x-nonce") ?? undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -36,8 +38,8 @@ export default function Page() {
             <Image
               className="portrait"
               src="/emmanuel-jean-portrait.jpg"
-              width={152}
-              height={152}
+              width={240}
+              height={240}
               preload
               alt="Emmanuel Jean"
             />
@@ -62,13 +64,52 @@ export default function Page() {
               Technical capabilities
             </a>
           </div>
+          <a
+            className="line"
+            href={data.social.linkedin}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Hire me on LinkedIn ↗
+          </a>
+          {" · "}
           <a className="line" href={assets.resume} download>
             <Download /> Download résumé
           </a>
         </div>
         <Hero />
       </section>
+      <div className="shortcuts" aria-label="Portfolio shortcuts">
+        {[
+          ["#skills", "Skills"],
+          ["/projects", "Archive"],
+          ["#education", "Education"],
+          ["/resume", "Résumé"],
+          ["/journal", "Journal"],
+          ["#about", "About"],
+        ].map(([href, label]) => (
+          <a key={href} href={href}>
+            {label} ↗
+          </a>
+        ))}
+      </div>
       <Pillars />
+      <section id="projects">
+        <h2>Selected projects</h2>
+        <Showcase />
+        <details className="immersive">
+          <summary className="roadmap">
+            Research & development · concepts
+          </summary>
+          {data.ideas.map(([title, body, link]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              {link && <a href={path(link)}>Try the heat simulation ↗</a>}
+            </div>
+          ))}
+        </details>
+      </section>
       <section className="personal">
         <small>EJ / Engineering portfolio</small>
         <h2>How I approach a problem</h2>
@@ -127,22 +168,6 @@ export default function Page() {
             </details>
           ))}
         </div>
-      </section>
-      <section id="projects">
-        <h2>Selected projects</h2>
-        <Showcase />
-        <details className="immersive">
-          <summary className="roadmap">
-            Research & development · concepts
-          </summary>
-          {data.ideas.map(([title, body, link]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-              {link && <a href={path(link)}>Try the heat simulation ↗</a>}
-            </div>
-          ))}
-        </details>
       </section>
       <section id="experience">
         <h2>Experience</h2>
