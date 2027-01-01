@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emmanuel Jean — Computer Engineering Portfolio</title>
-<meta name="description" content="Meet Emmanuel Jean, Florida Atlantic University computer engineering student and JH Tech House co-founder. Explore his web projects and hardware concepts.">
+<meta name="description" content="Emmanuel Jean, computer engineering student at Florida Atlantic University. Explore my education, projects and engineering interests.">
 <style>
 *{box-sizing:border-box}html{background:#fffdf8;color:#253f40;font:17px Arial,sans-serif;--blue:#137064}
 body{margin:auto;width:min(88%,1180px)}header,nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -56,16 +56,26 @@ h3{font-size:34px}
 .project,.bio{grid-template-columns:1fr;gap:24px}
 h1{font-size:16vw}.project img{max-height:380px;object-fit:contain;background:#0c182e}
 }
+
+.panel{background:#e6f5ed;padding:clamp(16px,3vw,36px);border-radius:14px}
+.panel label{display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.panel output{font-weight:bold;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:6px 0 22px}
+#signal{padding:18px;background:white;border-radius:9px;font-weight:bold}
+#signal.warning{background:#ffe2bf;color:#80310b}
+.project figure{max-width:300px;margin:auto;width:100%}
+.bio h3{margin:12px 0 18px}
+@media(max-width:540px){header{height:auto;flex-direction:column;gap:12px;padding:14px 0}nav{width:100%;gap:5px}nav a{font-size:13px}}
 </style>
-<header><a class="logo" href="#" aria-label="Back to top">EJ<span>.</span></a><nav><a href="#work">Projects</a><a href="#ideas">Ideas</a><a href="#about">About</a></nav></header>
+<header><a class="logo" href="#" aria-label="Back to top">EJ<span>.</span></a><nav><a href="#about">Education</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#connect">Contact</a></nav></header>
 <main>
-<div class="hero"><div><small>Co-founder at JH Tech House</small>
+<div class="hero"><div><small>Computer engineering student</small>
 <h1>Emmanuel<br>Jean<span>.</span></h1>
-<p>I’m a computer engineering student at Florida Atlantic University and co-founder of JH Tech House. I’m interested in how people interact with technology, from a website’s first screen to the controls on a connected device.</p>
+<p>I study computer engineering at Florida Atlantic University. I’m curious about what happens between a sensor picking up a signal and a person deciding what to do with it.</p>
 <div class="links"><a class="button" href="#work">View projects</a><a href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">LinkedIn</a></div></div>
 <figure>
 <svg viewBox="0 0 500 440" aria-hidden="true">
-<defs>
+<g id="chip"><defs>
 <linearGradient id="face" x2="1" y2="1"><stop stop-color="#a7f1d8"/><stop offset="1" stop-color="#319f94"/></linearGradient>
 <g id="pins" fill="#ffe4b0" stroke="#a4774d" stroke-width="1.4">
 <path d="M22 236v32h10v-32z"/><path fill="none" stroke="#c49866" d="M27 268v45l-30 25v40"/>
@@ -94,41 +104,59 @@ h1{font-size:16vw}.project img{max-height:380px;object-fit:contain;background:#0
 <rect x="20" y="20" width="182" height="182" rx="10" fill="none" stroke="#eafffa"/>
 <circle cx="34" cy="34" r="5" fill="white"/>
 <text x="110" y="147" text-anchor="middle" fill="#164c48" font-family="Arial" font-size="106" font-weight="bold" letter-spacing="-8">EJ</text>
-</g></g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; EJ processor concept</figcaption></figure></div>
-<section id="work">
-<small>01 / Selected work</small><h2>Projects</h2>
-<p>At JH Tech House, my co-founder and I are building a place where someone can bring us a technical problem, see examples of our approach and start a conversation. Here’s a closer look at our site and two tools inside it.</p>
+</g></g></g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; EJ processor concept</figcaption></figure></div>
+<section id="about">
+<small>01 / Education &amp; background</small>
+<h2>Florida Atlantic University</h2>
+<div class="grid bio">
+<div><h3>Computer engineering</h3>
+<p>I’m Emmanuel Jean. What I enjoy about computer engineering is getting to think about the same problem from two directions. What can a device measure? And how should the software explain that measurement to the person using it?</p>
+<p>Take a temperature sensor. A reading of 31°C tells you how warm the room is right now. It doesn’t tell you whether someone opened a door for a minute or the cooling system stopped working. That distinction inspired the timing experiment below.</p></div>
+<aside><small>Experience</small><h3>From a class project to a partnership</h3>
+<p>I met Tawhidul Hakim while working on a computer engineering assignment at FAU. We wanted to keep collaborating after the assignment ended, so we co-founded JH Tech House.</p></aside>
+</div></section>
+<section id="work"><small>02 / Personal projects</small><h2>Projects</h2>
 <article class="project">
-<img src="studio.jpg" alt="JH Tech House homepage with a hardware illustration and project inquiry link" width="1100" height="760" style="height:auto">
-<div><small>01 · Co-founder</small><h3>JH Tech House</h3>
-<p>Someone with a workshop full of equipment and someone running a small business might both need help with technology. They probably won’t describe their problems in the same terms.</p>
-<p>Our six-page site gives each visitor a way in. They can browse services, compare pricing and describe their goals in a project brief before a consultation.</p>
-<strong>HTML · CSS · JavaScript</strong></div></article>
-<article class="project">
-<img src="viewer.jpg" loading="lazy" alt="JH Tech House 3D laptop model showing the keyboard and lower housing">
-<div><small>02 · JH Tech House</small><h3>3D hardware viewer</h3>
-<p>A closed laptop hides most of what makes it work. In our viewer, visitors can turn the model, separate its layers and see how the keyboard, screen and housing fit together.</p>
-<p>The viewer supports dragging and keyboard controls. A local bundle lets the models run even when someone opens the site offline.</p>
-<strong>Three.js · WebGL · Node.js</strong></div></article>
-<article class="project">
-<img src="wheel.jpg" loading="lazy" alt="Interactive service selector on the JH Tech House services page">
-<div><small>03 · JH Tech House</small><h3>Service explorer</h3>
-<p>Our studio covers nine areas, from embedded hardware to software development. The service wheel lets visitors explore one area at a time and jump to its description.</p>
-<p>Each icon corresponds to a service on the page and an option in the contact form. That way, visitors can use the same terms when they’re ready to explain what they need.</p>
-<strong>JavaScript · SVG · CSS</strong></div></article>
+<div><small>Interactive demo · Simulated data</small><h3>Workshop heat alert</h3>
+<p>When should a temperature spike trigger a warning? This simulation uses two conditions. The reading must be above 30°C, and it must stay there for at least five minutes.</p>
+<p>Try moving the duration from four minutes to five. Then lower the temperature to exactly 30°C and see how the result changes.</p></div>
+<div class="panel">
+<label for="temp">Temperature <output id="degrees" for="temp">32°C</output></label>
+<input id="temp" type="range" min="15" max="45" value="32">
+<label for="time">Time at this reading <output id="duration" for="time">4 min</output></label>
+<input id="time" type="range" min="0" max="15" value="4">
+<div id="signal" role="status"></div></div>
+</article>
+<article class="project"><div><small>Web design · Personal site</small><h3>My engineering portfolio</h3>
+<p>The chip at the top of this page is a vector illustration. Its layers settle into place independently, giving the drawing depth without loading a 3D engine. Visitors who prefer reduced motion see the assembled chip immediately.</p>
+<a href="https://github.com/Duke09w/EJ-Portfolio">View source on GitHub ↗</a></div>
+<figure><svg viewBox="0 0 500 440" aria-hidden="true"><use href="#chip"/></svg><figcaption>Layered SVG illustration</figcaption></figure></article>
 </section>
-<section id="ideas"><small>02 / Concept stage</small><h2>Prospective projects</h2><p>Two small experiments I’d like to try from our JH Tech House idea list.</p>
-<div class="grid"><article><small>Hardware idea</small><h3>Workshop heat alert</h3><p>Pair a temperature sensor with a warning light. I’d start by testing how long the room needs to stay warm before the light turns on, so a brief spike won’t trigger it.</p></article>
-<article><small>Software idea</small><h3>Club handover checklist</h3><p>Build a simple checklist for student clubs changing officers. For each shared account, the team could track who takes over, whether recovery details are current and when old access was removed.</p></article></div></section>
-<section id="about"><small>03 / About me</small><h2>From classmates to co-founders</h2>
-<div class="grid bio"><div>
-<p>I’m Emmanuel Jean, a computer engineering student at Florida Atlantic University. I met Tawhidul Hakim through a class project. Working through the assignment together gave us a chance to see how each of us approaches a problem. When the deadline passed, we wanted to keep building together.</p>
-<p>That’s how JH Tech House began. As co-founders, we’re figuring out what people need from an engineering studio, from the first conversation about a problem to the moment someone takes over a working system.</p>
-<p>What draws me to computer engineering is the connection between a physical device and the person using it. A sensor can give you a precise reading, but deciding when to alert someone and what they should see on screen is just as interesting to me.</p>
-</div><aside><small>Education</small><h3>Florida Atlantic University</h3><p>Computer engineering student</p>
-<small>Current role</small><h3>JH Tech House</h3><p>Co-founder</p>
-<small>Areas of interest</small><p>Embedded systems, connected devices, web interfaces and 3D visualization.</p></aside></div></section>
-<section id="connect"><small>04 / Contact</small><h2>Let’s talk engineering.</h2>
-<p>Working on a device, a website or a project at FAU? Send me a note on LinkedIn. I’d love to hear what you’re building and which part you’re trying to figure out.</p>
-<a class="button" href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">Message me on LinkedIn</a></section>
-</main><footer><strong>Emmanuel Jean</strong><a href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">Connect on LinkedIn</a><a href="#">Back to top ↑</a></footer></html>
+<section id="skills"><small>03 / Skills</small><h2>Skills in practice</h2>
+<div class="grid"><article><small>Logic &amp; testing</small><h3>Working with thresholds</h3><p>The heat alert combines two inputs into a decision. Testing values on either side of each cutoff makes it clear when a warning should appear and when it should clear.</p></article>
+<article><small>Interface design</small><h3>Communicating with visuals</h3><p>This portfolio pairs a responsive layout with scalable graphics. The simulator uses text alongside color so the current state is clear even without the color cue.</p></article></div>
+</section>
+<section id="ideas"><small>04 / Looking ahead</small><h2>Prospective projects</h2>
+<div class="grid"><article><small>Embedded systems</small><h3>Physical heat monitor</h3><p>I’d like to connect a temperature sensor to a microcontroller and test the simulation’s timing rule with real readings. My first test would compare a brief blast of warm air with a sustained rise in room temperature.</p></article>
+<article><small>Campus software</small><h3>Student club handover</h3><p>When officers graduate, who takes over the club’s shared accounts? I’d like to build a checklist that tracks the next owner, recovery updates and access removal without storing anyone’s passwords.</p></article></div></section>
+<section id="connect"><small>05 / Contact</small><h2>Let’s connect.</h2>
+<p>I’d love to hear from engineers, recruiters and fellow students about internships, collaborative projects and hands-on work with hardware and software.</p>
+<a class="button" href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">Connect on LinkedIn</a></section>
+</main><footer><strong>Emmanuel Jean</strong><a href="#">Back to top</a></footer>
+<script>
+const temp = document.querySelector('#temp');
+const time = document.querySelector('#time');
+const signal = document.querySelector('#signal');
+function updateAlert() {
+  const hot = temp.valueAsNumber > 30;
+  const warning = hot && time.valueAsNumber >= 5;
+  document.querySelector('#degrees').textContent = temp.value + '°C';
+  document.querySelector('#duration').textContent = time.value + ' min';
+  signal.classList.toggle('warning', warning);
+  signal.textContent = warning ? 'Warning — sustained heat' :
+    hot ? 'Monitoring — less than five minutes' : 'Normal — at or below 30°C';
+}
+temp.addEventListener('input', updateAlert);
+time.addEventListener('input', updateAlert);
+updateAlert();
+</script></html>
