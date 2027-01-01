@@ -616,15 +616,26 @@ export function Security() {
     </article>
   );
 }
-export function Contact({ form = false }: { form?: boolean }) {
+export function Contact({
+  form = false,
+  business = false,
+}: {
+  form?: boolean;
+  business?: boolean;
+}) {
   const [notice, set] = useState("");
   return (
     <>
       <small>Contact / {data.profile.region}</small>
-      {form ? <h1>Let’s connect.</h1> : <h2>Let’s connect.</h2>}
+      {form ? (
+        <h1>{business ? "Talk to JH Tech House" : "Let’s connect."}</h1>
+      ) : (
+        <h2>Let’s connect.</h2>
+      )}
       <p>
-        Interested in embedded systems, automation or a collaboration? Reach me
-        on LinkedIn.
+        {business
+          ? "Describe your project in general terms. Please leave out passwords, employee records and client data."
+          : "I welcome conversations about engineering roles, technical collaborations and business projects with JH Tech House."}
       </p>
       <div className="actions">
         <a className="primary" href={data.social.linkedin}>
@@ -665,6 +676,12 @@ export function Contact({ form = false }: { form?: boolean }) {
             <textarea
               required
               name="message"
+              key={String(business)}
+              defaultValue={
+                business
+                  ? "Hi Emmanuel, I’d like to discuss a project with JH Tech House. Our team currently… The biggest issue is… A good outcome would be…"
+                  : ""
+              }
               aria-label="Message"
               maxLength={1500}
               placeholder="Hi Emmanuel, I’d like to discuss…"

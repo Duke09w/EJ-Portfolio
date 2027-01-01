@@ -14,6 +14,7 @@ for (const project of data.projects) {
     "summary",
     "category",
     "architecture",
+    "application",
     "contribution",
     "example",
     "result",

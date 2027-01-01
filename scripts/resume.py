@@ -27,6 +27,7 @@ line('Computer Engineering   /   Cybersecurity   /   '+data['profile']['region']
 for u in data['social'].values():
     c.linkURL(u,(40,y-2,470,y+9))
     line(u,9,False,'#1242b8')
+line(data['profile']['statement'],9)
 title('Education')
 for e in data['education']:line(e['name']+'  |  '+e['degree'],10,True)
 title('Technical skills')

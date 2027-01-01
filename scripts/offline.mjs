@@ -26,7 +26,7 @@ article,details{background:#ffffffeb;border:1px solid #d5e5ef;border-radius:18px
 details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#075ac0}
 </style>
 <nav id="top"><strong>EJ / Portfolio</strong><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="${d.social.github}">GitHub</a><a href="${d.social.linkedin}">LinkedIn</a></nav>
-<h1>${escape(d.profile.name)}</h1><h3>${escape(d.profile.headline)}</h3><p>${escape(d.profile.bio)}</p>
+<h1>${escape(d.profile.name)}</h1><h3>${escape(d.profile.headline)}</h3><p>${escape(d.profile.statement)}</p><p>${escape(d.profile.story)}</p><p>${escape(d.profile.approach)}</p>
 <h2>Education</h2><div>${cards(
     d.education,
     (x) => x.name,
@@ -34,7 +34,7 @@ details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color
     (x) => x.summary,
   )}</div>
 <h2 id="projects">Projects</h2>
-${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(x.title)}</summary><small>${escape(x.status)}</small><p>${escape(x.summary)}</p><h3>My contribution</h3><p>${escape(x.contribution)}</p><h3>How it works</h3><p>${escape(x.architecture)}</p><h3>Worked example</h3><p>${escape(x.example)}</p>${x.challenge ? `<h3>Engineering challenge</h3><p>${escape(x.challenge)}</p>` : ""}<h3>Results &amp; scope</h3><p>${escape(x.result)}</p>${x.next ? `<h3>Next steps</h3><p>${escape(x.next)}</p>` : ""}<small>${escape(x.tech.join(" · "))}</small></details>`).join("")}
+${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(x.title)}</summary><small>${escape(x.status)}</small><p>${escape(x.summary)}</p><h3>Practical application</h3><p>${escape(x.application)}</p><h3>My contribution</h3><p>${escape(x.contribution)}</p><h3>How it works</h3><p>${escape(x.architecture)}</p><h3>Worked example</h3><p>${escape(x.example)}</p>${x.challenge ? `<h3>Engineering challenge</h3><p>${escape(x.challenge)}</p>` : ""}<h3>Results &amp; scope</h3><p>${escape(x.result)}</p>${x.next ? `<h3>Next steps</h3><p>${escape(x.next)}</p>` : ""}<small>${escape(x.tech.join(" · "))}</small></details>`).join("")}
 <h2 id="skills">Skills in practice</h2><div>${cards(
     d.skills,
     (x) => x.name,
@@ -48,7 +48,7 @@ ${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(
     (x) => x.description,
   )}</div>
 <h3>Additional experience</h3><p>${escape(d.experienceSummary)}</p>
-<h2>Prospective projects</h2><div>${cards(
+<h2>JH Tech House · Pre-launch</h2><p>${escape(d.venture.focus)}</p><div>${cards(d.venture.services,x=>x.title,()=>"Planned services",x=>x.body)}</div><p><a href="${d.social.linkedin}">Discuss a project on LinkedIn ↗</a></p><h2>Prospective projects</h2><div>${cards(
     d.ideas,
     (x) => x[0],
     () => "Concept",

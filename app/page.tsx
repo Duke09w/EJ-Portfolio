@@ -1,3 +1,4 @@
+import { Services } from "./services";
 import Link from "next/link";
 import { ArrowUpRight, Download, Mail } from "lucide-react";
 import data, { path, project } from "./data";
@@ -38,11 +39,8 @@ export default function Page() {
             <em>Jean</em>
             <span>.</span>
           </h1>
-          <strong className="roles">Embedded systems & automation</strong>
-          <p>
-            I build connected devices and prototype software for problems I
-            encounter in hiring and workforce operations.
-          </p>
+          <strong className="roles">{profile.headline}</strong>
+          <p>{profile.statement}</p>
           <div className="actions">
             <a className="primary" href="#projects">
               Explore my projects <ArrowUpRight />
@@ -54,6 +52,7 @@ export default function Page() {
           <div className="actions minor">
             <a href={data.social.linkedin}>LinkedIn ↗</a>
             <a href={data.social.github}>GitHub ↗</a>
+            <a href="#entrepreneurship">JH Tech House ↓</a>
             <a href="/contact">
               <Mail />
               Contact me
@@ -110,13 +109,13 @@ export default function Page() {
         <small>03 / About me</small>
         <div className="pair">
           <div>
-            <h2>From operations to engineering.</h2>
+            <h2>How I work</h2>
             <p>{profile.bio}</p>
-            <p>
-              In hiring and fraud analysis, I learned to track where information
-              changes hands. That same habit guides how I trace a sensor event
-              from a circuit board to a dashboard.
-            </p>
+            <p>{profile.story}</p>
+            <p>{profile.approach}</p>
+            <a className="line" href="#entrepreneurship">
+              Meet JH Tech House ↓
+            </a>
             <b>{profile.languages.join(" · ")}</b>
           </div>
           <Pillars />
@@ -175,11 +174,9 @@ export default function Page() {
         <article className="venture">
           <small>07 / Co-founder · Pre-launch</small>
           <h2>{venture.name}</h2>
-          <b>Co-founder · Service planning and infrastructure</b>
-          <p>
-            {project("jh").summary} {venture.focus}
-          </p>
-          <a href={path("jh")}>Explore the roadmap ↗</a>
+          <p>{venture.focus}</p>
+          <Link href={path("jh")}>My role and our approach ↗</Link>
+          <Services />
         </article>
       </section>
       <section id="contact">

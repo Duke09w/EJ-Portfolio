@@ -1,12 +1,14 @@
 {
   "profile": {
     "name": "Emmanuel Jean",
-    "headline": "Computer Engineering | Software Development | Cybersecurity | Automation",
-    "statement": "Building secure, intelligent, and innovative systems that connect technology with real-world challenges.",
-    "bio": "My background combines computer engineering at Florida Atlantic University with cybersecurity and workforce operations. I like tracing a problem from a sensor wire to the software that turns a reading into a decision.",
+    "headline": "Embedded systems, automation & operations",
+    "statement": "I’m a co-founder of JH Tech House and a site administrator and hiring manager at FleetLogix. I build connected devices and software that help teams track events and cut down on repetitive work.",
+    "bio": "I’m Emmanuel Jean, a South Florida professional working across computer engineering, cybersecurity and workforce operations. At FleetLogix, I coordinate hiring, onboarding and reporting for a workforce of more than 100 people.",
     "languages": ["English", "French", "Haitian Creole"],
     "region": "South Florida, USA",
-    "portrait": null
+    "portrait": null,
+    "story": "My interview scheduling prototype grew out of a task I knew firsthand. Every time an interview moved, the same details needed attention in more than one place. I used Python and Playwright to explore which steps software could handle while keeping the hiring decision with a person.",
+    "approach": "My earlier work in fraud analysis taught me to check what the evidence actually proves. On SHIELD, that meant asking a practical question. If the controller receives an unlock command, how do we know the lock moved? That distinction guides how I test hardware and design the information people see on a dashboard."
   },
   "projects": [
     {
@@ -38,7 +40,8 @@
       "contribution": "I co-designed the sensor and lock prototype, helped integrate the Pi camera and dashboard, and tested wiring, keypad mapping and connectivity.",
       "challenge": "A command arriving at a device does not establish the physical position of a lock. Independent feedback is still a verification step.",
       "next": "Validate physical position feedback and check voice service behavior after a restart.",
-      "example": "Consider a keypad entry that sends an unlock request. The dashboard can show the event and the camera can show activity at the door. Neither reading alone proves the bolt moved. A position sensor would let the client display “requested” and “confirmed” separately."
+      "example": "Consider a keypad entry that sends an unlock request. The dashboard can show the event and the camera can show activity at the door. Neither reading alone proves the bolt moved. A position sensor would let the client display “requested” and “confirmed” separately.",
+      "application": "When an alert arrives, the person monitoring a building needs to know what triggered it and what the camera saw. SHIELD connects those two pieces of information in a local interface that a team can use from a browser or a Windows workstation."
     },
     {
       "id": "monitor",
@@ -58,7 +61,8 @@
       "result": "The interactive heat example illustrates one possible alert rule using simulated readings.",
       "featured": true,
       "contribution": "I brought temperature, ambient light and ultrasonic distance readings into one ESP32 monitoring loop.",
-      "example": "A temperature spike and a sustained rise can reach the same peak. In the simulator, compare how long each stays above the threshold. A duration rule can filter brief spikes at the cost of a slower warning."
+      "example": "A temperature spike and a sustained rise can reach the same peak. In the simulator, compare how long each stays above the threshold. A duration rule can filter brief spikes at the cost of a slower warning.",
+      "application": "A facilities team could use this approach to distinguish a brief temperature spike near a doorway from sustained heat in a storage area. The next step is to compare sensor readings with a reference thermometer before setting an alert threshold."
     },
     {
       "id": "swiftride",
@@ -78,7 +82,8 @@
       "featured": false,
       "challenge": "Different fare rules need to coexist without duplicating rider and driver management.",
       "contribution": "I modeled riders, drivers and trips in Python and used polymorphism to keep pricing rules separate from driver assignment.",
-      "example": "Consider two trips with identical riders, drivers and distances but different service tiers. The same trip logic can ask each tier for a fare. Adding a tier changes the pricing policy while leaving matching intact."
+      "example": "Consider two trips with identical riders, drivers and distances but different service tiers. The same trip logic can ask each tier for a fare. Adding a tier changes the pricing policy while leaving matching intact.",
+      "application": "A dispatch team might introduce a new service tier while keeping the same driver pool. Separating pricing from matching makes it possible to test a new fare policy against the same sample trips."
     },
     {
       "id": "recruitment",
@@ -98,7 +103,8 @@
       "featured": true,
       "challenge": "Scheduling crosses browser and spreadsheet boundaries. A live rollout would need exception handling and a human review step.",
       "contribution": "I used Python and Playwright to map scheduling information from Google Sheets into Paycor form steps.",
-      "example": "Suppose an interview time changes after a row has been read. A production version should recheck the source before submission and flag a mismatch for a recruiter. This would prevent a stale calendar entry from becoming a confirmed appointment."
+      "example": "Suppose an interview time changes after a row has been read. A production version should recheck the source before submission and flag a mismatch for a recruiter. This would prevent a stale calendar entry from becoming a confirmed appointment.",
+      "application": "When an interview moves, a recruiter may have to update the same information in multiple places. I chose the transfer between a spreadsheet and a scheduling form as a starting point because someone can check the proposed entry before it affects an applicant."
     },
     {
       "id": "comparator",
@@ -111,7 +117,8 @@
       "result": "The interactive model covers all 16 input pairs. Comparing equivalent designs makes the difference between behavior and implementation visible.",
       "featured": true,
       "contribution": "I expressed the same comparison four ways in VHDL so I could compare each implementation against one truth table.",
-      "example": "With A = 10 and B = 01 in binary, only the greater-than output should be high. Reversing the operands should swap the active output. Four possible values on each side give 16 pairs per implementation."
+      "example": "With A = 10 and B = 01 in binary, only the greater-than output should be high. Reversing the operands should swap the active output. Four possible values on each side give 16 pairs per implementation.",
+      "application": "A controller comparing a sensor value with a threshold needs a precise answer at the boundary. The equality output lets a designer decide whether a reading exactly at the limit should trigger an action."
     },
     {
       "id": "alu",
@@ -124,7 +131,8 @@
       "result": "The model demonstrates selected operations without assigning undocumented selector codes.",
       "featured": false,
       "contribution": "I connected a selector to arithmetic and logic operations on two six-bit operands in VHDL.",
-      "example": "For unsigned addition, 63 + 1 needs seven bits. The lower six bits read zero while the carry is one. Checking only the displayed word could make that result look identical to 0 + 0."
+      "example": "For unsigned addition, 63 + 1 needs seven bits. The lower six bits read zero while the carry is one. Checking only the displayed word could make that result look identical to 0 + 0.",
+      "application": "A device with limited storage can discard the high bit of a calculation. Testing values near the six-bit limit helps distinguish a valid zero from a wrapped result before that value drives another operation."
     },
     {
       "id": "multiplier",
@@ -137,7 +145,8 @@
       "result": "The testbench was designed for all 65,536 unsigned input pairs. A complete passing run remains unconfirmed.",
       "featured": false,
       "contribution": "I worked through carry-save reduction and designed an XSim testbench to compare eight-bit products with expected arithmetic results.",
-      "example": "The largest unsigned pair, 255 × 255, produces 65,025. That checks the upper product bits. A second useful case is 255 × 0, where every partial product should vanish."
+      "example": "The largest unsigned pair, 255 × 255, produces 65,025. That checks the upper product bits. A second useful case is 255 × 0, where every partial product should vanish.",
+      "application": "Digital filters multiply samples by coefficients many times per second. A carry-save design illustrates how hardware can postpone carry propagation until the last addition. Comparing timing on a specific FPGA would quantify the benefit."
     },
     {
       "id": "rotator",
@@ -150,7 +159,8 @@
       "result": "A rotation by 16 returns the original value, a useful boundary check.",
       "featured": false,
       "contribution": "I modeled a selectable rotation distance using multiplexers and a 16-bit data path.",
-      "example": "Rotate hexadecimal 8001 left by one place. The high bit wraps into the low position, giving 0003. A logical shift would produce 0002 instead. That single input distinguishes the two operations."
+      "example": "Rotate hexadecimal 8001 left by one place. The high bit wraps into the low position, giving 0003. A logical shift would produce 0002 instead. That single input distinguishes the two operations.",
+      "application": "A circular LED display needs the last light to wrap back to the beginning. A rotate operation preserves the pattern while moving it, so the same word can drive each successive frame."
     },
     {
       "id": "registers",
@@ -163,7 +173,8 @@
       "result": "The educational model demonstrates a register read and write with a simplified CPU data path.",
       "featured": false,
       "contribution": "I designed VHDL components for storing intermediate CPU values and selecting registers by address.",
-      "example": "A useful isolation check is to write different values to two addresses, update only the first and read both back. An unexpected change at the second address points to the write selection logic."
+      "example": "A useful isolation check is to write different values to two addresses, update only the first and read both back. An unexpected change at the second address points to the write selection logic.",
+      "application": "A processor must keep intermediate results available across instructions. Writing one register and checking its neighbors helps locate selection errors that could otherwise look like incorrect arithmetic."
     },
     {
       "id": "nor",
@@ -176,7 +187,8 @@
       "result": "The four input combinations connect the transistor arrangement to its truth table.",
       "featured": false,
       "contribution": "I traced the pull-up and pull-down paths for each input combination and related them to the Boolean NOR function.",
-      "example": "When A is high and B is low, one NMOS path conducts and the series PMOS path breaks. The output goes low. With both inputs low the pull-up path is complete and the output goes high."
+      "example": "When A is high and B is low, one NMOS path conducts and the series PMOS path breaks. The output goes low. With both inputs low the pull-up path is complete and the output goes high.",
+      "application": "A gate’s truth table tells us what to expect. Tracing the transistor paths explains why a particular input pair drives the output high or low, which is useful when a circuit disagrees with its simulation."
     },
     {
       "id": "pawn",
@@ -195,7 +207,8 @@
       "result": "The team printed and checked the pawn. The design reviews connected the mathematical model to physical tolerances.",
       "featured": false,
       "contribution": "I developed the mathematical geometry, calculated volume and coordinated reviews and print testing.",
-      "example": "Picture slicing the pawn into thin disks. Each disk contributes an area of π times its radius squared. Integrating along the height links the profile to the solid volume and explains why a small radius error at the wide base matters."
+      "example": "Picture slicing the pawn into thin disks. Each disk contributes an area of π times its radius squared. Integrating along the height links the profile to the solid volume and explains why a small radius error at the wide base matters.",
+      "application": "A small change to the base can affect both stability and material use. The mathematical model gives a design team a way to compare profile changes before committing to another print."
     },
     {
       "id": "home-lab",
@@ -215,7 +228,8 @@
       "result": "Docker reported a healthy container and the local site returned HTTP 200. I stopped the tunnel and container after the Vercel deployment, then checked the listening services and firewall rules.",
       "featured": true,
       "contribution": "I configured VMware networking, deployed a Next.js container with Docker Compose and limited SSH access to the private VMware subnet.",
-      "example": "A local HTTP response confirms that the application is running. It does not establish public reachability. Checking the tunnel connection separately helped me distinguish application health from network access."
+      "example": "A local HTTP response confirms that the application is running. It does not establish public reachability. Checking the tunnel connection separately helped me distinguish application health from network access.",
+      "application": "A portfolio should remain available when its owner turns off a personal computer. Moving the public site to Vercel let me shut down the local container and keep the Ubuntu environment for private testing."
     },
     {
       "id": "phishing",
@@ -233,7 +247,8 @@
       "result": "I documented the evidence for suspected phishing, separating observable facts from conclusions.",
       "featured": false,
       "contribution": "I used Wireshark to isolate SMTP exchanges and compare the sender information with what the message asked the recipient to do.",
-      "example": "A display name can imply an internal sender while the message references an unfamiliar destination. A useful report records those observations separately from the judgment that the message looks suspicious."
+      "example": "A display name can imply an internal sender while the message references an unfamiliar destination. A useful report records those observations separately from the judgment that the message looks suspicious.",
+      "application": "A support team needs enough evidence to decide whether to warn other recipients. Capturing the sender details, message request and observed destination gives another analyst a starting point for review."
     },
     {
       "id": "audit",
@@ -246,7 +261,8 @@
       "result": "I identified four relevant modifications and associated them with simulated executables.",
       "featured": false,
       "contribution": "I grouped related auditd entries to reconstruct four modifications and connect each one to an executable in the exercise.",
-      "example": "One file operation can generate several records. Matching the event identifier across the path and process records keeps a single modification from being counted several times."
+      "example": "One file operation can generate several records. Matching the event identifier across the path and process records keeps a single modification from being counted several times.",
+      "application": "An administrator investigating an unexpected file change needs to reconstruct which process acted and when. Grouping related records produces a timeline that can be compared with an approved maintenance window."
     },
     {
       "id": "snort",
@@ -259,7 +275,8 @@
       "result": "The exercise focused on interpreting alerts in context before escalating them.",
       "featured": false,
       "contribution": "I reviewed Snort alerts against the traffic that triggered them and considered which events warranted follow-up.",
-      "example": "An alert timestamp gives a starting point. Comparing the endpoints and nearby traffic can distinguish an isolated rule match from a repeated pattern worth escalating."
+      "example": "An alert timestamp gives a starting point. Comparing the endpoints and nearby traffic can distinguish an isolated rule match from a repeated pattern worth escalating.",
+      "application": "A network alert is a lead. Comparing it with traffic from the same hosts helps an analyst decide which events deserve attention first and which need more context."
     },
     {
       "id": "csirt",
@@ -276,7 +293,8 @@
       "result": "The exercise emphasized handing off findings with enough context for another analyst.",
       "featured": false,
       "contribution": "I evaluated indicators in a simulated incident and organized the evidence for a response team handoff.",
-      "example": "A handoff should identify the affected asset, observation time and source of the indicator. Listing what remains unknown helps the next analyst decide which evidence to collect first."
+      "example": "A handoff should identify the affected asset, observation time and source of the indicator. Listing what remains unknown helps the next analyst decide which evidence to collect first.",
+      "application": "Incident reports often change hands between shifts. Recording the evidence, the affected asset and the next unanswered question lets a teammate continue the investigation without repeating the initial review."
     },
     {
       "id": "splunk",
@@ -289,7 +307,8 @@
       "result": "This was laboratory exposure to log analysis.",
       "featured": false,
       "contribution": "I used Splunk in a Docker lab to narrow a set of log events by time and field values.",
-      "example": "For example, a burst of sign-in errors is easier to interpret after grouping events by host and account. A single account failing repeatedly raises different questions from many accounts failing on one host."
+      "example": "For example, a burst of sign-in errors is easier to interpret after grouping events by host and account. A single account failing repeatedly raises different questions from many accounts failing on one host.",
+      "application": "When several users report sign-in trouble, grouping events by time and host helps a support team test whether a shared service is involved before resetting individual accounts."
     },
     {
       "id": "voice",
@@ -302,7 +321,8 @@
       "result": "The voice subsystem was developed separately. Full model integration and automatic startup remain unconfirmed.",
       "featured": false,
       "contribution": "I explored how to run a voice interface locally on a Raspberry Pi 5 while keeping the monitoring service independent.",
-      "example": "A useful restart test would check whether camera monitoring becomes available even if the voice process is slow to load. Voice readiness needs a separate check after boot."
+      "example": "A useful restart test would check whether camera monitoring becomes available even if the voice process is slow to load. Voice readiness needs a separate check after boot.",
+      "application": "A local voice interface could let someone check a device while their hands are occupied. The design needs a visible fallback so monitoring remains usable when speech recognition is unavailable."
     },
     {
       "id": "python",
@@ -321,7 +341,8 @@
       "result": "The exercises built a foundation for later scheduling and application work.",
       "featured": false,
       "contribution": "I wrote Python exercises that combined file handling, regular expressions and hash-based lookups.",
-      "example": "Consider repeated entries in a text file. A parser can extract a key from each line and a set can track keys already seen. A single pass then identifies duplicates without rescanning the entire file."
+      "example": "Consider repeated entries in a text file. A parser can extract a key from each line and a set can track keys already seen. A single pass then identifies duplicates without rescanning the entire file.",
+      "application": "Recurring reports often contain duplicate records or inconsistent formatting. Separating parsing from validation makes it easier to flag a malformed row and explain why it needs review."
     },
     {
       "id": "cpp",
@@ -339,7 +360,8 @@
       "result": "The work connected object lifetimes to responsibility for releasing resources.",
       "featured": false,
       "contribution": "I worked with pointers, dynamic allocation and classes that share a common interface.",
-      "example": "Copying an object that owns a raw pointer can leave two objects referring to the same allocation. Following both objects through destruction exposes why the class needs a clear copy and ownership policy."
+      "example": "Copying an object that owns a raw pointer can leave two objects referring to the same allocation. Following both objects through destruction exposes why the class needs a clear copy and ownership policy.",
+      "application": "Software that repeatedly loads and replaces records needs predictable cleanup. Tracing how objects are copied, moved and destroyed helps identify the point where responsibility for memory changes."
     },
     {
       "id": "signals",
@@ -352,7 +374,8 @@
       "result": "Comparing samples with a continuous curve illustrates how sampling rate affects representation.",
       "featured": false,
       "contribution": "I generated sinusoidal signals in MATLAB and varied the sampling interval to study the resulting waveforms.",
-      "example": "Sampling a 10 Hz sine wave at 10 samples per second can hit the same phase on every cycle. A plot may appear flat even though the source oscillates. Increasing the rate reveals the missing shape."
+      "example": "Sampling a 10 Hz sine wave at 10 samples per second can hit the same phase on every cycle. A plot may appear flat even though the source oscillates. Increasing the rate reveals the missing shape.",
+      "application": "A sensor can miss a fast change between readings. Plotting the same signal at several sampling rates gives a designer a way to choose a measurement interval before collecting field data."
     },
     {
       "id": "event",
@@ -365,7 +388,8 @@
       "result": "A focused event page gives visitors one place to review the information.",
       "featured": false,
       "contribution": "I structured the event information in HTML and used CSS to give essential details visual priority.",
-      "example": "A returning visitor may need only the date and location. Grouping key facts together lets that visitor scan the page while a first-time visitor can continue into the full description."
+      "example": "A returning visitor may need only the date and location. Grouping key facts together lets that visitor scan the page while a first-time visitor can continue into the full description.",
+      "application": "An event organizer can share one link that answers the questions visitors ask first. The design gives returning attendees a short path to the details they need on the day of the event."
     },
     {
       "id": "gallery",
@@ -378,7 +402,8 @@
       "result": "A common presentation lets visitors compare work across the collection.",
       "featured": false,
       "contribution": "I built an HTML and CSS gallery that uses a consistent layout across the collection.",
-      "example": "Portrait and landscape images place different demands on a grid. Comparing them side by side makes the trade-off visible between uniform tile heights and preserving the full composition."
+      "example": "Portrait and landscape images place different demands on a grid. Comparing them side by side makes the trade-off visible between uniform tile heights and preserving the full composition.",
+      "application": "A creative professional needs visitors to compare work without losing the original framing of each image. Testing the collection at different screen widths helps reveal which crops hide important details."
     },
     {
       "id": "barber",
@@ -391,7 +416,8 @@
       "result": "Visitors can browse the available services before getting in touch.",
       "featured": false,
       "contribution": "I organized service descriptions and images into an HTML and CSS site built around how a customer chooses a service.",
-      "example": "A visitor comparing two styles needs to connect each image to the right service. Keeping the label and description together makes that relationship easier to follow on a narrow screen."
+      "example": "A visitor comparing two styles needs to connect each image to the right service. Keeping the label and description together makes that relationship easier to follow on a narrow screen.",
+      "application": "A prospective customer may recognize a haircut before knowing its name. Pairing the visual reference with a service description gives the customer a clearer way to start a booking conversation."
     },
     {
       "id": "os",
@@ -404,7 +430,8 @@
       "result": "The analysis connected application behavior to operating system decisions.",
       "featured": false,
       "contribution": "I analyzed how scheduling, memory management and synchronization influence the behavior of running programs.",
-      "example": "If two processes read the same counter before either writes, one increment can disappear. Walking through that sequence explains why an update to shared state may require a critical section."
+      "example": "If two processes read the same counter before either writes, one increment can disappear. Walking through that sequence explains why an update to shared state may require a critical section.",
+      "application": "Two tasks can work correctly in isolation and still lose data when they run together. Mapping the order of reads and writes helps explain a failure that only appears under concurrent use."
     },
     {
       "id": "compliance",
@@ -422,7 +449,8 @@
       "result": "Process documentation is ongoing. Internal procedures and personnel records stay private.",
       "featured": false,
       "contribution": "I drafted repeatable steps for onboarding and compliance documentation, focusing on who handles each handoff.",
-      "example": "A sample checklist might distinguish a document received from one reviewed. Assigning a reviewer and recording the next action makes an incomplete handoff visible without exposing personnel information."
+      "example": "A sample checklist might distinguish a document received from one reviewed. Assigning a reviewer and recording the next action makes an incomplete handoff visible without exposing personnel information.",
+      "application": "During onboarding, several people may handle the same record. A checklist with a named owner and a review step gives the team a consistent way to identify what still needs attention."
     },
     {
       "id": "jh",
@@ -434,12 +462,13 @@
         "Project coordination",
         "Workflow design"
       ],
-      "summary": "I co-founded JH Tech House after working with a classmate at FAU.",
-      "architecture": "My planning work covers the service roadmap, website, infrastructure and operational structure.",
-      "result": "The venture is in launch planning. Proposed services are not claims of commercial deployment.",
+      "summary": "I co-founded JH Tech House to help small teams improve how they move information between people, software and physical devices.",
+      "architecture": "We start by mapping a process with the people who use it. We identify where information gets lost, choose one step to prototype and define what the team should be able to verify.",
+      "result": "We’ve outlined our service areas and built the company website. As we prepare for launch, we’re inviting conversations about workflow automation, software, connected hardware and infrastructure.",
       "featured": false,
-      "contribution": "I worked with my co-founder to outline our services, plan the website and identify infrastructure needs.",
-      "example": "Offering a hosted website involves deciding who deploys changes, monitors availability and restores backups. These responsibilities inform our service planning before we take on a deployment."
+      "contribution": "I work with my co-founder on service design, technical planning and the company website. I translate the steps people follow on the job into requirements for a first prototype.",
+      "example": "For a fleet operator, a maintenance request could begin on a mobile form. A dispatcher would review the vehicle and issue, assign a technician and track the outcome. A pilot could measure how many requests arrive with missing information.",
+      "application": "A growing team might start with a single bottleneck, such as entering the same job details in three tools. We would map who owns each update, prototype one handoff and agree on how to measure errors and time spent."
     },
     {
       "id": "portfolio",
@@ -461,7 +490,8 @@
       "result": "The site offers keyboard controls and lightweight alternatives for devices without WebGL.",
       "featured": false,
       "contribution": "I organized my projects in a shared data file and connected the Next.js pages, interactive demonstrations and offline edition to it.",
-      "example": "Follow a skill such as VHDL to the comparator project and change the inputs in the interactive model. The offline edition explains the same comparison with a worked example for readers without a running server."
+      "example": "Follow a skill such as VHDL to the comparator project and change the inputs in the interactive model. The offline edition explains the same comparison with a worked example for readers without a running server.",
+      "application": "Recruiters can scan a printable summary while technical reviewers can inspect a simulation or open the full project archive. Both views draw from the same project records, keeping updates consistent."
     }
   ],
   "skills": [
@@ -711,7 +741,7 @@
       "id": "jh",
       "organization": "JH Tech House",
       "role": "Co-founder",
-      "description": "I co-founded JH Tech House with a classmate at FAU. I help define our services, plan the website and decide how we’ll deploy and maintain the systems we build.",
+      "description": "I shape our technical services with my co-founder, plan the website and work through deployment and maintenance requirements. My focus is turning business problems into prototypes that a team can evaluate.",
       "start": "2026-12",
       "end": null,
       "link": "jh"
@@ -750,7 +780,33 @@
   },
   "venture": {
     "name": "JH Tech House",
-    "focus": "We’re planning technology consulting, software and automation services, IT infrastructure, embedded prototypes, AI integration and in-house hosting."
+    "focus": "We’re building JH Tech House for small businesses and operations teams that have outgrown manual workarounds. Bring us a recurring task, a reporting problem or an idea for a connected device. We’ll help you identify a useful first prototype.",
+    "services": [
+      {
+        "title": "Workflow automation",
+        "body": "Connect spreadsheets, forms and scheduling tools so your team can review exceptions instead of retyping the same information.",
+        "project": "recruitment",
+        "label": "Scheduling prototype"
+      },
+      {
+        "title": "Software & data",
+        "body": "Turn scattered records into a dashboard or a custom application. For a fleet team, that could mean one place to review assignments and service costs.",
+        "project": "swiftride",
+        "label": "Dispatch simulator"
+      },
+      {
+        "title": "Connected hardware",
+        "body": "Explore a sensor, controller and dashboard together. Start with one event, such as a temperature change, and define who needs an alert.",
+        "project": "monitor",
+        "label": "Sensor monitor"
+      },
+      {
+        "title": "IT infrastructure",
+        "body": "Plan where an application runs, who can access it and how to recover it. Separate private testing from the services customers rely on.",
+        "project": "home-lab",
+        "label": "Server deployment"
+      }
+    ]
   },
   "achievements": [
     "46 earlier regression checks passed",
