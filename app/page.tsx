@@ -125,7 +125,7 @@ export default function Page() {
           <div>
             <Image
               className="portrait"
-              src="/emmanuel-jean.jpg"
+              src="/emmanuel-jean-portrait.jpg"
               width={152}
               height={152}
               alt="Emmanuel Jean"

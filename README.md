@@ -68,6 +68,6 @@ The projects archive starts in Featured mode. Use All projects to clear filters.
 
 ### Portfolio updates
 
-Visit `/resume` for role-specific views, `/journal` for engineering notes and `/lab` for the interactive models. The About section includes a portrait when `public/emmanuel-jean.jpg` is present at build time.
+Visit `/resume` for role-specific views, `/journal` for engineering notes and `/lab` for the interactive models. The About section includes a portrait when `public/emmanuel-jean-portrait.jpg` is present at build time.
 
 After a production build, run `node scripts/links.mjs` to check internal targets. With the server running, use `python scripts/check-views.py` and `python scripts/check.py` for browser checks. Set `TEST_URL` to override the default local address.
