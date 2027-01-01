@@ -130,8 +130,13 @@ export default function Page() {
         <Skills />
       </section>
       <section id="experience">
-        <small>05 / Beyond the classroom</small>
+        <small>05 / Professional background</small>
         <h2>Experience</h2>
+        <p className="career">
+          I work at the intersection of engineering and operations. Managing
+          hiring at scale has shaped how I design software, especially when a
+          workflow needs a clear handoff between people.
+        </p>
         {experience.map((e) => (
           <details key={e.id} open={e.id === "fleet" || e.id === "jh"}>
             <summary>
@@ -149,6 +154,10 @@ export default function Page() {
             </div>
           </details>
         ))}
+        <div className="career">
+          <h3>Fraud analysis, IT support &amp; operations</h3>
+          <p>{data.experienceSummary}</p>
+        </div>
       </section>
       <section id="defense" className="immersive">
         <small>06 / Interactive demonstrations</small>

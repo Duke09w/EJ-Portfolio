@@ -1254,3 +1254,10 @@ dialog input {
     transform: translateY(-4px);
   }
 }
+.career {
+  max-width: 72ch;
+  margin-block: 26px;
+}
+.career p {
+  max-width: none;
+}

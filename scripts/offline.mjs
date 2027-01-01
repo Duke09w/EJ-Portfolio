@@ -47,6 +47,7 @@ ${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(
     (x) => x.role,
     (x) => x.description,
   )}</div>
+<h3>Additional experience</h3><p>${escape(d.experienceSummary)}</p>
 <h2>Prospective projects</h2><div>${cards(
     d.ideas,
     (x) => x[0],

@@ -711,46 +711,19 @@
       "id": "jh",
       "organization": "JH Tech House",
       "role": "Co-founder",
-      "description": "A class project at FAU turned into a partnership. My teammate and I kept building together and started JH Tech House to help people solve everyday hardware and software problems.",
+      "description": "I co-founded JH Tech House with a classmate at FAU. I help define our services, plan the website and decide how we’ll deploy and maintain the systems we build.",
       "start": "2026-12",
       "end": null,
       "link": "jh"
     },
     {
       "id": "fleet",
-      "organization": "FleetLogix / Enterprise",
+      "organization": "FleetLogix",
       "role": "Site Administrator & Hiring Manager",
-      "description": "I support more than 100 employees through hiring, onboarding and workforce reporting. I coordinate compliance and help the team transition from Paycor to Fountain.",
+      "description": "I coordinate hiring, onboarding, compliance and workforce reporting for more than 100 employees. I also support our transition between recruiting platforms.",
       "start": "2023-10",
       "end": null,
       "link": "recruitment"
-    },
-    {
-      "id": "fraud",
-      "organization": "Teleperformance / Bank of America",
-      "role": "Fraud analyst",
-      "description": "I investigated unusual account activity, documented warning signs of phishing and escalated suspected fraud.",
-      "start": "2023-01",
-      "end": "2023-10",
-      "link": "phishing"
-    },
-    {
-      "id": "it",
-      "organization": "Skytek Solutions",
-      "role": "IT intern",
-      "description": "I set up workstations, managed access permissions and helped users troubleshoot problems with their devices and accounts.",
-      "start": null,
-      "end": null,
-      "link": "home-lab"
-    },
-    {
-      "id": "office",
-      "organization": "Lion’s Air Conditioning",
-      "role": "Office assistant",
-      "description": "Maintained records and reports and coordinated customer and vendor communication.",
-      "start": "2019-11",
-      "end": "2021-07",
-      "link": "compliance"
     }
   ],
   "education": [
@@ -822,5 +795,6 @@
       "Track account ownership and recovery updates when student officers change, without storing passwords.",
       ""
     ]
-  ]
+  ],
+  "experienceSummary": "My earlier work spans fraud analysis, IT support and office operations. I investigated unusual account activity, documented phishing indicators and escalated suspected fraud. I also configured workstations, managed access permissions and coordinated records and communication between customers and vendors."
 }

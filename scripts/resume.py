@@ -44,6 +44,9 @@ for e in data['experience']:
     line(e['organization']+'  /  '+e['role']+('  |  '+e['start']+' to '+(e['end'] or 'present') if e['start'] else ''),10,True)
     line(e['description'],9)
     y-=3
+line('Additional experience',10,True)
+line(data['experienceSummary'],9)
+y-=6
 line('Languages  /  '+', '.join(data['profile']['languages']),10,True)
 assert y>20,y
 c.save()

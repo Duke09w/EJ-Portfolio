@@ -49,6 +49,8 @@ export default function Resume() {
           <p>{e.description}</p>
         </div>
       ))}
+      <h3>Additional experience</h3>
+      <p>{data.experienceSummary}</p>
     </main>
   );
 }
