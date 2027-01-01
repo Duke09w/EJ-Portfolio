@@ -28,8 +28,7 @@ for u in data['social'].values():
     c.linkURL(u,(40,y-2,470,y+9))
     line(u,9,False,'#1242b8')
 title('Education')
-for e in data['education']:line(e['name']+'  |  '+e['degree']+'  |  '+e['status'],10,True)
-line('Cybersecurity minor in progress at Florida Atlantic University.')
+for e in data['education']:line(e['name']+'  |  '+e['degree'],10,True)
 title('Technical skills')
 for i in [0,2,3,4,5]:
     g=data['skills'][i]

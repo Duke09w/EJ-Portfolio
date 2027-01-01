@@ -40,9 +40,8 @@ export default function Page() {
           </h1>
           <strong className="roles">Embedded systems & automation</strong>
           <p>
-            I’m a computer engineering senior at FAU. I build connected devices
-            and prototype software for problems I encounter in hiring and
-            workforce operations.
+            I build connected devices and prototype software for problems I
+            encounter in hiring and workforce operations.
           </p>
           <div className="actions">
             <a className="primary" href="#projects">
@@ -95,7 +94,6 @@ export default function Page() {
         <div className="pair">
           {education.map((e) => (
             <article key={e.name}>
-              <small>{e.status}</small>
               <h3>{e.name}</h3>
               <b>{e.degree}</b>
               <p>{e.summary}</p>

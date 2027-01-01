@@ -8,15 +8,15 @@ The first screen should tell a hiring manager what Emmanuel builds. The next scr
 | --- | --- | --- |
 | Visual identity | Dark navy base, cyan accents, consistent surfaces and stronger light-theme tag contrast. Space Grotesk for headings, Inter for reading and JetBrains Mono for technical details. | Check color reproduction on a phone outdoors. Reserve violet for diagram details. |
 | Navigation | Shorter section list, active underline, keyboard focus, terminal shortcut, direct lab and résumé links. | Watch a first-time visitor find a project and download the PDF without guidance. |
-| Introduction | Lead with FAU senior status, embedded systems, automation and the connection to operations. Put projects and résumé beside each other. | Add the specific roles you are seeking when confirmed. |
+| Introduction | Lead with embedded systems, automation and the connection to operations. Put projects and résumé beside each other. | Add the specific roles you are seeking when confirmed. |
 | Processor | Layer separation, rim lighting and subtle framing. Keep reduced motion and fallback rendering. | Add labels for the package, substrate and contacts once their geometry is finalized. |
 | Selected projects | Five features lead with SHIELD, a labeled simulation image and two measured results. Four workflow diagrams explain other projects. | Replace or supplement diagrams with original photos, waveforms and short demos. |
 | Archive | Dedicated /projects route, category buttons, search, sorting, reset, status and technology filters. | Add dates only from project records. Use those dates for chronological sorting. |
 | Project pages | Lead with personal contribution. Show diagrams where applicable, simulations, results, worked examples, limitations and related work. | Link each public repository to its exact README or demo. Keep team contributions distinct from personal work. |
-| Education | Degree, status, topic summary and example projects sit on a simple timeline. | Confirm graduation term and add verifiable certificates with issuer links. |
+| Education | Show academic focus and example projects without dates or class standing. | Add verified credentials with issuer links when available. |
 | About | Connect fraud analysis and hiring to engineering decisions. Keep the four areas of practice and languages. | Add a professional portrait with permission and a consistent crop. |
 | Skills | Explain how to explore the skills, identify the selected discipline, prioritize examples on mobile and link skills to projects. | Expand group-level descriptions into specific examples for individual tools. |
-| Experience | Open the current roles by default. Show the workforce scope, career timeline and relevant projects. | Confirm internship dates and add documented outcomes. Keep employee information private. |
+| Experience | Open the current roles by default. Show the workforce scope, career timeline and relevant projects. | Keep earlier employers anonymous and add documented outcomes. Keep employee information private. |
 | Lab | Dedicated /lab route groups the simulations and provides input resets. | Add guided exercises, diagrams and expected outcomes for each model. |
 | Defensive analysis | Label simulated events and show investigation progress. | Add a sanitized example report from a training exercise. |
 | JH Tech House | Identify co-founder responsibilities and planning status. | Link the company website after launch and add shipped work with permission. |

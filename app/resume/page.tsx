@@ -17,7 +17,7 @@ export default function Resume() {
       <h2>Education</h2>
       {data.education.map((e) => (
         <p key={e.name}>
-          <b>{e.name}</b> · {e.degree} · {e.status}
+          <b>{e.name}</b> · {e.degree}
         </p>
       ))}
       <h2>Core skills</h2>

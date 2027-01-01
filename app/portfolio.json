@@ -3,7 +3,7 @@
     "name": "Emmanuel Jean",
     "headline": "Computer Engineering | Software Development | Cybersecurity | Automation",
     "statement": "Building secure, intelligent, and innovative systems that connect technology with real-world challenges.",
-    "bio": "I’m a computer engineering senior at Florida Atlantic University with a minor in cybersecurity. I like following a problem across layers, from a sensor wire to the software that turns a reading into a decision. My goal is to build secure systems that people can operate and maintain.",
+    "bio": "My background combines computer engineering at Florida Atlantic University with cybersecurity and workforce operations. I like tracing a problem from a sensor wire to the software that turns a reading into a decision.",
     "languages": ["English", "French", "Haitian Creole"],
     "region": "South Florida, USA",
     "portrait": null
@@ -729,15 +729,13 @@
   "education": [
     {
       "name": "Florida Atlantic University",
-      "degree": "B.S. Computer Engineering",
-      "status": "Senior · In progress",
-      "summary": "Cybersecurity minor. Digital systems and software design labs connect hardware verification with the behavior of connected devices.",
+      "degree": "Computer Engineering · Minor in Cybersecurity",
+      "summary": "In digital systems and software design labs, I test how hardware and code work together in connected devices.",
       "links": ["comparator", "swiftride"]
     },
     {
       "name": "Broward College",
       "degree": "Associate in Arts",
-      "status": "December 2023",
       "summary": "Engineering pathway. C++, discrete mathematics and calculus gave me a foundation for algorithm design and physical modeling.",
       "links": ["cpp", "pawn"]
     }

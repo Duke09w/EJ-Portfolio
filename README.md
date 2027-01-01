@@ -58,7 +58,7 @@ With a production instance running, install Python Playwright and Chromium. Run 
 ## Remaining approvals and assets
 
 - Portrait, project photos, recordings and individual repository URLs have not been supplied. EJ initials mark the portrait slot.
-- Confirm graduation term, internship dates and certifications before adding them. No private phone number or personal email is published.
+- Keep education dates and class standing private. Verify credentials before listing them. No private phone number or personal email is published.
 - Confirm detailed SHIELD ownership and physical lock feedback, offline voice startup and final model integration. Confirm the multiplier testbench outcome and any measured automation savings.
 - Choose a production domain before deployment. Contact delivery needs a separate approved destination.
 

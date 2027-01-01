@@ -30,7 +30,7 @@ details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color
 <h2>Education</h2><div>${cards(
     d.education,
     (x) => x.name,
-    (x) => [x.degree, x.status].filter(Boolean).join(" · "),
+    (x) => x.degree,
     (x) => x.summary,
   )}</div>
 <h2 id="projects">Projects</h2>
