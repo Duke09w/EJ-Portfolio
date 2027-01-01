@@ -75,7 +75,7 @@
       "summary": "I built a ride simulator that matches riders with drivers and calculates fares for Economy, Pool and Luxury trips.",
       "architecture": "Separate classes handle customers, drivers and trips. Shared interfaces let the fare rules vary by service tier.",
       "result": "The academic implementation handles assignments and fare calculations. It simulates dispatch without real passenger data.",
-      "featured": true,
+      "featured": false,
       "challenge": "Different fare rules need to coexist without duplicating rider and driver management.",
       "contribution": "I modeled riders, drivers and trips in Python and used polymorphism to keep pricing rules separate from driver assignment.",
       "example": "Consider two trips with identical riders, drivers and distances but different service tiers. The same trip logic can ask each tier for a fare. Adding a tier changes the pricing policy while leaving matching intact."
@@ -193,30 +193,29 @@
       "summary": "I led a team that turned a mathematical profile into a 3D-printed chess pawn.",
       "architecture": "I modeled the curves, calculated volume using integration and translated the geometry into a CAD model. We reviewed dimensions before fabrication.",
       "result": "The team printed and checked the pawn. The design reviews connected the mathematical model to physical tolerances.",
-      "featured": true,
+      "featured": false,
       "contribution": "I developed the mathematical geometry, calculated volume and coordinated reviews and print testing.",
       "example": "Picture slicing the pawn into thin disks. Each disk contributes an area of π times its radius squared. Integrating along the height links the profile to the solid volume and explains why a small radius error at the wide base matters."
     },
     {
       "id": "home-lab",
-      "title": "Networking and Cybersecurity Home Lab",
+      "title": "Ubuntu Server & Docker Home Lab",
       "category": "Infrastructure",
       "status": "Ongoing",
       "tech": [
-        "VMware Fusion",
-        "Ubuntu",
-        "Linux administration",
-        "DHCP",
-        "TCP/IP",
-        "Wireshark",
-        "Router configuration"
+        "Ubuntu Server",
+        "Docker Compose",
+        "VMware Workstation",
+        "SSH",
+        "UFW",
+        "Cloudflare Tunnel"
       ],
-      "summary": "I built a virtual Linux environment to practice administration and network troubleshooting.",
-      "architecture": "An Ubuntu VM provides a place to configure permissions, packages and services. Router and addressing experiments extend the lab.",
-      "result": "The VM is running as a learning environment. Network experiments are ongoing.",
+      "summary": "I deployed this portfolio on an Ubuntu Server virtual machine, then moved public hosting to Vercel so the lab could stay private.",
+      "architecture": "The guest used NAT. Docker published the app only on the guest’s loopback interface. A temporary Cloudflare tunnel provided an HTTPS address without opening inbound router ports.",
+      "result": "Docker reported a healthy container and the local site returned HTTP 200. I stopped the tunnel and container after the Vercel deployment, then checked the listening services and firewall rules.",
       "featured": true,
-      "contribution": "I configured an Ubuntu guest and practiced managing services, permissions and network addressing inside a virtual machine.",
-      "example": "A guest can receive a DHCP address and still fail to resolve a hostname. Checking its address, default route and DNS separately narrows down where connectivity stops."
+      "contribution": "I configured VMware networking, deployed a Next.js container with Docker Compose and limited SSH access to the private VMware subnet.",
+      "example": "A local HTTP response confirms that the application is running. It does not establish public reachability. Checking the tunnel connection separately helped me distinguish application health from network access."
     },
     {
       "id": "phishing",
@@ -232,7 +231,7 @@
       "summary": "I investigated suspicious email activity in captured traffic.",
       "architecture": "Filtering for SMTP narrowed the capture to message exchanges. I compared sender information with the message contents.",
       "result": "I documented the evidence for suspected phishing, separating observable facts from conclusions.",
-      "featured": true,
+      "featured": false,
       "contribution": "I used Wireshark to isolate SMTP exchanges and compare the sender information with what the message asked the recipient to do.",
       "example": "A display name can imply an internal sender while the message references an unfamiliar destination. A useful report records those observations separately from the judgment that the message looks suspicious."
     },
@@ -301,7 +300,7 @@
       "summary": "I explored a local voice interface alongside SHIELD.",
       "architecture": "A separate voice subsystem allows speech interaction to be developed independently from monitoring.",
       "result": "The voice subsystem was developed separately. Full model integration and automatic startup remain unconfirmed.",
-      "featured": true,
+      "featured": false,
       "contribution": "I explored how to run a voice interface locally on a Raspberry Pi 5 while keeping the monitoring service independent.",
       "example": "A useful restart test would check whether camera monitoring becomes available even if the voice process is slow to load. Voice readiness needs a separate check after boot."
     },

@@ -1,3 +1,4 @@
+import { Diagram } from "../../showcase";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import data, { logic, path, project } from "../../data";
@@ -45,7 +46,7 @@ export default async function Detail({ params }: Route) {
           }).replace(/</g, "\\u003c"),
         }}
       />
-      <Link href="/#projects">← Projects</Link>
+      <Link href="/projects">← Projects</Link>
       <small>
         {p.category} / {p.status}
       </small>
@@ -59,12 +60,9 @@ export default async function Detail({ params }: Route) {
           </b>
         ))}
       </div>
+      <Diagram id={id} />
       <h3>My contribution</h3>
       <p>{p.contribution}</p>
-      <article className="example">
-        <h3>Worked example</h3>
-        <p>{p.example}</p>
-      </article>
       {id === "shield" && <Shield />}
       {logic.includes(id) && <Lab id={id} />}
       {id === "monitor" && <Heat />}
@@ -79,6 +77,10 @@ export default async function Detail({ params }: Route) {
           <p>{p.result}</p>
         </article>
       </div>
+      <article className="example">
+        <h3>Worked example</h3>
+        <p>{p.example}</p>
+      </article>
       {p.challenge && (
         <>
           <h3>Engineering challenge</h3>
@@ -90,6 +92,11 @@ export default async function Detail({ params }: Route) {
           <h3>Next steps</h3>
           <p>{p.next}</p>
         </>
+      )}
+      {id === "home-lab" && (
+        <a href={data.social.github + "/EJ-Portfolio/blob/main/compose.yaml"}>
+          Docker Compose configuration ↗
+        </a>
       )}
       {id === "portfolio" && (
         <a href={data.social.github + "/EJ-Portfolio"}>Source on GitHub ↗</a>

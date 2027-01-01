@@ -9,13 +9,11 @@ export const site =
   process.env.SITE_URL?.replace(/\/+$/, "") ||
   (deployment ? `https://${deployment}` : "http://localhost:3000");
 export const sections = [
-  "Home",
+  "Projects",
   "Education",
   "About",
   "Skills",
-  "Projects",
   "Experience",
-  "Entrepreneurship",
   "Contact",
 ];
 export const logic = [

@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
@@ -46,9 +47,12 @@ function toggle(key: string) {
   } catch {}
 }
 export function Header() {
+  const router = useRouter();
   const [open, set] = useState(false),
     [active, select] = useState("home"),
     [reply, print] = useState("Try help or projects");
+  const previous = useRef<string[]>([]),
+    cursor = useRef(0);
   const dialog = useRef<HTMLDialogElement>(null),
     pro = usePro();
   useEffect(() => {
@@ -64,6 +68,14 @@ export function Header() {
           "home",
       );
     }
+    function shortcut(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        dialog.current?.showModal();
+      }
+      if (e.key === "Escape") set(false);
+    }
+    window.addEventListener("keydown", shortcut);
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     gsap.registerPlugin(ScrollTrigger);
@@ -80,6 +92,7 @@ export function Header() {
     });
     return () => {
       window.removeEventListener("scroll", scroll);
+      window.removeEventListener("keydown", shortcut);
       ctx.revert();
     };
   }, []);
@@ -105,22 +118,31 @@ export function Header() {
               {n}
             </a>
           ))}
+          <Link href="/lab" onClick={() => set(false)}>
+            Lab
+          </Link>
+          <Link href="/resume" onClick={() => set(false)}>
+            Résumé
+          </Link>
         </nav>
         <div className="controls">
           <button
             aria-label="Toggle color theme"
             onClick={() => toggle("light")}
           >
-            <Sun className="sun" /><Moon className="moon" />
+            <Sun className="sun" />
+            <Moon className="moon" />
           </button>
           <button
             aria-label="Open terminal"
+            title="Terminal (Ctrl / ⌘ + K)"
             onClick={() => dialog.current?.showModal()}
           >
             <Terminal />
           </button>
           <button
             className="mode"
+            title="Toggle compact professional view"
             aria-pressed={pro}
             onClick={() => toggle("pro")}
           >
@@ -143,7 +165,7 @@ export function Header() {
         <button className="float-right" onClick={() => dialog.current?.close()}>
           Close
         </button>
-        <small>EJ / Terminal</small>
+        <small>emmanuel@portfolio ~ / navigation</small>
         <pre aria-live="polite">{reply}</pre>
         <form
           onSubmit={(e) => {
@@ -154,26 +176,64 @@ export function Header() {
             const cmd = el.value.trim().toLowerCase();
             el.value = "";
             const p = project(cmd);
-            if (cmd === "clear") print("");
+            if (cmd) {
+              previous.current.push(cmd);
+              cursor.current = previous.current.length;
+            }
+            if (["lab", "resume", "projects"].includes(cmd)) {
+              dialog.current?.close();
+              router.push("/" + cmd);
+            } else if (cmd === "clear") print("");
             else if (cmd === "github") print(data.social.github);
             else if (cmd === "help")
-              print(sections.join(" · ") + " · github · clear · archive");
+              print(
+                sections.join(" · ") +
+                  " · lab · resume · github · clear · archive",
+              );
             else if (cmd === "archive")
               print(data.projects.map((p) => p.id).join(" · "));
             else if (p || sections.some((x) => x.toLowerCase() === cmd)) {
               dialog.current?.close();
-              location.assign(p ? path(p.id) : "/#" + cmd);
+              router.push(p ? path(p.id) : "/#" + cmd);
             } else print("Unknown command. Try help.");
           }}
         >
           <input
             name="cmd"
+            list="commands"
+            autoComplete="off"
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+              e.preventDefault();
+              cursor.current = Math.min(
+                previous.current.length,
+                Math.max(0, cursor.current + (e.key === "ArrowUp" ? -1 : 1)),
+              );
+              e.currentTarget.value = previous.current[cursor.current] || "";
+            }}
             aria-label="Command"
             placeholder="> help"
             maxLength={60}
           />
         </form>
-        <a href={data.social.github}>GitHub ↗</a>
+        <datalist id="commands">
+          {[
+            "help",
+            "lab",
+            "resume",
+            "archive",
+            ...sections.map((s) => s.toLowerCase()),
+            ...data.projects.map((p) => p.id),
+          ].map((x) => (
+            <option key={x} value={x} />
+          ))}
+        </datalist>
+        <div className="actions">
+          <Link href="/projects">Projects</Link>
+          <Link href="/lab">Lab</Link>
+          <Link href="/resume">Résumé</Link>
+          <a href={data.social.github}>GitHub ↗</a>
+        </div>
       </dialog>
     </header>
   );
@@ -185,14 +245,14 @@ export function Hero() {
     <article>
       <small>Professional summary</small>
       <p>{data.profile.bio}</p>
-      <a href="#skills">Review qualifications ↓</a>
+      <Link href="/resume">Print or share my qualifications ↗</Link>
     </article>
   ) : (
     <figure className="heroScene immersive">
       <Scene mode="chip" exploded={explode} />
       <figcaption>
-        <span>FIG. 01 &nbsp; / &nbsp; EJ–01</span>
-        <button onClick={() => set(!explode)}>
+        <span>EJ–01 / Processor</span>
+        <button aria-pressed={explode} onClick={() => set(!explode)}>
           <Layers />
           {explode ? "Assemble" : "Separate layers"}
         </button>
@@ -204,9 +264,7 @@ export function Pillars() {
   const [i, choose] = useState(0);
   return (
     <article className="pillars">
-      <div className="avatar" aria-label="Portrait placeholder">
-        EJ
-      </div>
+      <small>Four areas of practice</small>
       <div className="actions">
         {data.pillars.map(([name], j) => (
           <button key={name} aria-pressed={i === j} onClick={() => choose(j)}>
@@ -264,7 +322,8 @@ export function Skills() {
     </div>
   ) : (
     <>
-      <div className="actions">
+      <p>Choose a discipline or search for a tool to see where I used it.</p>
+      <div className="actions disciplines">
         {groups.map((g, n) => (
           <button
             key={g.name}
@@ -280,7 +339,7 @@ export function Skills() {
         <input
           aria-label="Search skills"
           value={q}
-          placeholder="Find a skill or technology"
+          placeholder="Search skills, e.g. Python"
           onChange={(e) => search(e.target.value)}
         />
         {!pro && (
@@ -289,7 +348,7 @@ export function Skills() {
           </button>
         )}
       </div>
-      <div className={list || pro ? "" : "pair"}>
+      <div className={list || pro ? "" : "pair skill-layout"}>
         {!list && !pro && (
           <Nearby>
             <Scene mode="network" selected={i} choose={choose} />
@@ -324,7 +383,7 @@ export function Skills() {
             !groups.some((g) =>
               g.items.some((t) => t.toLowerCase().includes(q.toLowerCase())),
             ) && <p>No matches. Try Python or GPIO.</p>}
-          <h3>{selected}</h3>
+          <h3 aria-live="polite">{selected}</h3>
           <p>{group.application}</p>
           <small>
             {matches.length
@@ -342,10 +401,11 @@ export function Skills() {
   );
 }
 const icons = [Cpu, Network, CodeXml, Workflow, Layers, Orbit, ShieldCheck];
-export function Gallery() {
+export function Gallery({ archive = false }: { archive?: boolean }) {
   const [query, search] = useState(""),
     [list, view] = useState(false),
-    [featured, only] = useState(true),
+    [featured, only] = useState(!archive),
+    [sort, order] = useState(""),
     [filters, set] = useState(["", "", ""]),
     pro = usePro();
   const items = data.projects.filter(
@@ -359,6 +419,10 @@ export function Gallery() {
       (!filters[1] || p.tech.includes(filters[1])) &&
       (!filters[2] || p.status === filters[2]),
   );
+  if (sort === "title")
+    items.sort((a, b) => a.title.localeCompare(b.title, "en"));
+  if (sort === "category")
+    items.sort((a, b) => a.category.localeCompare(b.category, "en"));
   return (
     <>
       <div className="actions">
@@ -383,6 +447,25 @@ export function Gallery() {
           All projects
         </button>
         <span role="status">{items.length} results</span>
+        <select
+          aria-label="Sort projects"
+          value={sort}
+          onChange={(e) => order(e.target.value)}
+        >
+          <option value="">Recommended</option>
+          <option value="title">Title A–Z</option>
+          <option value="category">Category</option>
+        </select>
+        <button
+          onClick={() => {
+            only(false);
+            set(["", "", ""]);
+            search("");
+            order("");
+          }}
+        >
+          Clear filters
+        </button>
         {!pro && (
           <button onClick={() => view(!list)}>
             {list ? "Grid" : "List"} view
@@ -425,6 +508,20 @@ export function Gallery() {
           </select>
         ))}
       </div>
+      <div className="actions categories">
+        {[...new Set(data.projects.map((p) => p.category))].map((c) => (
+          <button
+            key={c}
+            aria-pressed={filters[0] === c}
+            onClick={() => {
+              only(false);
+              set([filters[0] === c ? "" : c, filters[1], filters[2]]);
+            }}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
       {!items.length && (
         <p>No matching projects. Select All projects to reset.</p>
       )}
@@ -457,8 +554,12 @@ export function Gallery() {
                 {p.title} <ArrowUpRight />
               </h3>
               <p>{p.contribution}</p>
-              <small>Explore project →</small><br />
-              <b>{p.tech.slice(0, 4).join(" · ")}</b>
+              <div className="tech">
+                {p.tech.slice(0, 3).map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+              <small>Explore project →</small>
             </motion.a>
           );
         })}
@@ -489,7 +590,14 @@ export function Security() {
   ];
   return (
     <article>
-      <small>Synthetic events · No live network</small>
+      <small>
+        Simulated investigation · Step {i + 1} of {steps.length}
+      </small>
+      <progress
+        aria-label="Investigation progress"
+        value={i + 1}
+        max={steps.length}
+      />
       <div className="actions path">
         {steps.map(([title], j) => (
           <button aria-pressed={i === j} key={title} onClick={() => set(j)}>
@@ -497,7 +605,13 @@ export function Security() {
           </button>
         ))}
       </div>
-      <p>{steps[i][1]}</p>
+      <h3>{steps[i][0]}</h3>
+      <p aria-live="polite">{steps[i][1]}</p>
+      <div className="actions">
+        <button onClick={() => set((i + 1) % steps.length)}>
+          {i === steps.length - 1 ? "Restart" : "Next event →"}
+        </button>
+      </div>
       <a href={path(steps[i][2])}>View exercise ↗</a>
     </article>
   );
@@ -507,20 +621,25 @@ export function Contact({ form = false }: { form?: boolean }) {
   return (
     <>
       <small>Contact / {data.profile.region}</small>
-      <h2>Let’s build together.</h2>
+      {form ? <h1>Let’s connect.</h1> : <h2>Let’s connect.</h2>}
       <p>
         Interested in embedded systems, automation or a collaboration? Reach me
         on LinkedIn.
       </p>
       <div className="actions">
-        <a className="primary" href={form ? data.social.linkedin : "/contact"}>
-          {form ? "LinkedIn" : "Contact me"} <ArrowUpRight />
+        <a className="primary" href={data.social.linkedin}>
+          Message on LinkedIn <ArrowUpRight />
         </a>
         <a href={data.social.github}>GitHub ↗</a>
         <a href={data.assets.resume} download>
           <Download /> Résumé
         </a>
       </div>
+      {!form && (
+        <a className="line" href="/contact">
+          Draft a message ↗
+        </a>
+      )}
       {form && (
         <article>
           <h3>Draft a LinkedIn message</h3>
@@ -563,6 +682,7 @@ export function Shield() {
     [exploded, explode] = useState(false),
     [logical, view] = useState(false),
     [stage, advance] = useState(0),
+    [camera, resetCamera] = useState(0),
     pro = usePro();
   const steps = [
     "Ready · Camera idle",
@@ -575,6 +695,17 @@ export function Shield() {
   return (
     <article>
       <small>Interactive simulation · Conceptual layout</small>
+      <button
+        onClick={() => {
+          advance(0);
+          resetCamera((c) => c + 1);
+          select(0);
+          explode(false);
+          view(false);
+        }}
+      >
+        Reset model
+      </button>
       <div className="actions">
         <button onClick={() => view(!logical)}>
           {logical ? "Hardware" : "Architecture"}
@@ -601,6 +732,7 @@ export function Shield() {
         <>
           <div className="world">
             <Scene
+              key={camera}
               mode="shield"
               selected={index}
               choose={select}

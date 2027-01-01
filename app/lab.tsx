@@ -47,6 +47,16 @@ export default function Lab({ id }: { id: string }) {
           ][index]
         }
       </h3>
+      <button
+        onClick={() => {
+          A(1);
+          B(2);
+          O("+");
+          R([0, 0, 0, 0]);
+        }}
+      >
+        Reset inputs
+      </button>
       {[x, y].map((v, i) => (
         <label key={i}>
           {i ? "B" : "A"} = {v}{" "}
@@ -137,6 +147,14 @@ export function Heat() {
           onChange={(e) => M(+e.target.value)}
         />
       </label>
+      <button
+        onClick={() => {
+          T(32);
+          M(4);
+        }}
+      >
+        Reset inputs
+      </button>
       <output>
         {t <= 30 ? "Normal" : m < 5 ? "Monitoring" : "Heat warning"} · Above
         30°C for at least five minutes

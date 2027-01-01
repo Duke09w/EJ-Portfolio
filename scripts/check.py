@@ -23,6 +23,7 @@ with sync_playwright() as p:
    for w in [320,390,768,1024,1280]:
     t.set_viewport_size({'width':w,'height':850})
     assert t.evaluate('document.body.scrollWidth')<=w,(w,t.evaluate('document.body.scrollWidth'))
+   go("/projects");t.wait_for_timeout(500)
    t.get_by_text('All projects',exact=True).click()
    assert t.locator('.card').count()==len(data['projects'])
    t.fill('[aria-label="Search projects"]','shield smart')
@@ -31,6 +32,7 @@ with sync_playwright() as p:
    for key,value in [('Technology','ESP32'),('Status','Prototype demonstrated'),('Category','Hardware')]:
     t.select_option('[aria-label="'+key+'"]',value)
    assert t.locator('.card').count()==1
+   go("/");t.wait_for_selector(".fallback")
    t.click('.mode');t.wait_for_selector('.pro')
    t.click('.mode');t.click('[aria-label="Open terminal"]')
    t.fill('[name=cmd]','help');t.keyboard.press('Enter');assert 'github' in t.inner_text('dialog pre')

@@ -1,7 +1,16 @@
-import { ArrowUpRight, Download, ArrowDown, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import data, { path, project } from "./data";
-import { Hero, Skills, Gallery, Pillars, Contact, Security } from "./ui";
+import { Hero, Skills, Pillars, Contact, Security } from "./ui";
+import { Showcase } from "./showcase";
 const { profile, education, experience, venture, assets } = data;
+function month(value: string) {
+  return new Date(value + "-01T12:00:00Z").toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 export default function Page() {
   return (
     <main className="wrap" id="main">
@@ -21,7 +30,7 @@ export default function Page() {
       <section id="home" className="hero">
         <div className="intro">
           <small>
-            <i /> {profile.region} &nbsp; / &nbsp; Portfolio
+            <i /> Computer engineering · South Florida
           </small>
           <h1>
             Emmanuel
@@ -29,21 +38,23 @@ export default function Page() {
             <em>Jean</em>
             <span>.</span>
           </h1>
-          <strong className="roles">{profile.headline}</strong>
-          <p>{profile.statement}</p>
+          <strong className="roles">Embedded systems & automation</strong>
+          <p>
+            I’m a computer engineering senior at FAU. I build connected devices
+            and prototype software for problems I encounter in hiring and
+            workforce operations.
+          </p>
           <div className="actions">
             <a className="primary" href="#projects">
               Explore my projects <ArrowUpRight />
             </a>
-            <a className="btn" href="#experience">
-              View experience <ArrowDown />
+            <a className="btn" href={assets.resume} download>
+              <Download /> Download résumé
             </a>
           </div>
           <div className="actions minor">
-            <a href={assets.resume} download>
-              <Download />
-              Download résumé
-            </a>
+            <a href={data.social.linkedin}>LinkedIn ↗</a>
+            <a href={data.social.github}>GitHub ↗</a>
             <a href="/contact">
               <Mail />
               Contact me
@@ -52,8 +63,34 @@ export default function Page() {
         </div>
         <Hero />
       </section>
+      <div className="stats">
+        <Link href="/projects">
+          <b>{data.projects.length}</b> Projects
+        </Link>
+        <a href="#experience">
+          <b>100+</b> Employees supported
+        </a>
+        <a href="#about">
+          <b>3</b> Languages
+        </a>
+      </div>
+      <section id="projects">
+        <small>01 / Engineering portfolio</small>
+        <h2>Selected projects</h2>
+        <Showcase />
+        <details className="immersive">
+          <summary className="roadmap">Prospective projects</summary>
+          {data.ideas.map(([title, body, link]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              {link && <a href={path(link)}>Try the heat simulation ↗</a>}
+            </div>
+          ))}
+        </details>
+      </section>
       <section id="education">
-        <small>01 / Academic background</small>
+        <small>02 / Academic background</small>
         <h2>Education</h2>
         <div className="pair">
           {education.map((e) => (
@@ -72,46 +109,36 @@ export default function Page() {
         </div>
       </section>
       <section id="about">
-        <small>02 / About me</small>
+        <small>03 / About me</small>
         <div className="pair">
           <div>
-            <h2>Hi, I’m Emmanuel.</h2>
+            <h2>From operations to engineering.</h2>
             <p>{profile.bio}</p>
+            <p>
+              In hiring and fraud analysis, I learned to track where information
+              changes hands. That same habit guides how I trace a sensor event
+              from a circuit board to a dashboard.
+            </p>
             <b>{profile.languages.join(" · ")}</b>
           </div>
           <Pillars />
         </div>
       </section>
       <section id="skills">
-        <small>03 / Skills in action</small>
+        <small>04 / Skills in action</small>
         <h2>Technical skills</h2>
         <Skills />
-      </section>
-      <section id="projects">
-        <small>04 / Selected work & archive</small>
-        <h2>Projects</h2>
-        <Gallery />
-        <details className="immersive">
-          <summary>Prospective projects</summary>
-          {data.ideas.map(([title, body, link]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-              {link && <a href={path(link)}>Try the heat simulation ↗</a>}
-            </div>
-          ))}
-        </details>
       </section>
       <section id="experience">
         <small>05 / Beyond the classroom</small>
         <h2>Experience</h2>
         {experience.map((e) => (
-          <details key={e.id}>
+          <details key={e.id} open={e.id === "fleet" || e.id === "jh"}>
             <summary>
               <small>
                 {e.start
-                  ? e.start + " — " + (e.end || "Present")
-                  : "Dates unconfirmed"}
+                  ? month(e.start) + " – " + (e.end ? month(e.end) : "Present")
+                  : "Internship"}
               </small>
               <strong>{e.organization}</strong>
               {e.role}
@@ -124,14 +151,24 @@ export default function Page() {
         ))}
       </section>
       <section id="defense" className="immersive">
-        <small>06 / Security operations</small>
-        <h2>Defensive analysis</h2>
+        <small>06 / Interactive demonstrations</small>
+        <h2>Engineering lab</h2>
+        <div className="actions">
+          <Link className="primary" href="/lab">
+            Open all simulations ↗
+          </Link>
+          <Link className="btn" href="/projects/comparator">
+            Try digital logic
+          </Link>
+        </div>
+        <h3>Security operations</h3>
         <Security />
       </section>
       <section id="entrepreneurship">
         <article className="venture">
           <small>07 / Co-founder · Pre-launch</small>
           <h2>{venture.name}</h2>
+          <b>Co-founder · Service planning and infrastructure</b>
           <p>
             {project("jh").summary} {venture.focus}
           </p>

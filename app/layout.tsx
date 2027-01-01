@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
@@ -29,6 +30,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
         <footer className="wrap flex justify-between">
           <span>© {data.profile.name}</span>
+          <Link href="/projects">Projects</Link>
+          <Link href="/resume">Résumé</Link>
+          <a href={data.social.linkedin}>LinkedIn</a>
+          <a href={data.social.github}>GitHub</a>
           <a href="#main">Back to top ↑</a>
         </footer>
       </body>

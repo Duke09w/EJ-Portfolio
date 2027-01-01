@@ -85,7 +85,7 @@ function Chip({ exploded }: Props) {
       ? -0.55
       : -0.55 + pointer.x * 0.19 + Math.sin(t * 0.32) * 0.08;
     group.current.rotation.x = still ? 0.74 : 0.74 - pointer.y * 0.13;
-    const y = exploded ? 1.35 : 0.69;
+    const y = exploded ? 1.56 : 0.69;
     top.current.position.y = still
       ? y
       : T.MathUtils.lerp(
@@ -460,6 +460,13 @@ export default function Scene(props: Props) {
             <ambientLight intensity={1.6} />
             <directionalLight position={[-3, 6, 5]} intensity={3} />
             <pointLight position={[2, 3, 2]} intensity={24} color="#44abff" />
+            {chip && (
+              <directionalLight
+                position={[4, 2, -3]}
+                intensity={2}
+                color="#9a88ff"
+              />
+            )}
             {chip ? (
               <Chip {...props} />
             ) : mode === "network" ? (
