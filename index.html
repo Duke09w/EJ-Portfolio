@@ -98,8 +98,12 @@ button[aria-pressed=true]{color:white;background:#136858;border-color:#136858}
 @media(max-width:760px){#work article:has(.logic){grid-template-columns:1fr;gap:20px}.links{flex-wrap:wrap;gap:14px}.button{padding:14px}.filters button{font-size:14px;padding:10px 14px}.logic{padding:14px}.bits{gap:6px}.bits button{padding:8px 12px}#count{margin:0;width:100%}}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:10px}ul{columns:1}h1{font-size:15vw}nav{gap:10px}}
 @media(max-width:380px){nav a{font-size:12px}nav{gap:4px}}
+#skills .tools{margin-top:10px}
+#skills a{display:inline-block;color:var(--blue);margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+#work article{scroll-margin-top:28px}
+#work article:target{outline:2px solid var(--blue);outline-offset:5px}
 </style>
-<header><a class="logo" href="#" aria-label="Back to top">EJ<span>.</span></a><nav><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">Education</a></nav></header>
+<header><a class="logo" href="#" aria-label="Back to top">EJ<span>.</span></a><nav><a href="#about">Education</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a></nav></header>
 <main>
 <div class="hero"><div><small>Computer engineering · FAU</small>
 <h1>Emmanuel<br>Jean<span>.</span></h1>
@@ -137,36 +141,45 @@ button[aria-pressed=true]{color:white;background:#136858;border-color:#136858}
 <circle cx="34" cy="34" r="5" fill="white"/>
 <text x="110" y="147" text-anchor="middle" fill="#164c48" font-family="Arial" font-size="106" font-weight="bold" letter-spacing="-8">EJ</text>
 </g></g></g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; EJ processor concept</figcaption></figure></div>
-<section id="work"><small>01 / Academic &amp; personal work</small><h2>Projects</h2>
+<section id="about"><small>01 / Academic background</small><h2>Education</h2>
+<div class="grid"><article><small>Florida Atlantic University · In progress</small><h3>B.S. in Computer Engineering</h3><p>I’m a senior pursuing a minor in cybersecurity. My studies connect embedded systems and computer architecture with software design, networking and security.</p></article>
+<article><small>Broward College</small><h3>Associate in Arts</h3><p>I earned my associate degree at Broward, where I started programming in C++ and built a foundation in mathematics and physics before transferring to FAU.</p></article></div></section>
+<section id="work"><small>02 / Academic &amp; personal work</small><h2>Projects</h2>
 <div class="filters" role="group" aria-label="Filter projects" hidden>
 <button aria-pressed="true">All</button><button aria-pressed="false">Hardware</button><button aria-pressed="false">Software</button><button aria-pressed="false">Security</button><button aria-pressed="false">Design</button>
 <span id="count" role="status"></span></div>
-<div class="grid"><article data-topics="Hardware Security"><small>Team prototype</small><h3>Embedded home security</h3><p>I co-designed a home security prototype with an ESP32 handling motion detection, keypad entry, a servo lock and alarm indicators. I connected a Raspberry Pi camera and Python backend to a local web dashboard over Wi-Fi. Testing took me from checking individual GPIO wires and keypad mappings to tracing alarm events across the network.</p><strong class="tools">ESP32 · Raspberry Pi 5 · Python · I²C</strong></article>
-<article data-topics="Hardware"><div><small>Digital systems lab</small><h3>Building blocks of a CPU</h3><p>I designed and tested a two-bit comparator, a six-bit arithmetic logic unit, a register file and other CPU components. I used Vivado to simulate the logic and tested designs on a Nexys A7 FPGA.</p><strong class="tools">VHDL · Vivado · Nexys A7</strong></div>
+<div class="grid"><article id="lock" data-topics="Hardware Security"><small>Team prototype</small><h3>Embedded home security</h3><p>I co-designed a home security prototype with an ESP32 handling motion detection, keypad entry, a servo lock and alarm indicators. I connected a Raspberry Pi camera and Python backend to a local web dashboard over Wi-Fi. Testing took me from checking individual GPIO wires and keypad mappings to tracing alarm events across the network.</p><strong class="tools">ESP32 · Raspberry Pi 5 · Python · I²C</strong></article>
+<article id="fpga" data-topics="Hardware"><div><small>Digital systems lab</small><h3>Building blocks of a CPU</h3><p>I designed and tested a two-bit comparator, a six-bit arithmetic logic unit, a register file and other CPU components. I used Vivado to simulate the logic and tested designs on a Nexys A7 FPGA.</p><strong class="tools">VHDL · Vivado · Nexys A7</strong></div>
 <div class="logic" hidden><small>Try a two-bit comparator</small><p>Tap a bit to change its value. The left bit adds 2 and the right adds 1.</p>
 <div class="bits"><b>A</b><button aria-label="A, twos bit" aria-pressed="true">1</button><button aria-label="A, ones bit" aria-pressed="false">0</button><output></output></div>
 <div class="bits"><b>B</b><button aria-label="B, twos bit" aria-pressed="false">0</button><button aria-label="B, ones bit" aria-pressed="true">1</button><output></output></div>
 <output id="comparison"></output></div></article>
-<article data-topics="Software"><small>Software design</small><h3>SwiftRide</h3><p>I built a ride-sharing application that manages riders and drivers, assigns rides and calculates fares. I used abstract classes and inheritance to share behavior across ride tiers and exception handling to manage errors.</p><strong class="tools">Python · Object-oriented design · UML</strong></article>
-<article data-topics="Design"><small>Team lead</small><h3>From calculus to a chess pawn</h3><p>I led a team through the design and fabrication of a chess pawn. I modeled its profile with mathematical functions, used integration to calculate volume and translated the geometry into a 3D model. I coordinated design reviews, dimension checks and print testing.</p><strong class="tools">Integral calculus · CAD · 3D printing</strong></article>
-<article data-topics="Security"><small>Security analysis</small><h3>Tracing a phishing email</h3><p>I examined captured network traffic in Wireshark, filtered for SMTP and inspected message contents and sender information. I documented the evidence that pointed to a phishing attempt.</p><strong class="tools">Wireshark · SMTP · Packet captures</strong></article>
-<article data-topics="Security"><small>Personal lab · In development</small><h3>Linux networking lab</h3><p>I deployed an Ubuntu virtual machine in VMware to practice managing users, permissions, packages and services. I’m expanding the lab with a dedicated router to test addressing, DHCP and firewall settings.</p><strong class="tools">Ubuntu · VMware · TCP/IP</strong></article>
-<article data-topics="Software"><small>Automation prototype</small><h3>Interview scheduling</h3><p>I built a prototype that reads interview schedules from spreadsheets and uses browser automation to help track applicants. The goal is to cut down on repetitive data entry during recruitment.</p><strong class="tools">Python · Playwright · Spreadsheets</strong></article>
-<article data-topics="Software Design"><small>Web development</small><h3>Event, gallery and service sites</h3><p>I created an event website, a portfolio gallery and a barbershop site. Each needed a different structure, from leading with event details to organizing images for browsing and making services easy to find.</p><strong class="tools">HTML · CSS · Web design</strong></article>
-<article data-topics="Software Design"><small>Personal site</small><h3>Engineering portfolio</h3><p>This site uses a layered SVG illustration to show how a processor fits together. Its assembly animation respects reduced-motion preferences. The heat-alert demo below lets visitors experiment with timing and sensor thresholds.</p><strong class="tools">SVG · CSS · JavaScript</strong></article>
-</div></section><section id="skills"><small>02 / Background</small><h2>Skills</h2><div class="row"><div><small>Software</small><h3>Programming</h3></div><p>C++, Python, C#, HTML and CSS. Object-oriented design, data structures, debugging, Git and Linux.</p></div>
-<div class="row"><div><small>Hardware</small><h3>Embedded &amp; digital systems</h3></div><p>ESP32, Raspberry Pi 5, Arduino IDE, GPIO, I²C, sensors, actuators and breadboard prototyping. FPGA design and simulation with VHDL and Vivado.</p></div>
-<div class="row"><div><small>IT &amp; security</small><h3>Networks and access</h3></div><p>TCP/IP, DNS, DHCP, Wi-Fi, firewall fundamentals, Active Directory, Microsoft 365, packet analysis and fraud investigation.</p></div>
-<div class="row"><div><small>Communication</small><h3>Languages</h3></div><p>Fluent in English, French and Haitian Creole.</p></div>
-</section><section id="experience"><small>03 / Beyond the classroom</small><h2>Experience</h2>
+<article id="swift" data-topics="Software"><small>Software design</small><h3>SwiftRide</h3><p>I built a ride-sharing application that manages riders and drivers, assigns rides and calculates fares. I used abstract classes and inheritance to share behavior across ride tiers and exception handling to manage errors.</p><strong class="tools">Python · Object-oriented design · UML</strong></article>
+<article id="pawn" data-topics="Design"><small>Team lead</small><h3>From calculus to a chess pawn</h3><p>I led a team through the design and fabrication of a chess pawn. I modeled its profile with mathematical functions, used integration to calculate volume and translated the geometry into a 3D model. I coordinated design reviews, dimension checks and print testing.</p><strong class="tools">Integral calculus · CAD · 3D printing</strong></article>
+<article id="phishing" data-topics="Security"><small>Security analysis</small><h3>Tracing a phishing email</h3><p>I examined captured network traffic in Wireshark, filtered for SMTP and inspected message contents and sender information. I documented the evidence that pointed to a phishing attempt.</p><strong class="tools">Wireshark · SMTP · Packet captures</strong></article>
+<article id="lab" data-topics="Security"><small>Personal lab · In development</small><h3>Linux networking lab</h3><p>I deployed an Ubuntu virtual machine in VMware to practice managing users, permissions, packages and services. I’m expanding the lab with a dedicated router to test addressing, DHCP and firewall settings.</p><strong class="tools">Ubuntu · VMware · TCP/IP</strong></article>
+<article id="schedule" data-topics="Software"><small>Automation prototype</small><h3>Interview scheduling</h3><p>I built a prototype that reads interview schedules from spreadsheets and uses browser automation to help track applicants. The goal is to cut down on repetitive data entry during recruitment.</p><strong class="tools">Python · Playwright · Spreadsheets</strong></article>
+<article id="web" data-topics="Software Design"><small>Web development</small><h3>Event, gallery and service sites</h3><p>I created an event website, a portfolio gallery and a barbershop site. Each needed a different structure, from leading with event details to organizing images for browsing and making services easy to find.</p><strong class="tools">HTML · CSS · Web design</strong></article>
+<article id="portfolio" data-topics="Software Design"><small>Personal site</small><h3>Engineering portfolio</h3><p>This site uses a layered SVG illustration to show how a processor fits together. Its assembly animation respects reduced-motion preferences. The heat-alert demo below lets visitors experiment with timing and sensor thresholds.</p><strong class="tools">SVG · CSS · JavaScript</strong></article>
+</div></section><section id="skills"><small>03 / Practical applications</small><h2>Skills in action</h2>
+<div class="row"><div><h3>Embedded systems</h3><strong class="tools">ESP32 · Raspberry Pi 5 · GPIO · I²C</strong></div><div><p>I connected a keypad, motion sensor and servo lock to a controller. Testing each connection helped me trace a door event from the physical hardware to the dashboard.</p><a href="#lock">Explore the security prototype ↑</a></div></div>
+<div class="row"><div><h3>Digital logic</h3><strong class="tools">VHDL · Vivado · Nexys A7</strong></div><div><p>I simulated circuits before testing them on an FPGA. A two-bit comparator illustrates how hardware decides whether two values match or one exceeds a limit.</p><a href="#fpga">Try the comparator ↑</a></div></div>
+<div class="row"><div><h3>Design &amp; fabrication</h3><strong class="tools">Calculus · CAD · 3D printing</strong></div><div><p>I modeled a chess pawn’s curves and calculated its volume. Checking the printed dimensions against the model is also how a team can catch fit problems in a custom part.</p><a href="#pawn">See the printed pawn project ↑</a></div></div>
+<div class="row"><div><h3>Software development</h3><strong class="tools">Python · Object-oriented design · UML</strong></div><div><p>SwiftRide separates the rules for different ride tiers. That lets a developer change how one fare is calculated while keeping the same driver assignment process.</p><a href="#swift">Explore SwiftRide ↑</a></div></div>
+<div class="row"><div><h3>Workflow automation</h3><strong class="tools">Python · Playwright · Spreadsheets</strong></div><div><p>Scheduling interviews involves moving information between a spreadsheet and a browser. I prototyped a way to handle repeated steps while leaving hiring decisions to people.</p><a href="#schedule">See the scheduling prototype ↑</a></div></div>
+<div class="row"><div><h3>Web interfaces</h3><strong class="tools">HTML · CSS · JavaScript</strong></div><div><p>A visitor looking for a specific service needs a clear path to it. I organized a barbershop site around its services and added filters here so recruiters can find relevant projects quickly.</p><a href="#web">See web projects ↑</a></div></div>
+<div class="row"><div><h3>Security analysis</h3><strong class="tools">Wireshark · SMTP · Fraud investigation</strong></div><div><p>I examined captured email traffic for signs of phishing. In fraud investigations, I documented suspicious activity so the next reviewer could follow the evidence.</p><a href="#phishing">Explore the email investigation ↑</a></div></div>
+<div class="row"><div><h3>Networks &amp; IT support</h3><strong class="tools">Linux · VMware · Active Directory · Microsoft 365</strong></div><div><p>I practiced managing permissions in an Ubuntu virtual machine. During my IT internship, I configured accounts and helped users get access to the resources they needed.</p><a href="#lab">Visit the home lab project ↑</a></div></div>
+<div class="row"><div><h3>Team leadership</h3><strong class="tools">Design reviews · Delegation · Testing</strong></div><div><p>I delegated technical tasks and coordinated modeling, printing and testing for the chess pawn project. Design reviews gave the team a chance to check measurements before committing to a print.</p><a href="#pawn">Explore the team project ↑</a></div></div>
+<div class="row"><div><h3>Operations &amp; communication</h3><strong class="tools">Reporting · Onboarding · Multilingual communication</strong></div><div><p>I coordinate onboarding and prepare workforce reports for a team of over 100. I’m fluent in English, French and Haitian Creole, which helps me explain technical steps to people in their preferred language.</p><a href="#experience">See my experience ↓</a></div></div>
+<p>My programming background also includes C++, C#, data structures and Git.</p></section>
+<section id="experience"><small>04 / Beyond the classroom</small><h2>Experience</h2>
 <div class="row"><div><small>JH Tech House</small><h3>Co-founder</h3></div><p>A class project at FAU turned into a partnership. My teammate and I kept building together and started JH Tech House to help people solve everyday hardware and software problems.</p></div>
 <div class="row"><div><small>FleetLogix</small><h3>Site administrator</h3></div><p>I support a team of over 100 employees, coordinate onboarding and prepare workforce reports. Repetitive scheduling tasks inspired my interview automation prototype.</p></div>
 <div class="row"><div><small>Teleperformance</small><h3>Fraud analyst</h3></div><p>I investigated unusual account activity, documented warning signs of phishing and escalated suspected fraud.</p></div>
 <div class="row"><div><small>Skytek Solutions</small><h3>IT intern</h3></div><p>I set up workstations, managed access permissions and helped users troubleshoot problems with their devices and accounts.</p></div>
 </section>
-<section id="about"><small>04 / Academic background</small><h2>Education</h2>
-<div class="grid"><article><small>Florida Atlantic University</small><h3>B.S. in Computer Engineering</h3><p>I’m pursuing a cybersecurity minor alongside my degree. My studies connect embedded systems and computer architecture with software design, networking and security.</p></article>
-<article><small>Broward College</small><h3>Associate in Arts</h3><p>I earned my associate degree at Broward, where I started programming in C++ and built a foundation in mathematics and physics before transferring to FAU.</p></article></div></section>
+
 <section id="ideas"><small>05 / Looking ahead</small><h2>Prospective projects</h2>
 <div class="grid"><article><small>Embedded systems</small><h3>Physical heat monitor</h3><p>I’d like to connect a temperature sensor to a microcontroller and test the simulation’s timing rule with real readings. My first test would compare a brief blast of warm air with a sustained rise in room temperature.</p></article>
 <article><small>Campus software</small><h3>Student club handover</h3><p>When officers graduate, who takes over the club’s shared accounts? I’d like to build a checklist that tracks the next owner, recovery updates and access removal without storing anyone’s passwords.</p></article></div><article class="project">
@@ -201,7 +214,14 @@ filters.hidden = false;
 filters.addEventListener('click', event => {
   if (event.target.matches('button')) filterProjects(event.target);
 });
-filterProjects(filters.querySelector('button'));
+const allProjects = filters.querySelector('button');
+filterProjects(allProjects);
+// A skill link may point to a project hidden by the current filter.
+document.querySelectorAll('#skills a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (document.querySelector(link.hash).hidden) filterProjects(allProjects);
+  });
+});
 
 const logic = document.querySelector('.logic');
 logic.hidden = false;
