@@ -44,6 +44,8 @@ with sync_playwright() as p:
     go('/projects/'+item['id'])
     assert t.inner_text('h1')==item['title']
     assert item['summary'] in t.inner_text('main')
+    assert item['contribution'] in t.inner_text('main')
+    assert item['example'] in t.inner_text('main')
     assert t.evaluate('document.body.scrollWidth')<=390,item['id']
    print('project pages ok',flush=True)
    go('/projects/comparator')

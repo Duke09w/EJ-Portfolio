@@ -796,3 +796,9 @@ body:not(.light) .moon {
 .light h1 span {
   color: #255cca;
 }
+
+.detail .example {
+  border-inline-start: 4px solid var(--cyan);
+  margin-block: 1.5rem;
+  background: color-mix(in srgb, var(--cyan) 6%, var(--surface));
+}

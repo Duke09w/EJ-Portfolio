@@ -14,6 +14,8 @@ for (const project of data.projects) {
     "summary",
     "category",
     "architecture",
+    "contribution",
+    "example",
     "result",
   ]) {
     assert(project[key]?.length, project.id + " missing " + key);

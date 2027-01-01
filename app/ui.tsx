@@ -351,7 +351,7 @@ export function Gallery() {
   const items = data.projects.filter(
     (p) =>
       (!featured || p.featured) &&
-      [p.title, p.summary, ...p.tech]
+      [p.title, p.summary, p.contribution, p.example, ...p.tech]
         .join(" ")
         .toLowerCase()
         .includes(query.toLowerCase()) &&
@@ -456,7 +456,8 @@ export function Gallery() {
               <h3>
                 {p.title} <ArrowUpRight />
               </h3>
-              <p>{p.summary}</p>
+              <p>{p.contribution}</p>
+              <small>Explore project →</small><br />
               <b>{p.tech.slice(0, 4).join(" · ")}</b>
             </motion.a>
           );

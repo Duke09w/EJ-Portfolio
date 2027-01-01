@@ -34,7 +34,7 @@ details{margin:.7em 0}summary{cursor:pointer;font-weight:700}summary:hover{color
     (x) => x.summary,
   )}</div>
 <h2 id="projects">Projects</h2>
-${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(x.title)}</summary><small>${escape(x.status)}</small><p>${escape(x.summary)}</p><p>${escape(x.contribution)}</p><p>${escape(x.result)}</p><small>${escape(x.tech.join(" · "))}</small></details>`).join("")}
+${d.projects.map((x, i) => `<details ${i === 0 ? "open" : ""}><summary>${escape(x.title)}</summary><small>${escape(x.status)}</small><p>${escape(x.summary)}</p><h3>My contribution</h3><p>${escape(x.contribution)}</p><h3>How it works</h3><p>${escape(x.architecture)}</p><h3>Worked example</h3><p>${escape(x.example)}</p>${x.challenge ? `<h3>Engineering challenge</h3><p>${escape(x.challenge)}</p>` : ""}<h3>Results &amp; scope</h3><p>${escape(x.result)}</p>${x.next ? `<h3>Next steps</h3><p>${escape(x.next)}</p>` : ""}<small>${escape(x.tech.join(" · "))}</small></details>`).join("")}
 <h2 id="skills">Skills in practice</h2><div>${cards(
     d.skills,
     (x) => x.name,

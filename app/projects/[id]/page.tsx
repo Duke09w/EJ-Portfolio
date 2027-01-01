@@ -59,6 +59,12 @@ export default async function Detail({ params }: Route) {
           </b>
         ))}
       </div>
+      <h3>My contribution</h3>
+      <p>{p.contribution}</p>
+      <article className="example">
+        <h3>Worked example</h3>
+        <p>{p.example}</p>
+      </article>
       {id === "shield" && <Shield />}
       {logic.includes(id) && <Lab id={id} />}
       {id === "monitor" && <Heat />}
@@ -73,12 +79,6 @@ export default async function Detail({ params }: Route) {
           <p>{p.result}</p>
         </article>
       </div>
-      {p.contribution && (
-        <>
-          <h3>My contribution</h3>
-          <p>{p.contribution}</p>
-        </>
-      )}
       {p.challenge && (
         <>
           <h3>Engineering challenge</h3>
