@@ -1,0 +1,773 @@
+{
+  "profile": {
+    "name": "Emmanuel Jean",
+    "headline": "Computer Engineering | Software Development | Cybersecurity | Automation",
+    "statement": "Building secure, intelligent, and innovative systems that connect technology with real-world challenges.",
+    "bio": "I’m a computer engineering senior at Florida Atlantic University with a minor in cybersecurity. I like following a problem across layers, from a sensor wire to the software that turns a reading into a decision. My goal is to build secure systems that people can operate and maintain.",
+    "languages": ["English", "French", "Haitian Creole"],
+    "region": "South Florida, USA",
+    "portrait": null
+  },
+  "projects": [
+    {
+      "id": "shield",
+      "title": "SHIELD Smart Home Security System",
+      "category": "Hardware",
+      "status": "Prototype demonstrated",
+      "tech": [
+        "ESP32",
+        "Raspberry Pi 5",
+        "Python",
+        "C#",
+        "WPF",
+        "HTTP",
+        "Wi-Fi",
+        "MJPEG",
+        "GPIO",
+        "I2C",
+        "PIR",
+        "OLED",
+        "Servo motors",
+        "JavaScript"
+      ],
+      "summary": "Our team brought camera monitoring, device events and two client interfaces together on a local network.",
+      "architecture": "The ESP32 reports events to a Raspberry Pi 5. Device and viewer access use separate authentication. The Python service supplies a web dashboard and a Windows client.",
+      "result": "We confirmed the camera stream, web dashboard and API. An earlier regression run passed 46 checks and synchronized 244 historical events. Physical lock feedback and automatic voice startup still need verification.",
+      "featured": true,
+      "period": "October–December 2026",
+      "contribution": "I co-designed the sensor and lock prototype, helped integrate the Pi camera and dashboard, and tested wiring, keypad mapping and connectivity.",
+      "challenge": "A command arriving at a device does not establish the physical position of a lock. Independent feedback is still a verification step.",
+      "next": "Validate physical position feedback and check voice service behavior after a restart."
+    },
+    {
+      "id": "monitor",
+      "title": "ESP32 Multi-Sensor Environmental Monitor",
+      "category": "Hardware",
+      "status": "Prototype",
+      "tech": [
+        "ESP32",
+        "Temperature sensors",
+        "Photoresistors",
+        "Ultrasonic distance sensors",
+        "GPIO",
+        "LEDs"
+      ],
+      "summary": "An environmental monitor combines temperature, light and distance readings on a single microcontroller.",
+      "architecture": "The prototype brings different sensor inputs into one monitoring loop. A meaningful alert depends on both the size and duration of a change.",
+      "result": "The interactive heat example illustrates one possible alert rule using simulated readings.",
+      "featured": true
+    },
+    {
+      "id": "swiftride",
+      "title": "SwiftRide Ride-Sharing Application",
+      "category": "Software",
+      "status": "Academic implementation",
+      "tech": [
+        "Python",
+        "UML",
+        "Polymorphism",
+        "Abstract classes",
+        "Exception handling"
+      ],
+      "summary": "I built a ride simulator that matches riders with drivers and calculates fares for Economy, Pool and Luxury trips.",
+      "architecture": "Separate classes handle customers, drivers and trips. Shared interfaces let the fare rules vary by service tier.",
+      "result": "The academic implementation handles assignments and fare calculations. It simulates dispatch without real passenger data.",
+      "featured": true,
+      "challenge": "Different fare rules need to coexist without duplicating rider and driver management."
+    },
+    {
+      "id": "recruitment",
+      "title": "Recruitment Workflow Automation",
+      "category": "Automation",
+      "status": "Prototype",
+      "tech": [
+        "Python",
+        "Playwright",
+        "Google Sheets",
+        "Paycor",
+        "Spreadsheets"
+      ],
+      "summary": "I prototyped a way to move interview scheduling information between a spreadsheet and a browser.",
+      "architecture": "The workflow reads structured schedule data and automates repetitive form steps. Hiring decisions stay with people.",
+      "result": "The prototype addresses a recurring administrative task. Production use and time savings have not been measured.",
+      "featured": true,
+      "challenge": "Scheduling crosses browser and spreadsheet boundaries. A live rollout would need exception handling and a human review step."
+    },
+    {
+      "id": "comparator",
+      "title": "Two-Bit FPGA Comparator",
+      "category": "Digital logic",
+      "status": "Academic lab",
+      "tech": ["VHDL", "Vivado", "Nexys A7", "FPGA", "Comparators"],
+      "summary": "I implemented a two-bit comparator using four VHDL architecture styles.",
+      "architecture": "Two inputs feed three mutually exclusive outputs for less than, equal and greater than.",
+      "result": "The interactive model covers all 16 input pairs. Comparing equivalent designs makes the difference between behavior and implementation visible.",
+      "featured": true
+    },
+    {
+      "id": "alu",
+      "title": "Six-Bit Arithmetic Logic Unit",
+      "category": "Digital logic",
+      "status": "Academic lab",
+      "tech": ["VHDL", "Vivado", "FPGA", "Arithmetic logic units"],
+      "summary": "I designed a six-bit arithmetic logic unit with 16 selector configurations.",
+      "architecture": "A selector chooses the operation on two six-bit words. A fixed-width result requires handling overflow separately.",
+      "result": "The model demonstrates selected operations without assigning undocumented selector codes.",
+      "featured": false
+    },
+    {
+      "id": "multiplier",
+      "title": "8×8 Carry-Save Multiplier",
+      "category": "Digital logic",
+      "status": "Academic lab",
+      "tech": ["VHDL", "XSim", "FPGA", "Carry-save multipliers"],
+      "summary": "An eight-bit multiplier exercise explored how to combine partial products efficiently.",
+      "architecture": "Carry-save stages reduce intermediate sums before a final addition. The full product needs 16 bits.",
+      "result": "The testbench was designed for all 65,536 unsigned input pairs. A complete passing run remains unconfirmed.",
+      "featured": false
+    },
+    {
+      "id": "rotator",
+      "title": "16-Bit Variable Rotator",
+      "category": "Digital logic",
+      "status": "Academic assignment",
+      "tech": ["VHDL", "Multiplexers", "RTL design"],
+      "summary": "A variable rotator moves a 16-bit word by a selectable distance.",
+      "architecture": "Bits leaving one end return at the other. The illustration uses left rotation.",
+      "result": "A rotation by 16 returns the original value, a useful boundary check.",
+      "featured": false
+    },
+    {
+      "id": "registers",
+      "title": "Register File and CPU Components",
+      "category": "Digital logic",
+      "status": "Academic lab",
+      "tech": ["FPGA", "Registers", "Vivado", "VHDL", "CPU components"],
+      "summary": "I designed storage and processing components for a CPU in an FPGA lab.",
+      "architecture": "The register file stores intermediate values. Address selection determines where to write and what to read.",
+      "result": "The educational model demonstrates a register read and write with a simplified CPU data path.",
+      "featured": false
+    },
+    {
+      "id": "nor",
+      "title": "Transistor-Level CMOS NOR Gate",
+      "category": "Digital logic",
+      "status": "Academic assignment",
+      "tech": ["CMOS and NMOS logic", "Boolean algebra", "Logisim"],
+      "summary": "I explored a two-input NOR gate at transistor level.",
+      "architecture": "Series PMOS devices pull the output high only when both inputs are low. Parallel NMOS paths pull it low when either input is high.",
+      "result": "The four input combinations connect the transistor arrangement to its truth table.",
+      "featured": false
+    },
+    {
+      "id": "pawn",
+      "title": "Calculus-Based Chess Pawn",
+      "category": "Design",
+      "status": "Fabricated",
+      "tech": [
+        "CAD",
+        "Integral calculus",
+        "3D printing",
+        "Team leadership",
+        "Project coordination"
+      ],
+      "summary": "I led a team that turned a mathematical profile into a 3D-printed chess pawn.",
+      "architecture": "I modeled the curves, calculated volume using integration and translated the geometry into a CAD model. We reviewed dimensions before fabrication.",
+      "result": "The team printed and checked the pawn. The design reviews connected the mathematical model to physical tolerances.",
+      "featured": true,
+      "contribution": "I developed the mathematical geometry, calculated volume and coordinated reviews and print testing."
+    },
+    {
+      "id": "home-lab",
+      "title": "Networking and Cybersecurity Home Lab",
+      "category": "Infrastructure",
+      "status": "Ongoing",
+      "tech": [
+        "VMware Fusion",
+        "Ubuntu",
+        "Linux administration",
+        "DHCP",
+        "TCP/IP",
+        "Wireshark",
+        "Router configuration"
+      ],
+      "summary": "I built a virtual Linux environment to practice administration and network troubleshooting.",
+      "architecture": "An Ubuntu VM provides a place to configure permissions, packages and services. Router and addressing experiments extend the lab.",
+      "result": "The VM is running as a learning environment. Network experiments are ongoing.",
+      "featured": true
+    },
+    {
+      "id": "phishing",
+      "title": "Phishing Email Traffic Analysis",
+      "category": "Security",
+      "status": "Academic exercise",
+      "tech": [
+        "Wireshark",
+        "SMTP",
+        "Phishing analysis",
+        "Network traffic analysis"
+      ],
+      "summary": "I investigated suspicious email activity in captured traffic.",
+      "architecture": "Filtering for SMTP narrowed the capture to message exchanges. I compared sender information with the message contents.",
+      "result": "I documented the evidence for suspected phishing, separating observable facts from conclusions.",
+      "featured": true
+    },
+    {
+      "id": "audit",
+      "title": "Linux Protected-File Audit Investigation",
+      "category": "Security",
+      "status": "Academic lab",
+      "tech": ["auditd", "Linux security auditing", "Log analysis"],
+      "summary": "I examined changes to a protected file in a controlled Linux exercise.",
+      "architecture": "Audit records connect file activity with a process and time. I grouped records belonging to the same event.",
+      "result": "I identified four relevant modifications and associated them with simulated executables.",
+      "featured": false
+    },
+    {
+      "id": "snort",
+      "title": "Intrusion Detection with Snort",
+      "category": "Security",
+      "status": "Academic lab",
+      "tech": ["Snort", "Intrusion detection", "Network traffic analysis"],
+      "summary": "A defensive lab explored how network activity becomes an alert.",
+      "architecture": "Detection rules evaluate observed traffic and generate records for review.",
+      "result": "The exercise focused on interpreting alerts in context before escalating them.",
+      "featured": false
+    },
+    {
+      "id": "csirt",
+      "title": "CodePath Catalyst CSIRT Exercise",
+      "category": "Security",
+      "status": "Academic exercise",
+      "tech": [
+        "Incident triage",
+        "Indicators of compromise",
+        "Incident investigation"
+      ],
+      "summary": "In a CodePath Catalyst exercise, I practiced evaluating security indicators and prioritizing incidents.",
+      "architecture": "Triage connects indicators to affected assets and records the evidence for a response team.",
+      "result": "The exercise emphasized handing off findings with enough context for another analyst.",
+      "featured": false
+    },
+    {
+      "id": "splunk",
+      "title": "Splunk Log Analysis Lab",
+      "category": "Security",
+      "status": "Lab experience",
+      "tech": ["Splunk", "Docker", "Log analysis"],
+      "summary": "A log analysis lab introduced me to reviewing security events in Splunk.",
+      "architecture": "Time ranges and event fields help isolate activity that warrants review.",
+      "result": "This was laboratory exposure to log analysis.",
+      "featured": false
+    },
+    {
+      "id": "voice",
+      "title": "Offline Voice and Local AI Assistant",
+      "category": "AI",
+      "status": "Development prototype",
+      "tech": ["Raspberry Pi 5", "Offline voice assistants", "Edge computing"],
+      "summary": "I explored a local voice interface alongside SHIELD.",
+      "architecture": "A separate voice subsystem allows speech interaction to be developed independently from monitoring.",
+      "result": "The voice subsystem was developed separately. Full model integration and automatic startup remain unconfirmed.",
+      "featured": true
+    },
+    {
+      "id": "python",
+      "title": "Python Utilities and Algorithms",
+      "category": "Software",
+      "status": "Academic exercises",
+      "tech": [
+        "Python",
+        "File handling",
+        "Hashing",
+        "Regular expressions",
+        "Data structures and algorithms"
+      ],
+      "summary": "I practiced organizing data and processing files with Python.",
+      "architecture": "Small exercises connected text parsing, hashing and algorithm selection.",
+      "result": "The exercises built a foundation for later scheduling and application work.",
+      "featured": false
+    },
+    {
+      "id": "cpp",
+      "title": "C++ Systems Programming Exercises",
+      "category": "Software",
+      "status": "Academic exercises",
+      "tech": [
+        "C++",
+        "Dynamic memory allocation",
+        "Polymorphism",
+        "System programming"
+      ],
+      "summary": "I explored how C++ classes manage data and memory.",
+      "architecture": "Exercises covered pointers, allocation and objects with shared interfaces.",
+      "result": "The work connected object lifetimes to responsibility for releasing resources.",
+      "featured": false
+    },
+    {
+      "id": "signals",
+      "title": "MATLAB Signal Generation",
+      "category": "Design",
+      "status": "Academic exercise",
+      "tech": ["MATLAB", "Signal analysis", "Sampling"],
+      "summary": "I generated signals to explore how sampling affects a waveform.",
+      "architecture": "A time vector determines where a sinusoidal function is evaluated.",
+      "result": "Comparing samples with a continuous curve illustrates how sampling rate affects representation.",
+      "featured": false
+    },
+    {
+      "id": "event",
+      "title": "EJ Tech Consulting Event Website",
+      "category": "Software",
+      "status": "Created",
+      "tech": ["HTML", "CSS", "Web development"],
+      "summary": "I created a website for an EJ Tech Consulting event.",
+      "architecture": "The page prioritizes essential event information and groups supporting details for quick browsing.",
+      "result": "A focused event page gives visitors one place to review the information.",
+      "featured": false
+    },
+    {
+      "id": "gallery",
+      "title": "Model Portfolio Gallery Website",
+      "category": "Software",
+      "status": "Created",
+      "tech": ["HTML", "CSS", "Web development"],
+      "summary": "I built a model portfolio gallery for browsing visual work.",
+      "architecture": "The gallery organizes images in a consistent layout with clear navigation.",
+      "result": "A common presentation lets visitors compare work across the collection.",
+      "featured": false
+    },
+    {
+      "id": "barber",
+      "title": "Barber Shop Website",
+      "category": "Software",
+      "status": "Created",
+      "tech": ["HTML", "CSS", "Web development"],
+      "summary": "I created a website to help visitors explore a barbershop’s services.",
+      "architecture": "The page groups service descriptions and visual content around customer questions.",
+      "result": "Visitors can browse the available services before getting in touch.",
+      "featured": false
+    },
+    {
+      "id": "os",
+      "title": "Operating Systems Case Study",
+      "category": "Software",
+      "status": "Coursework",
+      "tech": ["Operating systems", "System programming"],
+      "summary": "I studied how operating systems share resources among processes.",
+      "architecture": "The coursework covered scheduling, memory management, synchronization and file systems.",
+      "result": "The analysis connected application behavior to operating system decisions.",
+      "featured": false
+    },
+    {
+      "id": "compliance",
+      "title": "Compliance Workflow and SOP Development",
+      "category": "Automation",
+      "status": "Drafted / ongoing",
+      "tech": [
+        "Standard operating procedures",
+        "Compliance management",
+        "Employee onboarding",
+        "Workflow design"
+      ],
+      "summary": "I drafted guidance for recurring compliance tasks.",
+      "architecture": "A repeatable workflow helps staff coordinate documentation and handoffs without relying on memory.",
+      "result": "Process documentation is ongoing. Internal procedures and personnel records stay private.",
+      "featured": false
+    },
+    {
+      "id": "jh",
+      "title": "JH Tech House",
+      "category": "Leadership",
+      "status": "Pre-launch planning",
+      "tech": [
+        "Business development",
+        "Project coordination",
+        "Workflow design"
+      ],
+      "summary": "I co-founded JH Tech House after working with a classmate at FAU.",
+      "architecture": "My planning work covers the service roadmap, website, infrastructure and operational structure.",
+      "result": "The venture is in launch planning. Proposed services are not claims of commercial deployment.",
+      "featured": false
+    },
+    {
+      "id": "portfolio",
+      "title": "EJ Professional Portfolio",
+      "category": "Software",
+      "status": "In development",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Three.js",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Git"
+      ],
+      "summary": "This portfolio links engineering projects to the skills behind them.",
+      "architecture": "A shared JSON file drives project pages, interactive demonstrations and a compact professional view.",
+      "result": "The site offers keyboard controls and lightweight alternatives for devices without WebGL.",
+      "featured": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "Programming",
+      "items": [
+        "Python",
+        "C++",
+        "C#",
+        "VHDL",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "MATLAB",
+        "Bash and Linux shell commands"
+      ],
+      "links": ["python", "cpp", "swiftride"],
+      "application": "I used Python classes to separate SwiftRide fare policies and C++ exercises to study object lifetimes."
+    },
+    {
+      "name": "Software engineering",
+      "items": [
+        "Object-oriented programming",
+        "Object-oriented design",
+        "Software development",
+        "Software architecture",
+        "Modular programming",
+        "Layered architecture",
+        "Data structures and algorithms",
+        "Inheritance and polymorphism",
+        "Abstract classes",
+        "Exception handling",
+        "Dynamic memory allocation",
+        "File handling",
+        "Hashing",
+        "Regular expressions",
+        "UML modeling",
+        "SOLID principles",
+        "Strategy, Observer, and Memento design patterns",
+        "Debugging and troubleshooting",
+        "Software testing",
+        "System programming",
+        "Version control",
+        "Browser automation",
+        "API integration",
+        "Web dashboard development",
+        "Windows desktop application development"
+      ],
+      "links": ["swiftride", "portfolio"],
+      "application": "In SwiftRide, shared interfaces let me change a fare calculation without rewriting driver assignment."
+    },
+    {
+      "name": "Embedded systems",
+      "items": [
+        "ESP32",
+        "ESP32-CAM",
+        "Raspberry Pi 5",
+        "Arduino IDE",
+        "Microcontroller programming",
+        "GPIO configuration",
+        "I2C communication",
+        "PWM",
+        "Sensor integration",
+        "Actuator control",
+        "Servo motors",
+        "PIR motion sensors",
+        "Ultrasonic distance sensors",
+        "Photoresistors",
+        "Temperature sensors",
+        "MPU-6050",
+        "Keypad authentication",
+        "OLED displays",
+        "TFT displays",
+        "Breadboard prototyping",
+        "Circuit troubleshooting",
+        "Hardware-software integration",
+        "Internet of Things",
+        "Environmental monitoring",
+        "Embedded firmware development"
+      ],
+      "links": ["shield", "monitor"],
+      "application": "On SHIELD, I traced events from GPIO and I²C wiring through to a local dashboard."
+    },
+    {
+      "name": "Digital logic",
+      "items": [
+        "VHDL programming",
+        "FPGA design",
+        "AMD/Xilinx Vivado",
+        "Nexys A7",
+        "Artix-7",
+        "XSim",
+        "Logisim",
+        "RTL design",
+        "Digital logic",
+        "Boolean algebra",
+        "Combinational circuits",
+        "Sequential circuits",
+        "Multiplexers",
+        "Registers",
+        "Arithmetic logic units",
+        "Comparators",
+        "Carry-save multipliers",
+        "CMOS and NMOS logic",
+        "CPU components",
+        "Testbench development",
+        "FPGA simulation",
+        "Synthesis and implementation workflows",
+        "Hardware verification",
+        "FPGA constraint configuration"
+      ],
+      "links": ["comparator", "alu", "registers"],
+      "application": "I simulated comparator logic before testing designs on the Nexys A7 board."
+    },
+    {
+      "name": "Cybersecurity",
+      "items": [
+        "Network traffic analysis",
+        "Phishing analysis",
+        "Fraud detection",
+        "Incident triage",
+        "Incident investigation",
+        "Indicators of compromise",
+        "Intrusion detection",
+        "Linux security auditing",
+        "Log analysis",
+        "Access control",
+        "Authentication",
+        "Firewall fundamentals",
+        "Information security",
+        "Risk analysis",
+        "Regulatory compliance",
+        "Security monitoring",
+        "Defensive security",
+        "Digital evidence analysis",
+        "System hardening fundamentals",
+        "Security operations fundamentals",
+        "Wireshark",
+        "Snort",
+        "auditd",
+        "Splunk"
+      ],
+      "links": ["phishing", "audit", "snort"],
+      "application": "I documented suspicious email evidence in a lab and escalated potential fraud in my professional role."
+    },
+    {
+      "name": "Networking",
+      "items": [
+        "TCP/IP",
+        "DHCP",
+        "DNS",
+        "HTTP",
+        "SSH",
+        "Wi-Fi",
+        "Network troubleshooting",
+        "Router configuration",
+        "Virtualization",
+        "VMware Fusion",
+        "Ubuntu",
+        "Linux administration",
+        "Raspberry Pi OS",
+        "Network packet analysis",
+        "Network segmentation fundamentals",
+        "Local application hosting",
+        "Service configuration",
+        "Windows administration",
+        "Active Directory",
+        "Microsoft 365",
+        "User and permission management",
+        "Workstation deployment",
+        "Printer configuration",
+        "Technical support"
+      ],
+      "links": ["home-lab", "shield"],
+      "application": "I configured users and services on an Ubuntu VM and explored connectivity in a controlled network."
+    },
+    {
+      "name": "AI · Developing",
+      "items": [
+        "Local large language models",
+        "Offline voice assistants",
+        "AI system integration",
+        "Edge AI experimentation",
+        "Prompt engineering",
+        "Local AI deployment",
+        "AI-assisted software development",
+        "Intelligent workflow automation",
+        "Speech interface integration"
+      ],
+      "links": ["voice"],
+      "application": "An offline voice subsystem is a starting point for exploring local inference. Full language model integration remains unconfirmed."
+    },
+    {
+      "name": "Automation",
+      "items": [
+        "Applicant tracking systems",
+        "Recruitment workflow automation",
+        "Python automation",
+        "Playwright",
+        "Spreadsheet integration",
+        "Data analysis",
+        "Operational reporting",
+        "Process optimization",
+        "Workflow design",
+        "Standard operating procedures",
+        "Business systems integration",
+        "Paycor Recruiting",
+        "Fountain",
+        "Microsoft Excel",
+        "Google Sheets"
+      ],
+      "links": ["recruitment", "compliance"],
+      "application": "I prototyped a scheduling workflow to reduce repeated typing between spreadsheets and browser forms."
+    },
+    {
+      "name": "Leadership",
+      "items": [
+        "Operations management",
+        "Office administration",
+        "Team leadership",
+        "Project coordination",
+        "Workforce management",
+        "Recruitment and hiring",
+        "Employee onboarding",
+        "Employee training",
+        "Human resources administration",
+        "Compliance management",
+        "Benefits administration",
+        "Scheduling",
+        "Budget management",
+        "Risk management",
+        "Problem-solving",
+        "Analytical thinking",
+        "Cross-functional collaboration",
+        "Technical communication",
+        "Business development",
+        "Customer service",
+        "Vendor coordination",
+        "Multilingual communication"
+      ],
+      "links": ["pawn", "jh"],
+      "application": "I led a team through CAD reviews, printing and dimension checks, and coordinate hiring and onboarding at work."
+    }
+  ],
+  "experience": [
+    {
+      "id": "jh",
+      "organization": "JH Tech House",
+      "role": "Co-founder",
+      "description": "A class project at FAU turned into a partnership. My teammate and I kept building together and started JH Tech House to help people solve everyday hardware and software problems.",
+      "start": "2026-12",
+      "end": null,
+      "link": "jh"
+    },
+    {
+      "id": "fleet",
+      "organization": "FleetLogix / Enterprise",
+      "role": "Site Administrator & Hiring Manager",
+      "description": "I support more than 100 employees through hiring, onboarding and workforce reporting. I coordinate compliance and help the team transition from Paycor to Fountain.",
+      "start": "2023-10",
+      "end": null,
+      "link": "recruitment"
+    },
+    {
+      "id": "fraud",
+      "organization": "Teleperformance / Bank of America",
+      "role": "Fraud analyst",
+      "description": "I investigated unusual account activity, documented warning signs of phishing and escalated suspected fraud.",
+      "start": "2023-01",
+      "end": "2023-10",
+      "link": "phishing"
+    },
+    {
+      "id": "it",
+      "organization": "Skytek Solutions",
+      "role": "IT intern",
+      "description": "I set up workstations, managed access permissions and helped users troubleshoot problems with their devices and accounts.",
+      "start": null,
+      "end": null,
+      "link": "home-lab"
+    },
+    {
+      "id": "office",
+      "organization": "Lion’s Air Conditioning",
+      "role": "Office assistant",
+      "description": "Maintained records and reports and coordinated customer and vendor communication.",
+      "start": "2019-11",
+      "end": "2021-07",
+      "link": "compliance"
+    }
+  ],
+  "education": [
+    {
+      "name": "Florida Atlantic University",
+      "degree": "B.S. Computer Engineering",
+      "status": "Senior · In progress",
+      "summary": "Cybersecurity minor. Digital systems and software design labs connect hardware verification with the behavior of connected devices.",
+      "links": ["comparator", "swiftride"]
+    },
+    {
+      "name": "Broward College",
+      "degree": "Associate in Arts",
+      "status": "December 2023",
+      "summary": "Engineering pathway. C++, discrete mathematics and calculus gave me a foundation for algorithm design and physical modeling.",
+      "links": ["cpp", "pawn"]
+    }
+  ],
+  "social": {
+    "github": "https://github.com/Duke09w",
+    "linkedin": "https://www.linkedin.com/in/emmanuel-j-17a0a2238/"
+  },
+  "contact": {
+    "email": null,
+    "availability": null
+  },
+  "venture": {
+    "name": "JH Tech House",
+    "focus": "We’re planning technology consulting, software and automation services, IT infrastructure, embedded prototypes, AI integration and in-house hosting."
+  },
+  "achievements": [
+    "46 earlier regression checks passed",
+    "244 historical events synchronized"
+  ],
+  "assets": {
+    "resume": "/Emmanuel-Jean.pdf",
+    "preview": "/preview.png"
+  },
+  "pillars": [
+    [
+      "Embedded engineering",
+      "On SHIELD, I worked with a team to bring physical sensor events into a local monitoring interface.",
+      "shield"
+    ],
+    [
+      "Software & automation",
+      "Repeated scheduling tasks at work inspired a Python prototype that connects spreadsheets and browser actions.",
+      "recruitment"
+    ],
+    [
+      "Security & infrastructure",
+      "My fraud analysis background informs how I document suspicious activity in network traffic.",
+      "phishing"
+    ],
+    [
+      "Leadership & enterprise",
+      "I coordinated design reviews and fabrication for a chess pawn, then brought that planning mindset to JH Tech House.",
+      "pawn"
+    ]
+  ],
+  "ideas": [
+    [
+      "Physical heat monitor",
+      "Connect a sensor to a microcontroller and compare a short temperature spike with sustained heat.",
+      "monitor"
+    ],
+    [
+      "Club handover checklist",
+      "Track account ownership and recovery updates when student officers change, without storing passwords.",
+      ""
+    ]
+  ]
+}

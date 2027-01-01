@@ -1,0 +1,658 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState, useRef, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import {
+  Cpu,
+  Terminal,
+  Sun,
+  Menu,
+  BriefcaseBusiness,
+  ArrowUpRight,
+  Download,
+  Rotate3D,
+  Orbit,
+  Search,
+  Network,
+  ShieldCheck,
+  CodeXml,
+  Layers,
+  Workflow,
+} from "lucide-react";
+import { motion } from "framer-motion";
+import data, { project, path, sections, parts } from "./data";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+const Scene = dynamic(() => import("./scene"), {
+  ssr: false,
+  loading: () => <span role="status">Preparing scene…</span>,
+});
+const subscribe = (fn: () => void) => {
+  window.addEventListener("preferences", fn);
+  return () => window.removeEventListener("preferences", fn);
+};
+const usePro = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => document.body.classList.contains("pro"),
+    () => false,
+  );
+function toggle(key: string) {
+  const on = document.body.classList.toggle(key);
+  window.dispatchEvent(new Event("preferences"));
+  try {
+    localStorage.setItem(key, String(on));
+  } catch {}
+}
+export function Header() {
+  const [open, set] = useState(false),
+    [active, select] = useState("home"),
+    [reply, print] = useState("Try help or projects");
+  const dialog = useRef<HTMLDialogElement>(null),
+    pro = usePro();
+  useEffect(() => {
+    try {
+      for (const k of ["light", "pro"])
+        document.body.classList.toggle(k, localStorage.getItem(k) === "true");
+    } catch {}
+    window.dispatchEvent(new Event("preferences"));
+    const els = Array.from(document.querySelectorAll("main>section[id]"));
+    function scroll() {
+      select(
+        els.filter((e) => e.getBoundingClientRect().top < 175).at(-1)?.id ||
+          "home",
+      );
+    }
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      if (
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        !document.body.classList.contains("pro")
+      )
+        gsap.to(".progress", {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { scrub: true, start: 0, end: "max" },
+        });
+    });
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      ctx.revert();
+    };
+  }, []);
+  return (
+    <header>
+      <div className="wrap bar">
+        <Link href="/#home" className="logo" aria-label="Emmanuel Jean home">
+          <Cpu /> EJ<span>.</span>
+        </Link>
+        <nav
+          className={open ? "show" : ""}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") set(false);
+          }}
+        >
+          {sections.map((n) => (
+            <a
+              key={n}
+              onClick={() => set(false)}
+              aria-current={active === n.toLowerCase() ? "location" : undefined}
+              href={"/#" + n.toLowerCase()}
+            >
+              {n}
+            </a>
+          ))}
+        </nav>
+        <div className="controls">
+          <button
+            aria-label="Toggle light theme"
+            onClick={() => toggle("light")}
+          >
+            <Sun />
+          </button>
+          <button
+            aria-label="Open terminal"
+            onClick={() => dialog.current?.showModal()}
+          >
+            <Terminal />
+          </button>
+          <button
+            className="mode"
+            aria-pressed={pro}
+            onClick={() => toggle("pro")}
+          >
+            <BriefcaseBusiness />
+            {pro ? "Immersive" : "Professional"}
+            <span> view</span>
+          </button>
+          <button
+            className="menu"
+            aria-label="Menu"
+            aria-expanded={open}
+            onClick={() => set(!open)}
+          >
+            <Menu />
+          </button>
+        </div>
+      </div>
+      <div className="progress" />
+      <dialog ref={dialog} aria-label="Portfolio terminal">
+        <button className="float-right" onClick={() => dialog.current?.close()}>
+          Close
+        </button>
+        <small>EJ / Terminal</small>
+        <pre aria-live="polite">{reply}</pre>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const el = e.currentTarget.elements.namedItem(
+              "cmd",
+            ) as HTMLInputElement;
+            const cmd = el.value.trim().toLowerCase();
+            el.value = "";
+            const p = project(cmd);
+            if (cmd === "clear") print("");
+            else if (cmd === "github") print(data.social.github);
+            else if (cmd === "help")
+              print(sections.join(" · ") + " · github · clear · archive");
+            else if (cmd === "archive")
+              print(data.projects.map((p) => p.id).join(" · "));
+            else if (p || sections.some((x) => x.toLowerCase() === cmd)) {
+              dialog.current?.close();
+              location.assign(p ? path(p.id) : "/#" + cmd);
+            } else print("Unknown command. Try help.");
+          }}
+        >
+          <input
+            name="cmd"
+            aria-label="Command"
+            placeholder="> help"
+            maxLength={60}
+          />
+        </form>
+        <a href={data.social.github}>GitHub ↗</a>
+      </dialog>
+    </header>
+  );
+}
+export function Hero() {
+  const [explode, set] = useState(false),
+    pro = usePro();
+  return pro ? (
+    <article>
+      <small>Professional summary</small>
+      <p>{data.profile.bio}</p>
+      <a href="#skills">Review qualifications ↓</a>
+    </article>
+  ) : (
+    <figure className="heroScene immersive">
+      <Scene mode="chip" exploded={explode} />
+      <figcaption>
+        <span>FIG. 01 &nbsp; / &nbsp; EJ–01</span>
+        <button onClick={() => set(!explode)}>
+          <Layers />
+          {explode ? "Assemble" : "Separate layers"}
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
+export function Pillars() {
+  const [i, choose] = useState(0);
+  return (
+    <article className="pillars">
+      <div className="avatar" aria-label="Portrait placeholder">
+        EJ
+      </div>
+      <div className="actions">
+        {data.pillars.map(([name], j) => (
+          <button key={name} aria-pressed={i === j} onClick={() => choose(j)}>
+            <span aria-hidden="true">0{j + 1}</span>
+            {name}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{data.pillars[i][1]}</p>
+      <a href={path(data.pillars[i][2])}>Related work ↗</a>
+    </article>
+  );
+}
+function Nearby({ children }: { children: React.ReactNode }) {
+  const el = useRef<HTMLDivElement>(null),
+    [on, set] = useState(false);
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => set(e.isIntersecting), {
+      rootMargin: "160px",
+    });
+    obs.observe(el.current!);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div className="world" ref={el}>
+      {on && children}
+    </div>
+  );
+}
+export function Skills() {
+  const [i, set] = useState(2),
+    [q, search] = useState(""),
+    [list, view] = useState(false),
+    [selected, pick] = useState("ESP32"),
+    pro = usePro();
+  const groups = data.skills,
+    group = groups[i];
+  function choose(n: number) {
+    set(n);
+    pick(groups[n].items[0]);
+    search("");
+  }
+  const matches = data.projects.filter((p) =>
+    p.tech.some((t) => t.toLowerCase() === selected.toLowerCase()),
+  );
+  return pro ? (
+    <div className="pair">
+      {groups.map((g) => (
+        <article key={g.name}>
+          <h3>{g.name}</h3>
+          <p>{g.application}</p>
+          <b>{g.items.slice(0, 8).join(" · ")}</b>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <>
+      <div className="actions">
+        {groups.map((g, n) => (
+          <button
+            key={g.name}
+            aria-pressed={n === i && !q}
+            onClick={() => choose(n)}
+          >
+            {g.name}
+          </button>
+        ))}
+      </div>
+      <div className="search">
+        <Search />
+        <input
+          aria-label="Search skills"
+          value={q}
+          placeholder="Find a skill or technology"
+          onChange={(e) => search(e.target.value)}
+        />
+        {!pro && (
+          <button onClick={() => view(!list)}>
+            {list ? "3D view" : "List view"}
+          </button>
+        )}
+      </div>
+      <div className={list || pro ? "" : "pair"}>
+        {!list && !pro && (
+          <Nearby>
+            <Scene mode="network" selected={i} choose={choose} />
+          </Nearby>
+        )}
+        <article>
+          <small>{q ? "Search results" : group.name}</small>
+          <div className="actions">
+            {groups.flatMap((g, n) =>
+              g.items
+                .filter((t) =>
+                  q
+                    ? t.toLowerCase().includes(q.toLowerCase())
+                    : list || pro || n === i,
+                )
+                .map((t) => (
+                  <button
+                    aria-pressed={t === selected}
+                    key={n + t}
+                    onClick={() => {
+                      set(n);
+                      pick(t);
+                      search("");
+                    }}
+                  >
+                    {t}
+                  </button>
+                )),
+            )}
+          </div>
+          {q &&
+            !groups.some((g) =>
+              g.items.some((t) => t.toLowerCase().includes(q.toLowerCase())),
+            ) && <p>No matches. Try Python or GPIO.</p>}
+          <h3>{selected}</h3>
+          <p>{group.application}</p>
+          <small>
+            {matches.length
+              ? "Projects using this skill"
+              : "Related work in this area"}
+          </small>
+          {(matches.length ? matches : group.links.map(project)).map((p) => (
+            <a key={p.id} className="line" href={path(p.id)}>
+              {p.title} ↗
+            </a>
+          ))}
+        </article>
+      </div>
+    </>
+  );
+}
+const icons = [Cpu, Network, CodeXml, Workflow, Layers, Orbit, ShieldCheck];
+export function Gallery() {
+  const [query, search] = useState(""),
+    [list, view] = useState(false),
+    [featured, only] = useState(true),
+    [filters, set] = useState(["", "", ""]),
+    pro = usePro();
+  const items = data.projects.filter(
+    (p) =>
+      (!featured || p.featured) &&
+      [p.title, p.summary, ...p.tech]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()) &&
+      (!filters[0] || filters[0] === p.category) &&
+      (!filters[1] || p.tech.includes(filters[1])) &&
+      (!filters[2] || p.status === filters[2]),
+  );
+  return (
+    <>
+      <div className="actions">
+        <button
+          aria-pressed={featured}
+          onClick={() => {
+            only(true);
+            set(["", "", ""]);
+            search("");
+          }}
+        >
+          Featured
+        </button>
+        <button
+          aria-pressed={!featured}
+          onClick={() => {
+            only(false);
+            set(["", "", ""]);
+            search("");
+          }}
+        >
+          All projects
+        </button>
+        <span role="status">{items.length} results</span>
+        {!pro && (
+          <button onClick={() => view(!list)}>
+            {list ? "Grid" : "List"} view
+          </button>
+        )}
+      </div>
+      <div className="search">
+        <Search />
+        <input
+          placeholder="Search all projects"
+          aria-label="Search projects"
+          value={query}
+          onChange={(e) => {
+            only(false);
+            search(e.target.value);
+          }}
+        />
+        {["Category", "Technology", "Status"].map((name, n) => (
+          <select
+            key={name}
+            aria-label={name}
+            value={filters[n]}
+            onChange={(e) => {
+              only(false);
+              set(filters.map((v, j) => (n === j ? e.target.value : v)));
+            }}
+          >
+            <option value="">{name}</option>
+            {[
+              ...new Set(
+                data.projects.flatMap(
+                  (p) => [[p.category], p.tech, [p.status]][n],
+                ),
+              ),
+            ]
+              .sort()
+              .map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+          </select>
+        ))}
+      </div>
+      {!items.length && (
+        <p>No matching projects. Select All projects to reset.</p>
+      )}
+      <div className={list || pro ? "rows" : "cards"}>
+        {items.map((p) => {
+          const Icon =
+            icons[
+              [
+                "Hardware",
+                "Infrastructure",
+                "Software",
+                "Automation",
+                "Digital logic",
+                "Design",
+                "Security",
+              ].indexOf(p.category)
+            ] || Orbit;
+          return (
+            <motion.a
+              key={p.id}
+              className="card"
+              href={path(p.id)}
+              whileHover={pro ? {} : { rotateX: 2, y: -3 }}
+            >
+              <Icon />
+              <small>
+                {p.category} / {p.status}
+              </small>
+              <h3>
+                {p.title} <ArrowUpRight />
+              </h3>
+              <p>{p.summary}</p>
+              <b>{p.tech.slice(0, 4).join(" · ")}</b>
+            </motion.a>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+export function Security() {
+  const [i, set] = useState(0);
+  const steps = [
+    [
+      "Mail gateway",
+      "Review an unusual sender in a synthetic message.",
+      "phishing",
+    ],
+    [
+      "Network sensor",
+      "Compare a Snort alert with the traffic timeline.",
+      "snort",
+    ],
+    ["Linux host", "Correlate file changes with the process log.", "audit"],
+    ["Log review", "Check the same time window in Splunk.", "splunk"],
+    [
+      "Response team",
+      "Document the evidence and escalate for review.",
+      "csirt",
+    ],
+  ];
+  return (
+    <article>
+      <small>Synthetic events · No live network</small>
+      <div className="actions path">
+        {steps.map(([title], j) => (
+          <button aria-pressed={i === j} key={title} onClick={() => set(j)}>
+            {"09:0" + j} / {title}
+          </button>
+        ))}
+      </div>
+      <p>{steps[i][1]}</p>
+      <a href={path(steps[i][2])}>View exercise ↗</a>
+    </article>
+  );
+}
+export function Contact({ form = false }: { form?: boolean }) {
+  const [notice, set] = useState("");
+  return (
+    <>
+      <small>Contact / {data.profile.region}</small>
+      <h2>Let’s build together.</h2>
+      <p>
+        Interested in embedded systems, automation or a collaboration? Reach me
+        on LinkedIn.
+      </p>
+      <div className="actions">
+        <a className="primary" href={form ? data.social.linkedin : "/contact"}>
+          {form ? "LinkedIn" : "Contact me"} <ArrowUpRight />
+        </a>
+        <a href={data.social.github}>GitHub ↗</a>
+        <a href={data.assets.resume} download>
+          <Download /> Résumé
+        </a>
+      </div>
+      {form && (
+        <article>
+          <h3>Draft a LinkedIn message</h3>
+          <p>
+            Copy your draft and paste it into LinkedIn. Nothing is sent or
+            stored here.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const field = e.currentTarget.elements.namedItem(
+                "message",
+              ) as HTMLTextAreaElement;
+              try {
+                await navigator.clipboard.writeText(field.value);
+                set("Copied. Open LinkedIn to send.");
+              } catch {
+                field.select();
+                set("Select Copy, then open LinkedIn.");
+              }
+            }}
+          >
+            <textarea
+              required
+              name="message"
+              aria-label="Message"
+              maxLength={1500}
+              placeholder="Hi Emmanuel, I’d like to discuss…"
+            />
+            <button>Copy message</button>
+            <p role="status">{notice}</p>
+          </form>
+        </article>
+      )}
+    </>
+  );
+}
+export function Shield() {
+  const [index, select] = useState(0),
+    [exploded, explode] = useState(false),
+    [logical, view] = useState(false),
+    [stage, advance] = useState(0),
+    pro = usePro();
+  const steps = [
+    "Ready · Camera idle",
+    "ESP32 · Motion detected",
+    "Local Wi-Fi · Telemetry received",
+    "Pi 5 · Event recorded",
+    "Camera · Frame captured",
+    "Dashboard · Motion alert visible",
+  ];
+  return (
+    <article>
+      <small>Interactive simulation · Conceptual layout</small>
+      <div className="actions">
+        <button onClick={() => view(!logical)}>
+          {logical ? "Hardware" : "Architecture"}
+        </button>
+        {!logical && !pro && (
+          <button onClick={() => explode(!exploded)}>
+            {exploded ? "Assemble" : "Explode"}
+          </button>
+        )}
+      </div>
+      {logical || pro ? (
+        <div className="path actions">
+          {[3, 0, 9, 1, 2, 10, 11].map((n) => (
+            <button
+              key={n}
+              aria-pressed={index === n}
+              onClick={() => select(n)}
+            >
+              {parts[n][0]}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="world">
+            <Scene
+              mode="shield"
+              selected={index}
+              choose={select}
+              exploded={exploded}
+            />
+          </div>
+          <small>
+            <Rotate3D /> Drag to rotate · Pinch or scroll to zoom
+          </small>
+        </>
+      )}
+      <div className="actions">
+        {parts.map(([name], n) => (
+          <button
+            key={name}
+            aria-pressed={index === n}
+            onClick={() => select(n)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <p>{parts[index][1]}</p>
+      <div className="telemetry">
+        <span>
+          ESP32 <b>{stage ? "Motion" : "Idle"}</b>
+        </span>
+        <span>
+          Pi 5 <b>{stage >= 3 ? "1 event" : "Waiting"}</b>
+        </span>
+        <span>
+          Camera <b>{stage >= 4 ? "Frame 01" : "Idle"}</b>
+        </span>
+        <span>
+          Clients <b>{stage === 5 ? "Alert" : "Standby"}</b>
+        </span>
+      </div>
+      <div className="actions">
+        <button
+          className="primary"
+          onClick={() => {
+            const n = (stage + 1) % steps.length;
+            advance(n);
+            select([0, 0, 9, 1, 2, 10][n]);
+          }}
+        >
+          {stage === 0
+            ? "Simulate motion"
+            : stage === 5
+              ? "Reset"
+              : "Next step"}
+        </button>
+        <output>{steps[stage]}</output>
+      </div>
+    </article>
+  );
+}

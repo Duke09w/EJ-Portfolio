@@ -1,0 +1,109 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import data, { logic, path, project } from "../../data";
+import { Shield, Security } from "../../ui";
+import Lab, { Heat } from "../../lab";
+type Route = { params: Promise<{ id: string }> };
+export function generateStaticParams() {
+  return data.projects.map(({ id }) => ({ id }));
+}
+export async function generateMetadata({ params }: Route) {
+  const p = project((await params).id);
+  if (!p) notFound();
+  return {
+    title: p.title,
+    description: p.summary,
+    openGraph: {
+      title: p.title,
+      description: p.summary,
+      images: [data.assets.preview],
+    },
+  };
+}
+export default async function Detail({ params }: Route) {
+  const { id } = await params,
+    p = project(id);
+  if (!p) notFound();
+  const score = (other: typeof p) =>
+    other.tech.filter((t) => p.tech.includes(t)).length * 2 +
+    Number(p.category === other.category);
+  const related = data.projects
+    .filter((o) => o.id !== id && score(o))
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 3);
+  return (
+    <main className="wrap detail" id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: p.title,
+            description: p.summary,
+            author: { "@type": "Person", name: data.profile.name },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Link href="/#projects">← Projects</Link>
+      <small>
+        {p.category} / {p.status}
+      </small>
+      <h1>{p.title}</h1>
+      {p.period && <b>{p.period}</b>}
+      <p>{p.summary}</p>
+      <div className="actions">
+        {p.tech.map((t) => (
+          <b className="tag" key={t}>
+            {t}
+          </b>
+        ))}
+      </div>
+      {id === "shield" && <Shield />}
+      {logic.includes(id) && <Lab id={id} />}
+      {id === "monitor" && <Heat />}
+      {p.category === "Security" && <Security />}
+      <div className="pair">
+        <article>
+          <h3>How it works</h3>
+          <p>{p.architecture}</p>
+        </article>
+        <article>
+          <h3>Results & scope</h3>
+          <p>{p.result}</p>
+        </article>
+      </div>
+      {p.contribution && (
+        <>
+          <h3>My contribution</h3>
+          <p>{p.contribution}</p>
+        </>
+      )}
+      {p.challenge && (
+        <>
+          <h3>Engineering challenge</h3>
+          <p>{p.challenge}</p>
+        </>
+      )}
+      {p.next && (
+        <>
+          <h3>Next steps</h3>
+          <p>{p.next}</p>
+        </>
+      )}
+      {id === "portfolio" && (
+        <a href={data.social.github + "/EJ-Portfolio"}>Source on GitHub ↗</a>
+      )}
+      {!!related.length && (
+        <section>
+          <h3>Related projects</h3>
+          {related.map((r) => (
+            <a className="line" key={r.id} href={path(r.id)}>
+              {r.title} ↗
+            </a>
+          ))}
+        </section>
+      )}
+    </main>
+  );
+}
