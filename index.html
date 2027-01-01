@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emmanuel Dukens Jean — Computer Engineering Portfolio</title>
-<meta name="description" content="Emmanuel Dukens Jean, computer engineering student at Florida Atlantic University. Explore my education, projects and engineering interests.">
+<title>Emmanuel Jean — Computer Engineering Portfolio</title>
+<meta name="description" content="Emmanuel Jean, computer engineering student at Florida Atlantic University. Explore my education, projects and engineering interests.">
 <style>
 *{box-sizing:border-box}html{background:#fffdf8;color:#253f40;font:17px Arial,sans-serif;--blue:#137064}
 body{margin:auto;width:min(88%,1180px)}header,nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -77,21 +77,34 @@ h3{line-height:1.1}
 .row{display:grid;grid-template-columns:35% 1fr;gap:5%;padding:24px 0;border-top:1px solid #d2ddd6}
 .row h3{font-size:26px;margin:6px 0}
 .row p{margin:0;max-width:660px}
-details{border-bottom:1px solid #cddbd3;padding:20px 0}
-summary{cursor:pointer;color:#185c52;font-weight:bold;line-height:1.5}
-ul{padding:0;list-style:none;columns:2;column-gap:36px}
-li{break-inside:avoid;padding:8px 0;line-height:1.5;font-size:15px}
-code{display:inline-block;min-width:100px;color:#146154}
-#about .grid{margin-bottom:22px}
+.filters,.bits{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.filters{margin-bottom:26px}
+button{font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:#175d54;background:#fff;border:1px solid #aacbc0;border-radius:30px;min-height:44px;padding:10px 18px}
+button:hover{border-color:#137064}
+button[aria-pressed=true]{color:white;background:#136858;border-color:#136858}
+:focus-visible{outline:3px solid #975208;outline-offset:4px}
+#count{color:#46615e;font-size:14px;margin-left:auto}
+.bits button{font-family:monospace;font-size:18px;border-radius:9px}
+.bits b{min-width:24px}
+.bits output{font-size:16px}
+.logic{margin-top:24px;border-top:1px solid #c9c2de;padding-top:20px}
+.logic p{font-size:15px;margin:6px 0}
+#comparison{display:block;font-size:19px;font-weight:bold;color:#185c52}
+#work .grid{align-items:start}
+#work article:only-child{grid-column:1/-1}
+#work article:has(.logic){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+#work [hidden],.filters[hidden]{display:none!important}
+.logic{margin:0;padding:18px 24px;background:#ffffffaa;border:0;border-radius:14px}
+@media(max-width:760px){#work article:has(.logic){grid-template-columns:1fr;gap:20px}.links{flex-wrap:wrap;gap:14px}.button{padding:14px}.filters button{font-size:14px;padding:10px 14px}.logic{padding:14px}.bits{gap:6px}.bits button{padding:8px 12px}#count{margin:0;width:100%}}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:10px}ul{columns:1}h1{font-size:15vw}nav{gap:10px}}
 @media(max-width:380px){nav a{font-size:12px}nav{gap:4px}}
 </style>
 <header><a class="logo" href="#" aria-label="Back to top">EJ<span>.</span></a><nav><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">Education</a></nav></header>
 <main>
 <div class="hero"><div><small>Computer engineering · FAU</small>
-<h1>Emmanuel<br>Dukens Jean<span>.</span></h1>
-<p>I’m a senior at Florida Atlantic University studying computer engineering with a minor in cybersecurity. I build embedded systems and write software, from a keypad-controlled door lock to a ride-sharing app in Python.</p>
-<div class="links"><a class="button" href="#work">View projects</a><a href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">LinkedIn</a></div></div>
+<h1>Emmanuel<br>Jean<span>.</span></h1>
+<p>Hi, I’m Emmanuel. I study computer engineering at Florida Atlantic University. I like building things I can test with my hands, from a keypad that opens a lock to a circuit that compares two numbers.</p>
+<div class="links"><a class="button" href="#work">Explore projects ↓</a><a href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">LinkedIn</a><a href="https://github.com/Duke09w">GitHub</a></div></div>
 <figure>
 <svg viewBox="0 0 500 440" aria-hidden="true">
 <g id="chip"><defs>
@@ -124,70 +137,37 @@ code{display:inline-block;min-width:100px;color:#146154}
 <circle cx="34" cy="34" r="5" fill="white"/>
 <text x="110" y="147" text-anchor="middle" fill="#164c48" font-family="Arial" font-size="106" font-weight="bold" letter-spacing="-8">EJ</text>
 </g></g></g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; EJ processor concept</figcaption></figure></div>
-<section id="work"><small>01 / Academic &amp; personal work</small><h2>Projects</h2><div class="grid"><article><small>Team prototype</small><h3>Embedded home security</h3><p>I co-designed a home security prototype with an ESP32 handling motion detection, keypad entry, a servo lock and alarm indicators. I connected a Raspberry Pi camera and Python backend to a local web dashboard over Wi-Fi. Testing took me from checking individual GPIO wires and keypad mappings to tracing alarm events across the network.</p><strong class="tools">ESP32 · Raspberry Pi 5 · Python · I²C</strong></article>
-<article><small>Digital systems lab</small><h3>Building blocks of a CPU</h3><p>I designed and tested a two-bit comparator, a six-bit arithmetic logic unit, a register file and other CPU components. I used Vivado to simulate the logic and tested designs on a Nexys A7 FPGA.</p><strong class="tools">VHDL · Vivado · Nexys A7</strong></article>
-<article><small>Software design</small><h3>SwiftRide</h3><p>I built a ride-sharing application that manages riders and drivers, assigns rides and calculates fares. I used abstract classes and inheritance to share behavior across ride tiers and exception handling to manage errors.</p><strong class="tools">Python · Object-oriented design · UML</strong></article>
-<article><small>Team lead</small><h3>From calculus to a chess pawn</h3><p>I led a team through the design and fabrication of a chess pawn. I modeled its profile with mathematical functions, used integration to calculate volume and translated the geometry into a 3D model. I coordinated design reviews, dimension checks and print testing.</p><strong class="tools">Integral calculus · CAD · 3D printing</strong></article>
-<article><small>Security analysis</small><h3>Tracing a phishing email</h3><p>I examined captured network traffic in Wireshark, filtered for SMTP and inspected message contents and sender information. I documented the evidence that pointed to a phishing attempt.</p><strong class="tools">Wireshark · SMTP · Packet captures</strong></article>
-<article><small>Personal lab · In development</small><h3>Linux networking lab</h3><p>I deployed an Ubuntu virtual machine in VMware to practice managing users, permissions, packages and services. I’m expanding the lab with a dedicated router to test addressing, DHCP and firewall settings.</p><strong class="tools">Ubuntu · VMware · TCP/IP</strong></article>
-<article><small>Automation prototype</small><h3>Interview scheduling</h3><p>I built a prototype that reads interview schedules from spreadsheets and uses browser automation to help track applicants. The goal is to cut down on repetitive data entry during recruitment.</p><strong class="tools">Python · Playwright · Spreadsheets</strong></article>
-<article><small>Web development</small><h3>Event, gallery and service sites</h3><p>I created an event website, a portfolio gallery and a barbershop site. Each needed a different structure, from leading with event details to organizing images for browsing and making services easy to find.</p><strong class="tools">HTML · CSS · Web design</strong></article>
-<article><small>Personal site</small><h3>Engineering portfolio</h3><p>This site uses a layered SVG illustration to show how a processor fits together. Its assembly animation respects reduced-motion preferences. The heat-alert demo below lets visitors experiment with timing and sensor thresholds.</p><strong class="tools">SVG · CSS · JavaScript</strong></article>
+<section id="work"><small>01 / Academic &amp; personal work</small><h2>Projects</h2>
+<div class="filters" role="group" aria-label="Filter projects" hidden>
+<button aria-pressed="true">All</button><button aria-pressed="false">Hardware</button><button aria-pressed="false">Software</button><button aria-pressed="false">Security</button><button aria-pressed="false">Design</button>
+<span id="count" role="status"></span></div>
+<div class="grid"><article data-topics="Hardware Security"><small>Team prototype</small><h3>Embedded home security</h3><p>I co-designed a home security prototype with an ESP32 handling motion detection, keypad entry, a servo lock and alarm indicators. I connected a Raspberry Pi camera and Python backend to a local web dashboard over Wi-Fi. Testing took me from checking individual GPIO wires and keypad mappings to tracing alarm events across the network.</p><strong class="tools">ESP32 · Raspberry Pi 5 · Python · I²C</strong></article>
+<article data-topics="Hardware"><div><small>Digital systems lab</small><h3>Building blocks of a CPU</h3><p>I designed and tested a two-bit comparator, a six-bit arithmetic logic unit, a register file and other CPU components. I used Vivado to simulate the logic and tested designs on a Nexys A7 FPGA.</p><strong class="tools">VHDL · Vivado · Nexys A7</strong></div>
+<div class="logic" hidden><small>Try a two-bit comparator</small><p>Tap a bit to change its value. The left bit adds 2 and the right adds 1.</p>
+<div class="bits"><b>A</b><button aria-label="A, twos bit" aria-pressed="true">1</button><button aria-label="A, ones bit" aria-pressed="false">0</button><output></output></div>
+<div class="bits"><b>B</b><button aria-label="B, twos bit" aria-pressed="false">0</button><button aria-label="B, ones bit" aria-pressed="true">1</button><output></output></div>
+<output id="comparison"></output></div></article>
+<article data-topics="Software"><small>Software design</small><h3>SwiftRide</h3><p>I built a ride-sharing application that manages riders and drivers, assigns rides and calculates fares. I used abstract classes and inheritance to share behavior across ride tiers and exception handling to manage errors.</p><strong class="tools">Python · Object-oriented design · UML</strong></article>
+<article data-topics="Design"><small>Team lead</small><h3>From calculus to a chess pawn</h3><p>I led a team through the design and fabrication of a chess pawn. I modeled its profile with mathematical functions, used integration to calculate volume and translated the geometry into a 3D model. I coordinated design reviews, dimension checks and print testing.</p><strong class="tools">Integral calculus · CAD · 3D printing</strong></article>
+<article data-topics="Security"><small>Security analysis</small><h3>Tracing a phishing email</h3><p>I examined captured network traffic in Wireshark, filtered for SMTP and inspected message contents and sender information. I documented the evidence that pointed to a phishing attempt.</p><strong class="tools">Wireshark · SMTP · Packet captures</strong></article>
+<article data-topics="Security"><small>Personal lab · In development</small><h3>Linux networking lab</h3><p>I deployed an Ubuntu virtual machine in VMware to practice managing users, permissions, packages and services. I’m expanding the lab with a dedicated router to test addressing, DHCP and firewall settings.</p><strong class="tools">Ubuntu · VMware · TCP/IP</strong></article>
+<article data-topics="Software"><small>Automation prototype</small><h3>Interview scheduling</h3><p>I built a prototype that reads interview schedules from spreadsheets and uses browser automation to help track applicants. The goal is to cut down on repetitive data entry during recruitment.</p><strong class="tools">Python · Playwright · Spreadsheets</strong></article>
+<article data-topics="Software Design"><small>Web development</small><h3>Event, gallery and service sites</h3><p>I created an event website, a portfolio gallery and a barbershop site. Each needed a different structure, from leading with event details to organizing images for browsing and making services easy to find.</p><strong class="tools">HTML · CSS · Web design</strong></article>
+<article data-topics="Software Design"><small>Personal site</small><h3>Engineering portfolio</h3><p>This site uses a layered SVG illustration to show how a processor fits together. Its assembly animation respects reduced-motion preferences. The heat-alert demo below lets visitors experiment with timing and sensor thresholds.</p><strong class="tools">SVG · CSS · JavaScript</strong></article>
 </div></section><section id="skills"><small>02 / Background</small><h2>Skills</h2><div class="row"><div><small>Software</small><h3>Programming</h3></div><p>C++, Python, C#, HTML and CSS. Object-oriented design, data structures, debugging, Git and Linux.</p></div>
 <div class="row"><div><small>Hardware</small><h3>Embedded &amp; digital systems</h3></div><p>ESP32, Raspberry Pi 5, Arduino IDE, GPIO, I²C, sensors, actuators and breadboard prototyping. FPGA design and simulation with VHDL and Vivado.</p></div>
 <div class="row"><div><small>IT &amp; security</small><h3>Networks and access</h3></div><p>TCP/IP, DNS, DHCP, Wi-Fi, firewall fundamentals, Active Directory, Microsoft 365, packet analysis and fraud investigation.</p></div>
 <div class="row"><div><small>Communication</small><h3>Languages</h3></div><p>Fluent in English, French and Haitian Creole.</p></div>
-</section><section id="experience"><small>03 / Background</small><h2>Experience</h2><div class="row"><div><small>Oct 2023 – Present</small><h3>Site Administrator</h3></div><p>At FleetLogix / Enterprise at Fort Lauderdale–Hollywood International Airport, I support a workforce of over 100 employees. I manage onboarding and personnel changes in Paycor, prepare workforce reports and coordinate background screenings and TSA credentialing.</p></div>
-<div class="row"><div><small>Jan – Oct 2023</small><h3>Fraud Analyst</h3></div><p>At Teleperformance supporting Bank of America, I investigated suspicious activity, documented signs of phishing and account takeover, and escalated potential fraud while protecting customer information.</p></div>
-<div class="row"><div><small>Skytek Solutions</small><h3>IT Intern</h3></div><p>I configured workstations, printers and Microsoft 365 accounts, managed access in Active Directory and helped with firewall configuration. I resolved support tickets and escalated complex issues to senior technicians.</p></div>
-<div class="row"><div><small>Nov 2019 – Jul 2021</small><h3>Office Assistant</h3></div><p>At Lion’s Air Conditioning, I maintained records, prepared reports and coordinated communication with customers and vendors.</p></div>
-<div class="row"><div><small>JH Tech House</small><h3>Co-founder</h3></div><p>I met Tawhidul Hakim on a computer engineering project at FAU. We kept working together after the assignment ended and co-founded JH Tech House.</p></div>
-</section><section id="about"><small>04 / Academic background</small><h2>Education &amp; coursework</h2>
-<div class="grid"><article><small>Florida Atlantic University · In progress</small><h3>B.S. in Computer Engineering</h3><p>Minor in Cybersecurity · College of Engineering and Computer Science</p></article>
-<article><small>Broward College · December 2023</small><h3>Associate in Arts</h3><p>I started with C++ and discrete mathematics at Broward before transferring to FAU to study computer engineering.</p></article></div><details open><summary>Spring 2027 · Registered</summary><ul><li><code>CDA 4323</code> Hardware Security</li>
-<li><code>CEN 4010</code> Principles of Software Engineering</li>
-<li><code>CNT 4007</code> Communication Networks</li>
-<li><code>EGN 4950C</code> Engineering Design I</li>
-</ul></details><details><summary>FAU · Computing and engineering</summary><ul><li><code>CDA 3203</code> Computer Logic Design</li>
-<li><code>COP 3014</code> Programming II</li>
-<li><code>COP 3035C</code> Introduction to Programming in Python</li>
-<li><code>COT 2000C</code> Foundations of Computing</li>
-<li><code>CEN 3062C</code> Introduction to Software Design</li>
-<li><code>COP 3275C</code> Systems Programming with C++</li>
-<li><code>COP 3530C</code> Data Structures and Algorithm Analysis</li>
-<li><code>COP 3834</code> Introduction to Web Programming</li>
-<li><code>EEL 3502</code> Signals and Digital Filter Design</li>
-<li><code>CDA 4102</code> Computer Architecture</li>
-<li><code>CDA 4240C</code> Design of Digital Systems and Lab</li>
-<li><code>CAP 4773</code> Introduction to Data Science and Analytics</li>
-<li><code>CDA 4630</code> Introduction to Embedded Systems Design</li>
-<li><code>CNT 4403</code> Foundations of Cybersecurity</li>
-<li><code>COP 4610</code> Computer Operating Systems</li>
-</ul></details><details><summary>FAU · Mathematics and physics</summary><ul><li><code>MAC 2312</code> Calculus and Analytic Geometry II</li>
-<li><code>MAC 2313</code> Calculus and Analytic Geometry III</li>
-<li><code>PHY 2049</code> General Physics II</li>
-<li><code>PHY 2049L</code> General Physics Lab II</li>
-<li><code>MAP 3305</code> Engineering Mathematics I</li>
-<li><code>STA 4821</code> Stochastic Models for Computer Science</li>
-</ul></details><details><summary>Broward · Engineering, math and science</summary><ul><li><code>COP 1334C</code> Introduction to C++</li>
-<li><code>EGS 1001</code> Introduction to Engineering</li>
-<li><code>MAC 1105C</code> College Algebra</li>
-<li><code>MAC 1147</code> Precalculus and Trigonometry</li>
-<li><code>MAC 2311</code> Calculus and Analytic Geometry I</li>
-<li><code>MAD 2104</code> Discrete Mathematics</li>
-<li><code>CHM 1045</code> General Chemistry I</li>
-<li><code>CHM 1045L</code> General Chemistry Lab I</li>
-<li><code>PHY 2048</code> General Physics with Calculus I</li>
-<li><code>PHY 2048L</code> Physics with Calculus Lab I</li>
-</ul></details><details><summary>Broward · Communication and general education</summary><ul><li><code>ENC 1101</code> Composition I</li>
-<li><code>ENC 1102</code> Composition II</li>
-<li><code>SPC 1608</code> Public Speaking</li>
-<li><code>MUL 2010</code> Music Appreciation</li>
-<li><code>ARH 2000</code> Art Appreciation</li>
-<li><code>POS 2041</code> National Government</li>
-<li><code>HLP 1081C</code> Total Wellness</li>
-<li><code>PSY 2012</code> General Psychology</li>
-</ul></details></section><section id="ideas"><small>05 / Looking ahead</small><h2>Prospective projects</h2>
+</section><section id="experience"><small>03 / Beyond the classroom</small><h2>Experience</h2>
+<div class="row"><div><small>JH Tech House</small><h3>Co-founder</h3></div><p>A class project at FAU turned into a partnership. My teammate and I kept building together and started JH Tech House to help people solve everyday hardware and software problems.</p></div>
+<div class="row"><div><small>FleetLogix</small><h3>Site administrator</h3></div><p>I support a team of over 100 employees, coordinate onboarding and prepare workforce reports. Repetitive scheduling tasks inspired my interview automation prototype.</p></div>
+<div class="row"><div><small>Teleperformance</small><h3>Fraud analyst</h3></div><p>I investigated unusual account activity, documented warning signs of phishing and escalated suspected fraud.</p></div>
+<div class="row"><div><small>Skytek Solutions</small><h3>IT intern</h3></div><p>I set up workstations, managed access permissions and helped users troubleshoot problems with their devices and accounts.</p></div>
+</section>
+<section id="about"><small>04 / Academic background</small><h2>Education</h2>
+<div class="grid"><article><small>Florida Atlantic University</small><h3>B.S. in Computer Engineering</h3><p>I’m pursuing a cybersecurity minor alongside my degree. My studies connect embedded systems and computer architecture with software design, networking and security.</p></article>
+<article><small>Broward College</small><h3>Associate in Arts</h3><p>I earned my associate degree at Broward, where I started programming in C++ and built a foundation in mathematics and physics before transferring to FAU.</p></article></div></section>
+<section id="ideas"><small>05 / Looking ahead</small><h2>Prospective projects</h2>
 <div class="grid"><article><small>Embedded systems</small><h3>Physical heat monitor</h3><p>I’d like to connect a temperature sensor to a microcontroller and test the simulation’s timing rule with real readings. My first test would compare a brief blast of warm air with a sustained rise in room temperature.</p></article>
 <article><small>Campus software</small><h3>Student club handover</h3><p>When officers graduate, who takes over the club’s shared accounts? I’d like to build a checklist that tracks the next owner, recovery updates and access removal without storing anyone’s passwords.</p></article></div><article class="project">
 <div><small>Interactive demo · Simulated data</small><h3>Workshop heat alert</h3>
@@ -201,10 +181,49 @@ code{display:inline-block;min-width:100px;color:#146154}
 <div id="signal" role="status"></div></div>
 </article></section>
 <section id="connect"><small>06 / Contact</small><h2>Let’s connect.</h2>
-<p>I’d love to hear from engineers, recruiters and fellow students about internships, collaborative projects and hands-on work with hardware and software.</p>
+<p>Have a project in mind or an internship opportunity? Tell me what you’re building. I’d love to hear from you.</p>
 <a class="button" href="https://www.linkedin.com/in/emmanuel-j-17a0a2238/">Connect on LinkedIn</a></section>
 </main><footer><strong>Emmanuel Jean</strong><a href="#">Back to top</a></footer>
 <script>
+const projects = [...document.querySelectorAll('[data-topics]')];
+const filters = document.querySelector('.filters');
+function filterProjects(active) {
+  for (const btn of filters.querySelectorAll('button')) {
+    btn.setAttribute('aria-pressed', btn === active);
+  }
+  const topic = active.textContent;
+  for (const card of projects) {
+    card.hidden = topic !== 'All' && !card.dataset.topics.split(' ').includes(topic);
+  }
+  document.querySelector('#count').textContent = projects.filter(card => !card.hidden).length + ' projects';
+}
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  if (event.target.matches('button')) filterProjects(event.target);
+});
+filterProjects(filters.querySelector('button'));
+
+const logic = document.querySelector('.logic');
+logic.hidden = false;
+function updateComparison() {
+  const [a,b] = [...logic.querySelectorAll('.bits')].map(row => {
+    const bits = [...row.querySelectorAll('button')].map(btn => btn.textContent).join('');
+    const value = parseInt(bits, 2);
+    row.querySelector('output').textContent = '= ' + value;
+    return value;
+  });
+  document.querySelector('#comparison').textContent = a === b ? 'A = B' : a > b ? 'A > B' : 'A < B';
+}
+logic.addEventListener('click', event => {
+  const bit = event.target;
+  if (!bit.matches('button')) return;
+  const on = bit.textContent === '0';
+  bit.textContent = on ? '1' : '0';
+  bit.setAttribute('aria-pressed', on);
+  updateComparison();
+});
+updateComparison();
+
 const temp = document.querySelector('#temp');
 const time = document.querySelector('#time');
 const signal = document.querySelector('#signal');
