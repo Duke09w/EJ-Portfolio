@@ -550,25 +550,6 @@
       "context": "Employment · General experience"
     },
     {
-      "id": "jh",
-      "title": "JH Tech House",
-      "category": "Leadership",
-      "status": "Pre-launch planning",
-      "tech": [
-        "Business development",
-        "Project coordination",
-        "Workflow design"
-      ],
-      "summary": "I co-founded JH Tech House to help small teams improve how they move information between people, software and physical devices.",
-      "architecture": "We start by mapping a process with the people who use it. We identify where information gets lost, choose one step to prototype and define what the team should be able to verify.",
-      "result": "We’ve outlined our service areas and built the company website. As we prepare for launch, we’re inviting conversations about workflow automation, software, connected hardware and infrastructure.",
-      "featured": false,
-      "contribution": "I work with my co-founder on service design, technical planning and the company website. I translate the steps people follow on the job into requirements for a first prototype.",
-      "example": "For a fleet operator, a maintenance request could begin on a mobile form. A dispatcher would review the vehicle and issue, assign a technician and track the outcome. A pilot could measure how many requests arrive with missing information.",
-      "application": "A growing team might start with a single bottleneck, such as entering the same job details in three tools. We would map who owns each update, prototype one handoff and agree on how to measure errors and time spent.",
-      "context": "Collaborative · Pre-launch"
-    },
-    {
       "id": "portfolio",
       "title": "EJ Professional Portfolio",
       "category": "Software",
@@ -830,20 +811,11 @@
         "Vendor coordination",
         "Multilingual communication"
       ],
-      "links": ["pawn", "jh"],
+      "links": ["pawn"],
       "application": "I led a team through CAD reviews, printing and dimension checks, and coordinate hiring and onboarding at work."
     }
   ],
   "experience": [
-    {
-      "id": "jh",
-      "organization": "JH Tech House",
-      "role": "Co-founder",
-      "description": "JH Tech House is in pre-launch planning. I work with my co-founder on technical requirements, website prototypes and deployment options.",
-      "start": "2026-12",
-      "end": null,
-      "link": "jh"
-    },
     {
       "id": "fleet",
       "organization": "FleetLogix",
@@ -876,36 +848,6 @@
     "email": null,
     "availability": null
   },
-  "venture": {
-    "name": "JH Tech House",
-    "focus": "We’re building JH Tech House for small businesses and operations teams that have outgrown manual workarounds. Bring us a recurring task, a reporting problem or an idea for a connected device. We’ll help you identify a useful first prototype.",
-    "services": [
-      {
-        "title": "Workflow automation",
-        "body": "Connect spreadsheets, forms and scheduling tools so your team can review exceptions instead of retyping the same information.",
-        "project": "recruitment",
-        "label": "Scheduling prototype"
-      },
-      {
-        "title": "Software & data",
-        "body": "Turn scattered records into a dashboard or a custom application. For a fleet team, that could mean one place to review assignments and service costs.",
-        "project": "swiftride",
-        "label": "Dispatch simulator"
-      },
-      {
-        "title": "Connected hardware",
-        "body": "Explore a sensor, controller and dashboard together. Start with one event, such as a temperature change, and define who needs an alert.",
-        "project": "monitor",
-        "label": "Sensor monitor"
-      },
-      {
-        "title": "IT infrastructure",
-        "body": "Plan where an application runs, who can access it and how to recover it. Separate private testing from the services customers rely on.",
-        "project": "home-lab",
-        "label": "Server deployment"
-      }
-    ]
-  },
   "achievements": [
     "46 earlier regression checks passed",
     "244 historical events synchronized"
@@ -931,8 +873,8 @@
       "phishing"
     ],
     [
-      "Leadership & enterprise",
-      "I coordinated design reviews and fabrication for a chess pawn, then brought that planning mindset to JH Tech House.",
+      "Project leadership",
+      "I coordinated design reviews and fabrication for a chess pawn and checked the printed dimensions against our CAD design.",
       "pawn"
     ]
   ],

@@ -60,7 +60,10 @@ export function Header() {
     pro = usePro();
   useEffect(() => {
     try {
-      document.body.classList.toggle("pro", localStorage.getItem("pro") === "true");
+      document.body.classList.toggle(
+        "pro",
+        localStorage.getItem("pro") === "true",
+      );
     } catch {}
     window.dispatchEvent(new Event("preferences"));
     function reveal() {
@@ -641,23 +644,19 @@ export function Gallery({ archive = false }: { archive?: boolean }) {
                 className={"cover " + p.category.split(" ")[0].toLowerCase()}
                 aria-hidden="true"
                 style={
-                  [...logic, "phishing", "monitor", "shield", "jh"].includes(
-                    p.id,
-                  )
+                  [...logic, "phishing", "monitor", "shield"].includes(p.id)
                     ? {
                         backgroundImage:
                           "url(" +
                           (p.id === "shield"
                             ? "/shield-model.png"
-                            : p.id === "jh"
-                              ? "/jh.svg"
-                              : "/lab/" + p.id + ".png") +
+                            : "/lab/" + p.id + ".png") +
                           ")",
                       }
                     : undefined
                 }
               >
-                {![...logic, "phishing", "monitor", "shield", "jh"].includes(
+                {![...logic, "phishing", "monitor", "shield"].includes(
                   p.id,
                 ) && (
                   <>

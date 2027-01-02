@@ -176,7 +176,7 @@ export default async function Page() {
           <Focus />
         </div>
         {[...experience].reverse().map((e) => (
-          <details key={e.id} open={e.id === "fleet" || e.id === "jh"}>
+          <details key={e.id} open={e.id === "fleet"}>
             <summary>
               <small>
                 {e.start

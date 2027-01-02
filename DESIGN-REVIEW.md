@@ -19,7 +19,6 @@ The first screen should tell a hiring manager what Emmanuel builds. The next scr
 | Experience | Open the current roles by default. Show the workforce scope, career timeline and relevant projects. | Keep earlier employers anonymous and add documented outcomes. Keep employee information private. |
 | Lab | Dedicated /lab route groups the simulations and provides input resets. | Add guided exercises, diagrams and expected outcomes for each model. |
 | Defensive analysis | Label simulated events and show investigation progress. | Add a sanitized example report from a training exercise. |
-| JH Tech House | Identify co-founder responsibilities and planning status. | Link the company website after launch and add shipped work with permission. |
 | Prospective work | Keep ideas separate from delivered projects. | Add a concrete first milestone to each idea. |
 | Contact | Direct LinkedIn action, résumé and GitHub links, plus a local message draft. | Add a verified professional mailbox or a form with server-side validation, spam controls, delivery monitoring and a privacy notice. |
 | Terminal | Add command recall, suggestions, shortcuts and navigation links. Only predefined actions run. | Add a concise keyboard reference. |
